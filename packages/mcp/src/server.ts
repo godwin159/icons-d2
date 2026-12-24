@@ -6,7 +6,7 @@ import { loadSets, type Icon, type IconSet } from './data.js'
 import { filterSets, findIcon, resolveSetId, resolveStyleId, search } from './search.js'
 import { credit, PLATFORMS, snippet, svgMarkup } from './snippets.js'
 
-export const VERSION = '0.1.0'
+export const VERSION = '0.1.1'
 
 const text = (value: string) => ({ content: [{ type: 'text' as const, text: value }] })
 const json = (value: unknown) => text(JSON.stringify(value, null, 2))
