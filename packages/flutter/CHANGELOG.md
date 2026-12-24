@@ -5,3 +5,5 @@
   constants and the `Pixelarticon` widget (filled pixel shapes, no stroke width).
 - 1,000 withicons Sticker icons (`@iconify-json/withicons-sticker` 1.2.0) in `package:icons_d2/sticker.dart`:
   `StickerIcons.*` constants and the `StickerIcon` widget (multicolor, no `color`; default stroke width 2).
+- 101 Better Aiko icons in `package:icons_d2/better_aiko.dart`: `BetterAikoIcons.*` constants and the `BetterAikoIcon`
+  widget (filled shapes, no stroke width).

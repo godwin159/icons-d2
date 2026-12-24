@@ -1,7 +1,7 @@
 # MCP server
 
 `@icons-d2/mcp` is an [MCP](https://modelcontextprotocol.io) server that gives AI agents the whole icons-d2 library.
-An agent can search the 14,263 icons, then get one as SVG or as code for the platform you work on, written the same
+An agent can search the 14,364 icons, then get one as SVG or as code for the platform you work on, written the same
 way as the examples in [Platforms](platforms.md).
 
 It runs locally over stdio with the icon data bundled. No network, no account.
@@ -46,7 +46,7 @@ Platforms for `get_icon`: `svg`, `react`, `react-native`, `vue`, `svelte`, `angu
 Some options don't apply everywhere, and `get_icon` says so in `notes`:
 
 - Sticker icons keep their own colors, so `color` is left out.
-- Filled styles (Solar Outline, Bold, Bold Duotone, Pixelarticons) ignore `strokeWidth`.
+- Filled styles (Solar Outline, Bold, Bold Duotone, Pixelarticons, Better Aiko) ignore `strokeWidth`.
 - Astro, Android and sprites keep each set's stroke width fixed.
 - Swift, Flutter and Android convert `#rrggbb` colors. Other color syntaxes are left out there.
 

@@ -1,7 +1,7 @@
 {
   "name": "@icons-d2/angular",
   "version": "0.1.0",
-  "description": "Solar, Pixelarticons, withicons Sticker and Vadivam icons for Angular: one standalone <solar-icon> component and tree-shakeable icon data. 14,200+ icons: Solar (7 styles) at the root, Pixelarticons (3 styles) at /pixelarticons, multicolor withicons Sticker at /sticker, Vadivam outlines at /vadivam.",
+  "description": "Solar, Pixelarticons, withicons Sticker, Vadivam and Better Aiko icons for Angular: one standalone <solar-icon> component and tree-shakeable icon data. 14,300+ icons: Solar (7 styles) at the root, Pixelarticons (3 styles) at /pixelarticons, multicolor withicons Sticker at /sticker, Vadivam outlines at /vadivam, Better Aiko at /better-aiko.",
   "license": "MIT AND CC-BY-4.0",
   "repository": {
     "type": "git",
@@ -52,6 +52,15 @@
       "default": "./dist/vadivam/icons/*.js"
     },
     "./vadivam/manifest.json": "./dist/vadivam/manifest.json",
+    "./better-aiko": {
+      "types": "./dist/better-aiko/index.d.ts",
+      "default": "./dist/better-aiko/index.js"
+    },
+    "./better-aiko/icons/*": {
+      "types": "./dist/better-aiko/icons/*.d.ts",
+      "default": "./dist/better-aiko/icons/*.js"
+    },
+    "./better-aiko/manifest.json": "./dist/better-aiko/manifest.json",
     "./manifest.json": "./dist/manifest.json",
     "./package.json": "./package.json"
   },
@@ -67,6 +76,7 @@
     "pixelarticons",
     "pixel-art",
     "vadivam",
+    "better-aiko",
     "withicons",
     "multicolor",
     "angular",

@@ -37,6 +37,7 @@ const SWIFT = {
   pixelarticons: { module: 'Pixelarticons', view: 'PixelarticonView', image: 'pixelarticon' },
   'withicons-sticker': { module: 'StickerIcons', view: 'StickerIconView', image: 'stickerIcon' },
   vadivam: { module: 'VadivamIcons', view: 'VadivamIconView', image: 'vadivam' },
+  'better-aiko': { module: 'BetterAikoIcons', view: 'BetterAikoIconView', image: 'betterAiko' },
 } as Record<string, { module: string; view: string; image: string }>
 
 const FLUTTER = {
@@ -44,6 +45,7 @@ const FLUTTER = {
   pixelarticons: { library: 'pixelarticons', cls: 'Pixelarticons', widget: 'Pixelarticon' },
   'withicons-sticker': { library: 'sticker', cls: 'StickerIcons', widget: 'StickerIcon' },
   vadivam: { library: 'vadivam', cls: 'VadivamIcons', widget: 'VadivamIcon' },
+  'better-aiko': { library: 'better_aiko', cls: 'BetterAikoIcons', widget: 'BetterAikoIcon' },
 } as Record<string, { library: string; cls: string; widget: string }>
 
 const npmPath = (pkg: string, set: IconSet, rest = '') => [`@icons-d2/${pkg}`, set.subpath, rest].filter(Boolean).join('/')

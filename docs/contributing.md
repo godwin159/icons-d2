@@ -14,7 +14,8 @@ icons-d2/
 │  ├─ animated/               @icons-d2/animated
 │  └─ mcp/                    @icons-d2/mcp, the MCP server (data/ is generated)
 ├─ scripts/
-│  ├─ generate-icons.mjs      Iconify JSON (all four sets) → package modules
+│  ├─ generate-icons.mjs      icon set JSON (all five sets) → package modules
+│  ├─ data/better-aiko/       Better Aiko in Iconify's JSON format (it is not on Iconify)
 │  ├─ lib/                    icon set definitions (icon-sets.mjs) and shared helpers
 │  └─ targets/                one generator per platform
 ├─ docs/
@@ -55,13 +56,18 @@ node scripts/generate-icons.mjs react vue
 `@iconify-json/vadivam`, pinned in the root `package.json`) and writes every platform's modules. Each file in
 `scripts/targets/` generates one platform. Sets are defined in `scripts/lib/icon-sets.mjs`.
 
+Better Aiko is not on Iconify, so its 101 icons are in `scripts/data/better-aiko/` in the same format. They are the
+icons built from `icons-src/` in [its repository](https://github.com/Gitguy268/better-aiko), scaled from 20×20 to 24×24;
+`version` in `info.json` is the commit they come from.
+
 1. To update a set, bump its data package, run `pnpm build:icons`, and check the generator's output count. To add a
    set, add it to `icon-sets.mjs`, plus its section in `LICENSE-ICONS.md`.
 2. Missing icon or a drawing bug? Report it to the set's authors
    ([480 Design](https://www.figma.com/community/file/1166831539721848736),
    [Gerrit Halfmann](https://github.com/halfmage/pixelarticons),
    [Evergrow](https://github.com/withevergrow/withicons),
-   [Praveen Juge](https://github.com/praveenjuge/vadivam)) or to
+   [Praveen Juge](https://github.com/praveenjuge/vadivam),
+   [Lucas Van De Weerd](https://github.com/Gitguy268/better-aiko)) or to
    [Iconify](https://github.com/iconify/icon-sets/issues).
 3. Changes to the component API go in `create-icon.ts` and the generator together.
 

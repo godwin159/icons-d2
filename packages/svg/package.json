@@ -1,7 +1,7 @@
 {
   "name": "@icons-d2/svg",
   "version": "0.1.0",
-  "description": "Solar, Pixelarticons, withicons Sticker and Vadivam icons as plain SVG files and per-style sprites.",
+  "description": "Solar, Pixelarticons, withicons Sticker, Vadivam and Better Aiko icons as plain SVG files and per-style sprites.",
   "license": "MIT AND CC-BY-4.0",
   "repository": {
     "type": "git",
@@ -19,6 +19,7 @@
     "pixelarticons",
     "sticker",
     "vadivam",
+    "better-aiko",
     "LICENSE",
     "LICENSE-ICONS.md",
     "README.md"

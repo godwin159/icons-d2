@@ -1,7 +1,7 @@
 {
   "name": "@icons-d2/mcp",
   "version": "0.1.0",
-  "description": "MCP server for icons-d2: lets AI agents search 14,000+ Solar, Pixelarticons, withicons Sticker and Vadivam icons and get SVG or ready-to-paste code for React, Vue, Svelte, Angular, SwiftUI, Flutter, Android and more.",
+  "description": "MCP server for icons-d2: lets AI agents search 14,000+ Solar, Pixelarticons, withicons Sticker, Vadivam and Better Aiko icons and get SVG or ready-to-paste code for React, Vue, Svelte, Angular, SwiftUI, Flutter, Android and more.",
   "license": "MIT AND CC-BY-4.0",
   "repository": {
     "type": "git",

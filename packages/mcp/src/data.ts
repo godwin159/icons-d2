@@ -1,4 +1,4 @@
-// Loads data/icons.json, written by scripts/targets/mcp.mjs from the same Iconify sets every icons-d2 package uses.
+// Loads data/icons.json, written by scripts/targets/mcp.mjs from the same icon sets every icons-d2 package uses.
 import { readFileSync } from 'node:fs'
 
 export type License = {
@@ -13,14 +13,16 @@ export type License = {
 export type Style = { id: string; label: string; suffix: string; stroked: boolean }
 
 export type IconSet = {
-  /** `solar`, `pixelarticons`, `withicons-sticker`, `vadivam`. */
+  /** `solar`, `pixelarticons`, `withicons-sticker`, `vadivam`, `better-aiko`. */
   id: string
   label: string
-  /** Where the set lives in each npm package: `''` is the package root (Solar), else `pixelarticons`, `sticker`, `vadivam`. */
+  /** Where the set lives in each npm package: `''` is the package root (Solar), else `pixelarticons`, `sticker`, `vadivam`, `better-aiko`. */
   subpath: string
-  /** Android drawable prefix: `solar`, `px`, `wis`, `vad`. */
+  /** Android drawable prefix: `solar`, `px`, `wis`, `vad`, `aiko`. */
   prefix: string
   version: string
+  /** Where the icon data comes from: `Iconify solar@1.2.14`. */
+  origin: string
   defaultStrokeWidth: number
   /** Icons keep their own palette; `color` does not recolor them. */
   multicolor: boolean

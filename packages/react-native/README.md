@@ -3,11 +3,13 @@
 > Package name is a placeholder until the project picks its final one.
 
 [Solar](https://icon-sets.iconify.design/solar/), [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/),
-[withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/) and [Vadivam](https://icon-sets.iconify.design/vadivam/)
+[withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/), [Vadivam](https://icon-sets.iconify.design/vadivam/)
+and [Better Aiko](https://gitguy268.github.io/better-aiko/)
 icons as typed React Native components built on [react-native-svg](https://github.com/software-mansion/react-native-svg).
 Solar (10,157 icons in seven styles: Linear, Line Duotone, Line Dual, Broken, Outline, Bold, Bold Duotone) is at the package root,
 Pixelarticons (1,036 icons in three styles) at [`/pixelarticons`](#pixelarticons), withicons Sticker (1,000 multicolor
-icons) at [`/sticker`](#withicons-sticker) and Vadivam (2,070 outline icons) at [`/vadivam`](#vadivam).
+icons) at [`/sticker`](#withicons-sticker), Vadivam (2,070 outline icons) at [`/vadivam`](#vadivam) and
+Better Aiko (101 icons) at [`/better-aiko`](#better-aiko).
 Works with Expo and react-native-web.
 
 ```bash
@@ -108,6 +110,25 @@ The barrel is `@icons-d2/react-native/vadivam`; prefer deep imports.
 Names have no suffix (`bell` → `Bell`). The icons are single-color strokes with round caps, painted in `currentColor`,
 so `color` works as for Solar. `strokeWidth` defaults to `2`, the set's native width.
 
+## Better Aiko
+
+[Better Aiko](https://gitguy268.github.io/better-aiko/) by Lucas Van De Weerd (101 icons in one style, Regular)
+lives at the `/better-aiko` subpath: icons for AI, developer, file and interface actions.
+
+```tsx
+import Rocket from '@icons-d2/react-native/better-aiko/icons/rocket'
+
+export function Launch() {
+  return <Rocket size={48} color="#ffb575" title="Launch" />
+}
+```
+
+The barrel is `@icons-d2/react-native/better-aiko`; prefer deep imports.
+
+Names have no suffix (`file-code` → `FileCode`). The icons are outlines expanded to filled shapes in `currentColor`,
+so `color` works as for Solar and `strokeWidth` does nothing. The lines are about 1.6 units wide on the 24-unit canvas,
+close to Solar Linear's 1.5.
+
 ## License
 
 - Code: MIT (`LICENSE`).
@@ -119,3 +140,5 @@ so `color` works as for Solar. `strokeWidth` defaults to `2`, the set's native w
     icons; no visible credit is required.
   - **Vadivam by Praveen Juge, MIT** (`/vadivam`). Keep the copyright and permission notice with copies of the icons;
     no visible credit is required.
+  - **Better Aiko by Lucas Van De Weerd, MIT** (`/better-aiko`). Keep the copyright and permission notice with copies
+    of the icons; no visible credit is required.

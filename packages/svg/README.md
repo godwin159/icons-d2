@@ -3,7 +3,8 @@
 > Package name is a placeholder until the project picks its final one.
 
 [Solar](https://icon-sets.iconify.design/solar/), [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/),
-[withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/) and [Vadivam](https://icon-sets.iconify.design/vadivam/)
+[withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/), [Vadivam](https://icon-sets.iconify.design/vadivam/)
+and [Better Aiko](https://gitguy268.github.io/better-aiko/)
 icons as plain SVG files and per-style sprites, for stacks without a component package: plain HTML, server templates,
 CSS, Rails, Django, Laravel, Astro, design tools.
 
@@ -26,6 +27,7 @@ folder, because names can repeat across sets:
 | [Pixelarticons](#pixelarticons) (1,036 icons) | `pixelarticons/` | `regular`, `sharp`, `solid` |
 | [withicons Sticker](#withicons-sticker) (1,000 icons) | `sticker/` | `sticker` |
 | [Vadivam](#vadivam) (2,070 icons) | `vadivam/` | `outline` |
+| [Better Aiko](#better-aiko) (101 icons) | `better-aiko/` | `regular` |
 
 ## Usage
 
@@ -56,11 +58,16 @@ at 3.1 and the shine at 0.64.
 `vadivam/svg/<name>.svg` (`bell.svg`, `mail-check.svg`, no suffix) and one sprite, `vadivam/sprite/outline.svg`. The
 icons are single-color strokes with round caps in `currentColor`, drawn at stroke width 2.
 
+## Better Aiko
+
+`better-aiko/svg/<name>.svg` (`rocket.svg`, `file-code.svg`, no suffix) and one sprite, `better-aiko/sprite/regular.svg`.
+The icons are outlines expanded to filled shapes in `currentColor`, with no strokes.
+
 ## License
 
 - Code and tooling: MIT (`LICENSE`).
 - Icons (`LICENSE-ICONS.md`):
   - **Solar by 480 Design, CC BY 4.0** (package root). Credit the authors when you share the icons.
-  - **Pixelarticons by Gerrit Halfmann, MIT** (`pixelarticons/`), **withicons Sticker by Evergrow, MIT** (`sticker/`)
-    and **Vadivam by Praveen Juge, MIT** (`vadivam/`). Keep each set's copyright and permission notice with copies of
-    the icons; no visible credit is required.
+  - **Pixelarticons by Gerrit Halfmann, MIT** (`pixelarticons/`), **withicons Sticker by Evergrow, MIT** (`sticker/`),
+    **Vadivam by Praveen Juge, MIT** (`vadivam/`) and **Better Aiko by Lucas Van De Weerd, MIT** (`better-aiko/`).
+    Keep each set's copyright and permission notice with copies of the icons; no visible credit is required.

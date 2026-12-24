@@ -64,7 +64,7 @@ export function generate({ sets, root }) {
       if (usesIds) script.push('  // Mask and clip-path ids must be unique per instance.', '  const uid = $props.id()')
       const svelte = [
         `<!-- ${note} -->`,
-        `<!-- ${doc} Preview: https://icon-sets.iconify.design/${set.id}/${icon.name}/ -->`,
+        `<!-- ${doc} Preview: ${set.preview(icon.name)} -->`,
         '<svelte:options namespace="svg" />',
         '',
         '<script>',
@@ -78,7 +78,7 @@ export function generate({ sets, root }) {
         '</IconBase>',
         '',
       ].join('\n')
-      const dts = `${head}import type { IconComponent } from '../${up}icon.js'\n\n/** ${doc} Preview: https://icon-sets.iconify.design/${set.id}/${icon.name}/ */\ndeclare const ${icon.component}: IconComponent\ntype ${icon.component} = ReturnType<typeof ${icon.component}>\nexport default ${icon.component}\n`
+      const dts = `${head}import type { IconComponent } from '../${up}icon.js'\n\n/** ${doc} Preview: ${set.preview(icon.name)} */\ndeclare const ${icon.component}: IconComponent\ntype ${icon.component} = ReturnType<typeof ${icon.component}>\nexport default ${icon.component}\n`
       writeFileSync(join(out, 'icons', `${icon.name}.svelte`), svelte)
       writeFileSync(join(out, 'icons', `${icon.name}.svelte.d.ts`), dts)
       index.push(`export { default as ${icon.component} } from './icons/${icon.name}.svelte'`)

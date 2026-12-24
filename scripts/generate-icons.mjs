@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-// Generates every platform package from the Iconify icon sets (Solar, Pixelarticons, withicons Sticker, Vadivam).
+// Generates every platform package from the icon sets (Solar, Pixelarticons, withicons Sticker and Vadivam from Iconify,
+// Better Aiko from scripts/data/).
 //
 //   node scripts/generate-icons.mjs              all targets
 //   node scripts/generate-icons.mjs react vue    only the named targets
 //
 // Each file in scripts/targets/ exports `id` and `generate(ctx)`. ctx = { sets, root } plus, for older targets, the
 // Solar set's own fields spread at the top level (icons, styles, source, banner…). See scripts/lib/icon-sets.mjs.
-// Every output carries its set's license notice (Solar: CC BY 4.0, Pixelarticons and Sticker: MIT).
+// Every output carries its set's license notice (Solar: CC BY 4.0, the others: MIT).
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -27,4 +28,4 @@ for (const target of targets) {
   const summary = await target.generate(ctx)
   console.log(`  ${target.id.padEnd(14)} ${summary ?? 'done'} (${Math.round(performance.now() - started)}ms)`)
 }
-console.log(`Generated from ${sets.map(s => `${s.iconify}@${s.setVersion} (${s.icons.length} icons)`).join(', ')}.`)
+console.log(`Generated from ${sets.map(s => `${s.iconify ?? s.id}@${s.setVersion} (${s.icons.length} icons)`).join(', ')}.`)

@@ -11,9 +11,10 @@ Icons for Flutter with size, color, stroke width and semantic labels, built on
 | `package:icons_d2/pixelarticons.dart` | [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/): 1,036 icons (652 shapes in three styles), see [Pixelarticons](#pixelarticons) | MIT |
 | `package:icons_d2/sticker.dart`       | [withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/): 1,000 multicolor icons, see [withicons Sticker](#withicons-sticker) | MIT |
 | `package:icons_d2/vadivam.dart`       | [Vadivam](https://icon-sets.iconify.design/vadivam/): 2,070 outline icons, see [Vadivam](#vadivam) | MIT |
+| `package:icons_d2/better_aiko.dart`   | [Better Aiko](https://gitguy268.github.io/better-aiko/): 101 icons for AI, developer, file and interface actions, see [Better Aiko](#better-aiko) | MIT |
 
-`icons_d2.dart` (Solar), `pixelarticons.dart`, `sticker.dart` and `vadivam.dart` can be imported in the same file;
-their names don't overlap. Requires Flutter 3.27 or later (Dart 3.6).
+`icons_d2.dart` (Solar), `pixelarticons.dart`, `sticker.dart`, `vadivam.dart` and `better_aiko.dart` can be imported in
+the same file; their names don't overlap. Requires Flutter 3.27 or later (Dart 3.6).
 
 ## Install
 
@@ -149,14 +150,32 @@ strokes with round caps, so `color` replaces `currentColor`, and `size` and `col
 as a string. Names have no suffix (`mail-check` → `VadivamIcons.mailCheck`); `factory`, `import` and `library` work as
 they are. Browse names at https://icon-sets.iconify.design/vadivam/.
 
-Pixelarticons, withicons Sticker and Vadivam are MIT: keep their notices with the icons; they are in `LICENSE` and
-`LICENSE-ICONS.md`.
+## Better Aiko
+
+[Better Aiko](https://gitguy268.github.io/better-aiko/) by Lucas Van De Weerd (MIT) is the fifth library:
+
+```dart
+import 'package:icons_d2/better_aiko.dart';
+
+const BetterAikoIcon(BetterAikoIcons.rocket); // 24 px, IconTheme color
+BetterAikoIcon(BetterAikoIcons.fileCode, size: 48, color: Colors.white, semanticLabel: 'Source file');
+```
+
+`BetterAikoIcon(icon, {size, color, semanticLabel})` works like `SolarIcon` without `strokeWidth`: the icons are
+outlines expanded to filled shapes. `size` and `color` default to the ambient `IconTheme`. The data class is
+`BetterAikoIconData`; `betterAikoIconSvg(BetterAikoIcons.rocket, color: Colors.red)` returns the SVG document as a
+string. Names have no suffix (`file-code` → `BetterAikoIcons.fileCode`). Browse names at
+https://gitguy268.github.io/better-aiko/; only the 101 icons listed in its README as new are included.
+
+Pixelarticons, withicons Sticker, Vadivam and Better Aiko are MIT: keep their notices with the icons; they are in
+`LICENSE` and `LICENSE-ICONS.md`.
 
 ## Notes
 
 - Icon data is generated as `const` strings: Solar into `lib/src/icons/` and `lib/src/solar_icons.dart` (about 1.4 KB
-  per icon), Pixelarticons into `lib/src/pixelarticons/`, withicons Sticker into `lib/src/sticker/` and Vadivam into
-  `lib/src/vadivam/` and `lib/src/vadivam_icons.dart`. Release builds keep only the icons your code references.
+  per icon), Pixelarticons into `lib/src/pixelarticons/`, withicons Sticker into `lib/src/sticker/`, Vadivam into
+  `lib/src/vadivam/` and Better Aiko into `lib/src/better_aiko/`, each with its class file in
+  `lib/src/`. Release builds keep only the icons your code references.
   Regenerate with `node scripts/generate-icons.mjs flutter`.
 - The SVGs are normalized to the subset `flutter_svg` renders reliably (`<path>`, `<g opacity>`, `<clipPath>`): masks
   become clip paths, `<use>` is inlined, circles, rects and transforms are converted to path data, and dash patterns
@@ -168,7 +187,7 @@ Pixelarticons, withicons Sticker and Vadivam are MIT: keep their notices with th
 ## License
 
 - Code: MIT. Pixelarticons: **Gerrit Halfmann, MIT**. withicons Sticker: **Evergrow (with icons contributors), MIT**.
-  Vadivam: **Praveen Juge, MIT**.
+  Vadivam: **Praveen Juge, MIT**. Better Aiko: **Lucas Van De Weerd, MIT**.
   Solar icons: **Solar by 480 Design, CC BY 4.0**. All texts are in `LICENSE`; the icon notices are also in `LICENSE-ICONS.md`. Credit the authors when you ship
   the icons, for example in your app's about screen (`showLicensePage` lists the package license), for Solar: "Icons:
   Solar by 480 Design (https://www.figma.com/community/file/1166831539721848736), licensed under CC BY 4.0

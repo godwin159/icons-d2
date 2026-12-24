@@ -60,7 +60,7 @@ Icon identifiers on React look like `BellLinear`. Stroke width can change at run
 | --- | --- | --- | --- |
 | `size` | `number \| string` | `24` | Width and height. Numbers are pixels. |
 | `color` | `string` | `currentColor` | Any color. The default follows the surrounding text color. Multicolor Sticker icons ignore it. |
-| `strokeWidth` | `number \| string` | `1.5` | Stroked styles only (Solar 1.5 and Sticker 2 by default; Pixelarticons have none). Every stroke scales by the same ratio. |
+| `strokeWidth` | `number \| string` | `1.5` | Stroked styles only (Solar 1.5 and Sticker 2 by default; Pixelarticons and Better Aiko have none). Every stroke scales by the same ratio. |
 | `title` | `string` | — | Accessible name. Adds `role="img"`; without it the icon is `aria-hidden`. |
 | `ref` | `Ref<SVGSVGElement>` | — | Forwarded to the `<svg>`. Other props go to the `<svg>` too. |
 
@@ -92,7 +92,7 @@ Icon identifiers on React Native look like `BellLinear`. Stroke width can change
 | --- | --- | --- | --- |
 | `size` | `number \| string` | `24` | Width and height. Numbers are pixels. |
 | `color` | `string` | `currentColor` | Any color. The default follows the surrounding text color. Multicolor Sticker icons ignore it. |
-| `strokeWidth` | `number \| string` | `1.5` | Stroked styles only (Solar 1.5 and Sticker 2 by default; Pixelarticons have none). Every stroke scales by the same ratio. |
+| `strokeWidth` | `number \| string` | `1.5` | Stroked styles only (Solar 1.5 and Sticker 2 by default; Pixelarticons and Better Aiko have none). Every stroke scales by the same ratio. |
 | `title` | `string` | — | Sets `accessibilityLabel` and role image. Without it the icon is hidden from screen readers. |
 
 Other props go to react-native-svg's `<Svg>`. Import from `/icons/<name>`: Metro doesn't tree-shake the barrel.
@@ -126,7 +126,7 @@ Icon identifiers on Vue look like `BellLinear`. Stroke width can change at runti
 | --- | --- | --- | --- |
 | `size` | `number \| string` | `24` | Width and height. Numbers are pixels. |
 | `color` | `string` | `currentColor` | Any color. The default follows the surrounding text color. Multicolor Sticker icons ignore it. |
-| `stroke-width` | `number \| string` | `1.5` | Stroked styles only (Solar 1.5 and Sticker 2 by default; Pixelarticons have none). Every stroke scales by the same ratio. |
+| `stroke-width` | `number \| string` | `1.5` | Stroked styles only (Solar 1.5 and Sticker 2 by default; Pixelarticons and Better Aiko have none). Every stroke scales by the same ratio. |
 | `title` | `string` | — | Accessible name. Adds `role="img"`; without it the icon is `aria-hidden`. |
 
 Vue 3.5+. Attributes and listeners fall through to the `<svg>`; the default slot adds SVG content.
@@ -158,7 +158,7 @@ Icon identifiers on Svelte look like `BellLinear`. Stroke width can change at ru
 | --- | --- | --- | --- |
 | `size` | `number \| string` | `24` | Width and height. Numbers are pixels. |
 | `color` | `string` | `currentColor` | Any color. The default follows the surrounding text color. Multicolor Sticker icons ignore it. |
-| `strokeWidth` | `number \| string` | `1.5` | Stroked styles only (Solar 1.5 and Sticker 2 by default; Pixelarticons have none). Every stroke scales by the same ratio. |
+| `strokeWidth` | `number \| string` | `1.5` | Stroked styles only (Solar 1.5 and Sticker 2 by default; Pixelarticons and Better Aiko have none). Every stroke scales by the same ratio. |
 | `title` | `string` | — | Accessible name. Adds `role="img"`; without it the icon is `aria-hidden`. |
 
 Svelte 5.20+. Other attributes are spread onto the `<svg>`. Deep imports (`/icons/<name>`) keep dev builds fast.
@@ -233,7 +233,7 @@ Icon identifiers on Angular look like `BellLinear`. Stroke width can change at r
 | `icon` | `SolarIconData` | — | Icon data, e.g. `BellLinear`. Required. |
 | `size` | `number \| string` | `24` | Width and height. Numbers are pixels. |
 | `color` | `string` | `currentColor` | Any color. The default follows the surrounding text color. Multicolor Sticker icons ignore it. |
-| `strokeWidth` | `number \| string` | `1.5` | Stroked styles only (Solar 1.5 and Sticker 2 by default; Pixelarticons have none). Every stroke scales by the same ratio. |
+| `strokeWidth` | `number \| string` | `1.5` | Stroked styles only (Solar 1.5 and Sticker 2 by default; Pixelarticons and Better Aiko have none). Every stroke scales by the same ratio. |
 | `title` | `string` | — | Rendered as `<title>` (also a tooltip). Adds `role="img"`. |
 | `label` | `string` | — | `aria-label` without a tooltip. Without `title` or `label` the icon is `aria-hidden`. |
 
@@ -253,7 +253,8 @@ Each icon set is its own product.
 .product(name: "SolarIcons", package: "icons-d2"),
 .product(name: "Pixelarticons", package: "icons-d2"),
 .product(name: "StickerIcons", package: "icons-d2"),
-.product(name: "VadivamIcons", package: "icons-d2")
+.product(name: "VadivamIcons", package: "icons-d2"),
+.product(name: "BetterAikoIcons", package: "icons-d2")
 ```
 
 ### Use
@@ -276,15 +277,15 @@ Icon identifiers on SwiftUI look like `.bellLinear`. Stroke width can change at 
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `icon` | `SolarIcon` / `Pixelarticon` / `StickerIcon` / `VadivamIcon` | — | One case per icon, e.g. `.bellLinear` or `.homeSharp`. Positional. |
+| `icon` | `SolarIcon` / `Pixelarticon` / `StickerIcon` / `VadivamIcon` / `BetterAikoIcon` | — | One case per icon, e.g. `.bellLinear` or `.homeSharp`. Positional. |
 | `size` | `CGFloat` | `24` | Width and height in points. |
 | `color` | `Color?` | `nil` | `nil` follows `.foregroundStyle`. `StickerIconView` has none: Sticker icons keep their own colors. |
 | `strokeWidth` | `CGFloat` | `1.5` (Vadivam `2`) | Stroked styles only. Every stroke scales by the same ratio. |
 | `label` | `String?` | `nil` | VoiceOver label. Without it the icon is hidden from accessibility. |
 
 Drawn natively from path data (iOS 15+, macOS 12+). Views: `SolarIconView`, `PixelarticonView`, `StickerIconView`,
-`VadivamIconView`. Need an `Image`? Use `Image(solar: .bellLinear)`, `Image(pixelarticon: .home)`,
-`Image(vadivam: .bell)` or `Image(stickerIcon: .home)`. UIKit: `SolarIcon.bellLinear.uiImage(size: 24)`.
+`VadivamIconView`, `BetterAikoIconView`. Need an `Image`? Use `Image(solar: .bellLinear)`, `Image(pixelarticon: .home)`,
+`Image(vadivam: .bell)`, `Image(betterAiko: .rocket)` or `Image(stickerIcon: .home)`. UIKit: `SolarIcon.bellLinear.uiImage(size: 24)`.
 
 ## Flutter
 
@@ -301,7 +302,8 @@ dependencies:
 
 ### Use
 
-One library per set: `icons_d2.dart` (Solar), `pixelarticons.dart`, `sticker.dart` and `vadivam.dart`.
+One library per set: `icons_d2.dart` (Solar), `pixelarticons.dart`, `sticker.dart`, `vadivam.dart` and
+`better_aiko.dart`.
 
 ```dart
 // example.dart
@@ -325,7 +327,7 @@ reserved words get a trailing underscore, e.g. `Pixelarticons.switch_`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `icon` | `SolarIconData` / `PixelarticonData` / `StickerIconData` / `VadivamIconData` | — | e.g. `SolarIcons.bellLinear`, `Pixelarticons.home`, `StickerIcons.home` or `VadivamIcons.bell`. Positional. |
+| `icon` | `SolarIconData` / `PixelarticonData` / `StickerIconData` / `VadivamIconData` / `BetterAikoIconData` | — | e.g. `SolarIcons.bellLinear`, `Pixelarticons.home`, `StickerIcons.home`, `VadivamIcons.bell` or `BetterAikoIcons.rocket`. Positional. |
 | `size` | `double?` | `IconTheme` · `24` | Width and height in logical pixels. |
 | `color` | `Color?` | `IconTheme` color | Follows the surrounding `IconTheme` when null. Duotone halves keep their 50%. `StickerIcon` has none (own colors). |
 | `strokeWidth` | `double?` | `1.5` (Vadivam `2`) | Stroked styles only. |
@@ -386,7 +388,7 @@ stroke.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `IconsR.drawable.<prefix>_<name>` | Vector drawable | — | One per icon: `solar_bell_linear` (Solar), `px_home` (Pixelarticons), `wis_home` (Sticker), `vad_<name>` (Vadivam). Intrinsic size 24dp. |
+| `IconsR.drawable.<prefix>_<name>` | Vector drawable | — | One per icon: `solar_bell_linear` (Solar), `px_home` (Pixelarticons), `wis_home` (Sticker), `vad_<name>` (Vadivam), `aiko_<name>` (Better Aiko). Intrinsic size 24dp. |
 | `tint` | `Color` | `LocalContentColor` | Compose `Icon` tint; `app:tint` with `app:srcCompat` in XML views. Use `Color.Unspecified` (no `app:tint`) for multicolor Sticker icons. |
 | `contentDescription` | `String?` | — | Pass `null` for decorative icons. |
 
@@ -402,7 +404,7 @@ npm i @icons-d2/svg
 # files: svg/<name>.svg · sprites: sprite/<style>.svg
 ```
 
-Pixelarticons, Sticker and Vadivam have the same layout under their subfolders, e.g. `pixelarticons/svg/<name>.svg`
+Pixelarticons, Sticker, Vadivam and Better Aiko have the same layout under their subfolders, e.g. `pixelarticons/svg/<name>.svg`
 and `pixelarticons/sprite/<style>.svg`.
 
 ### Use

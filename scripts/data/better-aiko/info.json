@@ -1,0 +1,25 @@
+{
+  "prefix": "better-aiko",
+  "name": "Better Aiko",
+  "total": 101,
+  "version": "7f215d5",
+  "author": {
+    "name": "Lucas Van De Weerd",
+    "url": "https://github.com/Gitguy268/better-aiko"
+  },
+  "license": {
+    "title": "MIT",
+    "spdx": "MIT",
+    "url": "https://github.com/Gitguy268/better-aiko/blob/main/LICENSE"
+  },
+  "samples": [
+    "rocket",
+    "ai-chip",
+    "git-branch",
+    "file-code",
+    "neural-network",
+    "battery"
+  ],
+  "height": 24,
+  "palette": false
+}

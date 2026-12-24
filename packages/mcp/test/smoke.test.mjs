@@ -72,9 +72,12 @@ test('one strokeWidth gives Solar and Vadivam the same stroke', async () => {
 
 test('list_icon_sets reports every set', async () => {
   const { data } = await call('list_icon_sets')
-  assert.deepEqual(data.map(s => s.id), ['solar', 'pixelarticons', 'withicons-sticker', 'vadivam'])
+  assert.deepEqual(data.map(s => s.id), ['solar', 'pixelarticons', 'withicons-sticker', 'vadivam', 'better-aiko'])
   assert.equal(data[0].icons, 10157)
   assert.equal(data[0].license.attributionRequired, true)
+  assert.equal(data[0].source, 'Iconify solar@1.2.14')
+  assert.equal(data.at(-1).icons, 101)
+  assert.match(data.at(-1).source, /^https:\/\/github\.com\/Gitguy268\/better-aiko@/)
 })
 
 test('search_icons ranks the exact shape first', async () => {
@@ -128,6 +131,16 @@ test('get_icon handles other sets and their naming rules', async () => {
   assert.ok(sticker.data.notes.some(n => n.includes('own colors')))
   const dart = await call('get_icon', { name: 'switch', set: 'pixelarticons', platform: 'flutter' })
   assert.match(dart.data.code, /Pixelarticons\.switch_/)
+  const aiko = {
+    react: "import { FileCode } from '@icons-d2/react/better-aiko'",
+    swift: 'BetterAikoIconView(.fileCode',
+    flutter: 'BetterAikoIcon(BetterAikoIcons.fileCode',
+    android: 'IconsR.drawable.aiko_file_code',
+  }
+  for (const [platform, needle] of Object.entries(aiko)) {
+    const { data } = await call('get_icon', { name: 'file-code', set: 'better-aiko', platform })
+    assert.ok(data.code.includes(needle), `${platform}: ${data.code}`)
+  }
 })
 
 test('get_icon suggests close names for an unknown icon', async () => {

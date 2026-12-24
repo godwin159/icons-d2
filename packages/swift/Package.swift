@@ -4,6 +4,7 @@
 //   Pixelarticons  Pixelarticons by Gerrit Halfmann (MIT)    import Pixelarticons  PixelarticonView(.home)
 //   StickerIcons   withicons Sticker by Evergrow (MIT)       import StickerIcons   StickerIconView(.home)
 //   VadivamIcons   Vadivam by Praveen Juge (MIT)             import VadivamIcons   VadivamIconView(.bell)
+//   BetterAikoIcons  Better Aiko by Lucas Van De Weerd (MIT)  import BetterAikoIcons  BetterAikoIconView(.rocket)
 // All share the parser and renderers in IconsD2Core (an internal target, not a product).
 // Sources/*/Generated is written by scripts/targets/swift.mjs (node scripts/generate-icons.mjs swift).
 // Keep in step with the root Package.swift, which builds the same targets for installs from the repository URL.
@@ -17,6 +18,7 @@ let package = Package(
     .library(name: "Pixelarticons", targets: ["Pixelarticons"]),
     .library(name: "StickerIcons", targets: ["StickerIcons"]),
     .library(name: "VadivamIcons", targets: ["VadivamIcons"]),
+    .library(name: "BetterAikoIcons", targets: ["BetterAikoIcons"]),
   ],
   targets: [
     .target(name: "IconsD2Core", path: "Sources/IconsD2Core"),
@@ -24,5 +26,6 @@ let package = Package(
     .target(name: "Pixelarticons", dependencies: ["IconsD2Core"], path: "Sources/Pixelarticons"),
     .target(name: "StickerIcons", dependencies: ["IconsD2Core"], path: "Sources/StickerIcons"),
     .target(name: "VadivamIcons", dependencies: ["IconsD2Core"], path: "Sources/VadivamIcons"),
+    .target(name: "BetterAikoIcons", dependencies: ["IconsD2Core"], path: "Sources/BetterAikoIcons"),
   ]
 )
