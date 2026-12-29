@@ -3,11 +3,13 @@
 > Package name is a placeholder until the project picks its final one.
 
 [Solar](https://icon-sets.iconify.design/solar/), [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/),
-[withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/) and [Vadivam](https://icon-sets.iconify.design/vadivam/)
+[withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/), [Vadivam](https://icon-sets.iconify.design/vadivam/)
+and [Better Aiko](https://gitguy268.github.io/better-aiko/)
 icons for Angular: one standalone `<solar-icon>` component and tree-shakeable icon data. Solar (10,157 icons in seven
 styles: Linear, Line Duotone, Line Dual, Broken, Outline, Bold, Bold Duotone) is at the package root, Pixelarticons (1,036 icons in
 three styles) at [`/pixelarticons`](#pixelarticons), withicons Sticker (1,000 multicolor icons) at
-[`/sticker`](#withicons-sticker) and Vadivam (2,070 outline icons) at [`/vadivam`](#vadivam), all drawn with the same
+[`/sticker`](#withicons-sticker), Vadivam (2,070 outline icons) at [`/vadivam`](#vadivam) and
+Better Aiko (101 icons) at [`/better-aiko`](#better-aiko), all drawn with the same
 component. Icons are plain data objects, so your bundle only gets the ones you import. The component builds the SVG with `Renderer2` (no
 `innerHTML`), so it is safe and works with server-side rendering.
 
@@ -133,6 +135,31 @@ Deep imports: `import { Bell } from '@icons-d2/angular/vadivam/icons/bell'`. Eac
 Names have no suffix (`bell` → `Bell`). The icons are single-color strokes with round caps, painted in `currentColor`,
 so `color` works as for Solar. `strokeWidth` defaults to `2`, the set's native width.
 
+## Better Aiko
+
+[Better Aiko](https://gitguy268.github.io/better-aiko/) by Lucas Van De Weerd (101 icons in one style, Regular)
+lives at the `/better-aiko` subpath: icons for AI, developer, file and interface actions.
+
+```ts
+import { Component } from '@angular/core'
+import { Rocket, SolarIcon } from '@icons-d2/angular/better-aiko'
+
+@Component({
+  selector: 'app-launch',
+  imports: [SolarIcon],
+  template: `<solar-icon [icon]="Rocket" [size]="48" color="#ffb575" title="Launch" />`,
+})
+export class Launch {
+  protected readonly Rocket = Rocket
+}
+```
+
+Deep imports: `import { Rocket } from '@icons-d2/angular/better-aiko/icons/rocket'`.
+
+Names have no suffix (`file-code` → `FileCode`). The icons are outlines expanded to filled shapes in `currentColor`,
+so `color` works as for Solar and `strokeWidth` does nothing. The lines are about 1.6 units wide on the 24-unit canvas,
+close to Solar Linear's 1.5.
+
 ## License
 
 - Code: MIT (`LICENSE`).
@@ -144,3 +171,5 @@ so `color` works as for Solar. `strokeWidth` defaults to `2`, the set's native w
     icons; no visible credit is required.
   - **Vadivam by Praveen Juge, MIT** (`/vadivam`). Keep the copyright and permission notice with copies of the icons;
     no visible credit is required.
+  - **Better Aiko by Lucas Van De Weerd, MIT** (`/better-aiko`). Keep the copyright and permission notice with copies
+    of the icons; no visible credit is required.

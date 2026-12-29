@@ -1,6 +1,6 @@
 # icons-d2
 
-An open-source, multi-platform icon library: 14,263 icons in 12 styles from four open-source sets, plus animated icons.
+An open-source, multi-platform icon library: 14,364 icons in 13 styles from five open-source sets, plus animated icons.
 
 | Set | Author | Icons | Styles | License | Subpath |
 | --- | ------ | ----- | ------ | ------- | ------- |
@@ -8,11 +8,13 @@ An open-source, multi-platform icon library: 14,263 icons in 12 styles from four
 | [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/) | [Gerrit Halfmann](https://github.com/halfmage/pixelarticons) | 1,036 | 3 | MIT | `/pixelarticons` |
 | [withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/) | [Evergrow](https://github.com/withevergrow/withicons) | 1,000 (multicolor) | 1 | MIT | `/sticker` |
 | [Vadivam](https://icon-sets.iconify.design/vadivam/) | [Praveen Juge](https://github.com/praveenjuge/vadivam) | 2,070 | 1 | MIT | `/vadivam` |
+| [Better Aiko](https://gitguy268.github.io/better-aiko/) | [Lucas Van De Weerd](https://github.com/Gitguy268/better-aiko) | 101 | 1 | MIT | `/better-aiko` |
 
-Every package is generated from Iconify's `@iconify-json/{solar,pixelarticons,withicons-sticker,vadivam}` data by
-`scripts/generate-icons.mjs` (one target per platform in `scripts/targets/`). The npm packages expose each set at its
+Every package is generated from Iconify's `@iconify-json/{solar,pixelarticons,withicons-sticker,vadivam}` data, and from
+`scripts/data/better-aiko` for Better Aiko (it is not on Iconify), by `scripts/generate-icons.mjs` (one target per
+platform in `scripts/targets/`). The npm packages expose each set at its
 subpath; Swift and Flutter ship one library per set, and Android uses a drawable prefix per set (`solar_`, `px_`,
-`wis_`, `vad_`). Names are placeholders.
+`wis_`, `vad_`, `aiko_`). Names are placeholders.
 
 | Package | Platform | Install from |
 | --- | --- | --- |
@@ -22,7 +24,7 @@ subpath; Swift and Flutter ship one library per set, and Android uses a drawable
 | `packages/svelte` — `@icons-d2/svelte` | Svelte 5.20+ | npm |
 | `packages/angular` — `@icons-d2/angular` | Angular 17.1+ (standalone component) | npm |
 | `packages/svg` — `@icons-d2/svg` | Plain SVG files and sprites | npm |
-| `packages/swift` — `SolarIcons`, `Pixelarticons`, `StickerIcons`, `VadivamIcons` | SwiftUI, UIKit, AppKit | SwiftPM (root `Package.swift`) |
+| `packages/swift` — `SolarIcons`, `Pixelarticons`, `StickerIcons`, `VadivamIcons`, `BetterAikoIcons` | SwiftUI, UIKit, AppKit | SwiftPM (root `Package.swift`) |
 | `packages/flutter` — `icons_d2` | Flutter 3.27+ (flutter_svg) | pub / git |
 | `packages/android` — `com.github.godwin159:icons-d2` | Android Vector Drawables, Compose and Views | Gradle (JitPack) |
 | `packages/animated` — `@icons-d2/animated` | Micro-animations for Solar Linear icons (Web Animations API, or baked CSS keyframes) | npm |
@@ -101,7 +103,8 @@ Swift, Flutter and Android are not on npm: they install from this repo with Swif
 
 ## License
 
-Code is MIT ([LICENSE](./LICENSE)). The icons are sourced from [Iconify](https://github.com/iconify/icon-sets), each
-under its own license: **Solar by 480 Design, CC BY 4.0**; **Pixelarticons by
-Gerrit Halfmann, MIT**; **withicons Sticker by Evergrow, MIT**; **Vadivam by Praveen Juge, MIT**. Full notices are in
+Code is MIT ([LICENSE](./LICENSE)). The icons are sourced from [Iconify](https://github.com/iconify/icon-sets), and
+Better Aiko from its own repository, each under its own license: **Solar by 480 Design, CC BY 4.0**; **Pixelarticons by
+Gerrit Halfmann, MIT**; **withicons Sticker by Evergrow, MIT**; **Vadivam by Praveen Juge, MIT**; **Better Aiko by
+Lucas Van De Weerd, MIT**. Full notices are in
 [LICENSE-ICONS.md](./LICENSE-ICONS.md).

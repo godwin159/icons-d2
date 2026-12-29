@@ -5,6 +5,7 @@
 //   .product(name: "Pixelarticons", package: "icons-d2")  Pixelarticons by Gerrit Halfmann (MIT)
 //   .product(name: "StickerIcons", package: "icons-d2")   withicons Sticker by Evergrow (MIT, multicolor)
 //   .product(name: "VadivamIcons", package: "icons-d2")   Vadivam by Praveen Juge (MIT)
+//   .product(name: "BetterAikoIcons", package: "icons-d2")   Better Aiko by Lucas Van De Weerd (MIT)
 // Keep in step with packages/swift/Package.swift.
 import PackageDescription
 
@@ -16,6 +17,7 @@ let package = Package(
         .library(name: "Pixelarticons", targets: ["Pixelarticons"]),
         .library(name: "StickerIcons", targets: ["StickerIcons"]),
         .library(name: "VadivamIcons", targets: ["VadivamIcons"]),
+        .library(name: "BetterAikoIcons", targets: ["BetterAikoIcons"]),
     ],
     targets: [
         .target(name: "IconsD2Core", path: "packages/swift/Sources/IconsD2Core"),
@@ -23,5 +25,6 @@ let package = Package(
         .target(name: "Pixelarticons", dependencies: ["IconsD2Core"], path: "packages/swift/Sources/Pixelarticons"),
         .target(name: "StickerIcons", dependencies: ["IconsD2Core"], path: "packages/swift/Sources/StickerIcons"),
         .target(name: "VadivamIcons", dependencies: ["IconsD2Core"], path: "packages/swift/Sources/VadivamIcons"),
+        .target(name: "BetterAikoIcons", dependencies: ["IconsD2Core"], path: "packages/swift/Sources/BetterAikoIcons"),
     ]
 )

@@ -37,7 +37,7 @@ publishing {
             afterEvaluate { from(components["release"]) }
             pom {
                 name.set("Solar, Pixelarticons and withicons Sticker icons for Android")
-                description.set("10,157 Solar icons (seven styles, R.drawable.solar_*), 1,036 Pixelarticons (R.drawable.px_*), 1,000 withicons Sticker icons (R.drawable.wis_*) and 2,070 Vadivam icons (R.drawable.vad_*) as Android Vector Drawables.")
+                description.set("10,157 Solar icons (seven styles, R.drawable.solar_*), 1,036 Pixelarticons (R.drawable.px_*), 1,000 withicons Sticker icons (R.drawable.wis_*), 2,070 Vadivam icons (R.drawable.vad_*) and 101 Better Aiko icons (R.drawable.aiko_*) as Android Vector Drawables.")
                 licenses {
                     license {
                         name.set("MIT (code)")
@@ -58,6 +58,10 @@ publishing {
                     license {
                         name.set("MIT (Vadivam by Praveen Juge)")
                         url.set("https://github.com/praveenjuge/vadivam/blob/main/LICENSE")
+                    }
+                    license {
+                        name.set("MIT (Better Aiko by Lucas Van De Weerd)")
+                        url.set("https://github.com/Gitguy268/better-aiko/blob/main/LICENSE")
                     }
                 }
             }

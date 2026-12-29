@@ -29,7 +29,7 @@ export function createServer(sets: IconSet[] = loadSets()): McpServer {
     { name: 'icons-d2', version: VERSION },
     {
       instructions:
-        'icons-d2 icons: Solar (7 styles, the default), Pixelarticons, withicons Sticker and Vadivam. ' +
+        'icons-d2 icons: Solar (7 styles, the default), Pixelarticons, withicons Sticker, Vadivam and Better Aiko. ' +
         'Find icons with search_icons, then call get_icon with the name and the platform the user codes for to get ' +
         'ready-to-paste code. Solar is CC BY 4.0: tell the user to keep the credit line get_icon returns. ' +
         MIXING_RULE,
@@ -60,7 +60,7 @@ export function createServer(sets: IconSet[] = loadSets()): McpServer {
             npmSubpath: s.subpath || '(package root)',
             categories: Object.fromEntries([...categories].sort((a, b) => b[1] - a[1])),
             license: { ...s.license, credit: credit(s) },
-            source: `Iconify ${s.id}@${s.version}`,
+            source: s.origin,
           }
         }),
       ),

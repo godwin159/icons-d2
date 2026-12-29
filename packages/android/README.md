@@ -1,9 +1,9 @@
-# Solar, Pixelarticons, withicons Sticker and Vadivam icons for Android
+# Solar, Pixelarticons, withicons Sticker, Vadivam and Better Aiko icons for Android
 
 > The resource namespace (`com.iconsd2.solar`) and the composite-build coordinates (`com.iconsd2:solar-icons`) are
 > placeholders until the project picks its final name.
 
-Icons as Android Vector Drawables, four sets in one module, each with its own resource prefix:
+Icons as Android Vector Drawables, five sets in one module, each with its own resource prefix:
 
 | Set | Drawables | License |
 | --- | --------- | ------- |
@@ -11,6 +11,7 @@ Icons as Android Vector Drawables, four sets in one module, each with its own re
 | [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/): 1,036 icons (652 shapes in three styles), see [Pixelarticons](#pixelarticons) | `res/drawable/px_<name>.xml` | MIT |
 | [withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/): 1,000 multicolor icons, see [withicons Sticker](#withicons-sticker) | `res/drawable/wis_<name>.xml` | MIT |
 | [Vadivam](https://icon-sets.iconify.design/vadivam/): 2,070 outline icons, see [Vadivam](#vadivam) | `res/drawable/vad_<name>.xml` | MIT |
+| [Better Aiko](https://gitguy268.github.io/better-aiko/): 101 icons for AI, developer, file and interface actions, see [Better Aiko](#better-aiko) | `res/drawable/aiko_<name>.xml` | MIT |
 
 Works with Jetpack Compose (`painterResource`) and with Views (`ImageView`, `app:srcCompat`, `MaterialButton` icons,
 menus). No code, no dependencies; minSdk 21.
@@ -170,8 +171,26 @@ Icon(
 Names: `vad_` plus the Iconify name in snake_case (`mail-check` → `vad_mail_check`). The stroke width is fixed at 2.
 Browse names at https://icon-sets.iconify.design/vadivam/.
 
-Pixelarticons, withicons Sticker and Vadivam are MIT: keep their notices (in `LICENSE-ICONS.md`) with the icons, for
-example in your app's open-source notices.
+## Better Aiko
+
+[Better Aiko](https://gitguy268.github.io/better-aiko/) by Lucas Van De Weerd (MIT) are in the same module and R class,
+prefixed `aiko_` (`rocket` → `R.drawable.aiko_rocket`; one style, no suffix). They are single-color filled shapes, so
+`tint` and `app:tint` work as for Solar:
+
+```kotlin
+Icon(
+    painter = painterResource(IconsR.drawable.aiko_rocket),
+    contentDescription = "Launch",
+    modifier = Modifier.size(24.dp),
+    tint = Color.White,
+)
+```
+
+Names: `aiko_` plus the icon name in snake_case (`file-code` → `aiko_file_code`). There are no strokes. Browse names at
+https://gitguy268.github.io/better-aiko/; only the 101 icons listed in its README as new are included.
+
+Pixelarticons, withicons Sticker, Vadivam and Better Aiko are MIT: keep their notices (in `LICENSE-ICONS.md`) with the
+icons, for example in your app's open-source notices.
 
 ## Notes
 
@@ -179,7 +198,8 @@ example in your app's open-source notices.
   Drawables have no runtime stroke width; to get another one, edit `android:strokeWidth` in a copied drawable.
 - Unused drawables are removed from release builds by resource shrinking (`isShrinkResources = true` with
   `isMinifyEnabled = true`).
-- The module sets no `resourcePrefix` (it allows one prefix; the module has four: `solar_`, `px_`, `wis_` and `vad_`).
+- The module sets no `resourcePrefix` (it allows one prefix; the module has five: `solar_`, `px_`, `wis_`, `vad_` and
+  `aiko_`).
 - Conversion from SVG (`scripts/targets/android.mjs`): circles, ellipses and rects become path data; arcs and
   run-together decimals (`.64.64`, common in withicons Sticker) are written as plain absolute path data, which every
   PathParser version reads the same; transforms are baked into the paths; `<use>` is inlined; the 24×24 clip paths are
@@ -201,6 +221,7 @@ example in your app's open-source notices.
 - Pixelarticons (`px_*`): **Gerrit Halfmann, MIT**; keep its notice (`LICENSE-ICONS.md`).
 - withicons Sticker (`wis_*`): **Evergrow (with icons contributors), MIT**; keep its notice (`LICENSE-ICONS.md`).
 - Vadivam (`vad_*`): **Praveen Juge, MIT**; keep its notice (`LICENSE-ICONS.md`).
+- Better Aiko (`aiko_*`): **Lucas Van De Weerd, MIT**; keep its notice (`LICENSE-ICONS.md`).
 - Solar icons (`solar_*`): **Solar by 480 Design, CC BY 4.0** (`LICENSE-ICONS.md`). Credit the authors when you ship the icons, for
   example in your app's open-source notices: "Icons: Solar by 480 Design
   (https://www.figma.com/community/file/1166831539721848736), licensed under CC BY 4.0

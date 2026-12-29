@@ -19,6 +19,7 @@ export function generate({ sets, root }) {
       subpath: set.subpath,
       prefix: set.prefix,
       version: set.setVersion,
+      origin: set.origin,
       defaultStrokeWidth: set.defaultStrokeWidth,
       multicolor: set.multicolor,
       modified: set.banner('').includes('Modified by icons-d2'),

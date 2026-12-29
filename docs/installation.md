@@ -48,4 +48,5 @@ each package.
 
 - [Usage](usage.md): names, styles, accessibility.
 - [Props](props.md): `size`, `color`, `strokeWidth`, `title`.
-- [License](license.md): Solar needs credit (CC BY 4.0). Pixelarticons, Sticker and Vadivam are MIT.
+- [License](license.md): Solar needs credit (CC BY 4.0). Pixelarticons, Sticker, Vadivam and
+  Better Aiko are MIT.

@@ -1,7 +1,7 @@
 {
   "name": "@icons-d2/react",
   "version": "0.1.0",
-  "description": "Solar, Pixelarticons, withicons Sticker and Vadivam icons as tree-shakeable, typed React components. 14,200+ icons.",
+  "description": "Solar, Pixelarticons, withicons Sticker, Vadivam and Better Aiko icons as tree-shakeable, typed React components. 14,300+ icons.",
   "license": "MIT AND CC-BY-4.0",
   "repository": {
     "type": "git",
@@ -53,6 +53,15 @@
       "import": "./dist/vadivam/icons/*.js"
     },
     "./vadivam/manifest.json": "./dist/vadivam/manifest.json",
+    "./better-aiko": {
+      "types": "./dist/better-aiko/index.d.ts",
+      "import": "./dist/better-aiko/index.js"
+    },
+    "./better-aiko/icons/*": {
+      "types": "./dist/better-aiko/icons/*.d.ts",
+      "import": "./dist/better-aiko/icons/*.js"
+    },
+    "./better-aiko/manifest.json": "./dist/better-aiko/manifest.json",
     "./create-icon": {
       "types": "./dist/create-icon.d.ts",
       "import": "./dist/create-icon.js"
@@ -72,6 +81,7 @@
     "pixelarticons",
     "pixel-art",
     "vadivam",
+    "better-aiko",
     "withicons",
     "multicolor",
     "react",

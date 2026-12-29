@@ -19,6 +19,7 @@ packages/svg/manifest.json
 packages/svg/pixelarticons
 packages/svg/sticker
 packages/svg/vadivam
+packages/svg/better-aiko
 packages/mcp/data
 
 # SwiftPM (root Package.swift points at packages/swift)

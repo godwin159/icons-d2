@@ -36,7 +36,7 @@ export function generate({ sets, root }) {
       // Sets not drawn at Solar's 1.5 carry their native width, so the component scales strokes from it.
       const data = { name: icon.name, nodes: compact(icon.elements) }
       if (set.defaultStrokeWidth !== DEFAULT_STROKE_WIDTH) data.baseStrokeWidth = set.defaultStrokeWidth
-      const doc = `/** ${set.label} \`${icon.name}\` (${icon.category}).${set.multicolor ? ' Multicolor: keeps its own colors, so `color` has no effect.' : ''} Preview: https://icon-sets.iconify.design/${set.id}/${icon.name}/ */`
+      const doc = `/** ${set.label} \`${icon.name}\` (${icon.category}).${set.multicolor ? ' Multicolor: keeps its own colors, so `color` has no effect.' : ''} Preview: ${set.preview(icon.name)} */`
       writeFileSync(
         join(out, 'icons', `${icon.name}.js`),
         `${head}${doc}\nexport const ${icon.component} = ${JSON.stringify(data)}\nexport default ${icon.component}\n`,

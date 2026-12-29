@@ -1,4 +1,4 @@
-# SolarIcons, Pixelarticons, StickerIcons and VadivamIcons (Swift)
+# SolarIcons, Pixelarticons, StickerIcons, VadivamIcons and BetterAikoIcons (Swift)
 
 > Package and product names are placeholders until the project picks its final name.
 
@@ -10,9 +10,10 @@ Icons for SwiftUI, UIKit and AppKit, one library per icon set:
 | `Pixelarticons` | [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/): 1,036 icons (652 shapes in three styles), see [Pixelarticons](#pixelarticons) | MIT |
 | `StickerIcons` | [withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/): 1,000 multicolor icons, see [withicons Sticker](#withicons-sticker) | MIT |
 | `VadivamIcons` | [Vadivam](https://icon-sets.iconify.design/vadivam/): 2,070 outline icons, see [Vadivam](#vadivam) | MIT |
+| `BetterAikoIcons` | [Better Aiko](https://gitguy268.github.io/better-aiko/): 101 icons for AI, developer, file and interface actions, see [Better Aiko](#better-aiko) | MIT |
 
 Icons are drawn as vectors with Core Graphics / SwiftUI `Canvas`, so size, color **and stroke width** all change at
-runtime (Pixelarticons have no strokes; Sticker icons keep their own colors). No asset catalog, no resources. Solar's
+runtime (Pixelarticons and Better Aiko have no strokes; Sticker icons keep their own colors). No asset catalog, no resources. Solar's
 seven styles: Linear, Line Duotone, Line Dual, Broken, Outline, Bold, Bold Duotone.
 
 Requires iOS 15, macOS 12, tvOS 15, watchOS 8 or visionOS 1, and Swift 5.9 (Xcode 15) or later.
@@ -31,12 +32,12 @@ targets: [
 ```
 
 In Xcode: **File → Add Package Dependencies…**, enter `https://github.com/godwin159/icons-d2`, add the `SolarIcons`
-library (and/or `Pixelarticons`, `StickerIcons`, `VadivamIcons`).
+library (and/or `Pixelarticons`, `StickerIcons`, `VadivamIcons`, `BetterAikoIcons`).
 
 > SwiftPM reads `Package.swift` only at the repository root. The repository's root `Package.swift` builds the sources in
 > `packages/swift/Sources`, so every product resolves from the repository URL with `package: "icons-d2"`. For a local
 > checkout, use `.package(path: "../icons-d2/packages/swift")` and `.product(name: "SolarIcons", package: "swift")`
-> (or `"Pixelarticons"`, `"StickerIcons"`, `"VadivamIcons"`).
+> (or `"Pixelarticons"`, `"StickerIcons"`, `"VadivamIcons"`, `"BetterAikoIcons"`).
 
 ## Usage
 
@@ -95,9 +96,9 @@ The same `size`, `strokeWidth` (and `color` where it applies) parameters exist o
 `cgImage(size:scale:color:strokeWidth:)`. `uiImage`/`nsImage` without a color return template images that take the
 view's tint. Duotone icons keep their 50% opacity half in every API.
 
-All four modules can be imported in the same file: the names don't overlap (`SolarIcon`/`SolarIconView`/`Image(solar:)`,
-`Pixelarticon`/`PixelarticonView`/`Image(pixelarticon:)`, `StickerIcon`/`StickerIconView`/`Image(stickerIcon:)` and
-`VadivamIcon`/`VadivamIconView`/`Image(vadivam:)`).
+All five modules can be imported in the same file: the names don't overlap (`SolarIcon`/`SolarIconView`/`Image(solar:)`,
+`Pixelarticon`/`PixelarticonView`/`Image(pixelarticon:)`, `StickerIcon`/`StickerIconView`/`Image(stickerIcon:)`,
+`VadivamIcon`/`VadivamIconView`/`Image(vadivam:)` and `BetterAikoIcon`/`BetterAikoIconView`/`Image(betterAiko:)`).
 They share one renderer (the internal `IconsD2Core` target).
 
 ## Pixelarticons
@@ -201,16 +202,45 @@ The methods are `VadivamIconView(_:size:color:strokeWidth:label:)`, `Image(vadiv
 Names have no suffix (`mail-check` → `.mailCheck`); `import`, `repeat` and `subscript` are Swift keywords and work like
 any member. Browse names at https://icon-sets.iconify.design/vadivam/.
 
-Pixelarticons, withicons Sticker and Vadivam are MIT: keep their notices (in `LICENSE-ICONS.md`) with the icons, for
-example in your app's acknowledgements.
+## Better Aiko
+
+[Better Aiko](https://gitguy268.github.io/better-aiko/) by Lucas Van De Weerd (MIT) is the `BetterAikoIcons` library:
+add `.product(name: "BetterAikoIcons", package: "icons-d2")`.
+
+```swift
+import BetterAikoIcons
+import SwiftUI
+
+struct Example: View {
+  var body: some View {
+    HStack {
+      BetterAikoIconView(.rocket)                                 // 24 pt, follows .foregroundStyle
+      BetterAikoIconView(.fileCode, size: 48, color: .orange, label: "Source file")
+    }
+  }
+}
+
+Label { Text("Launch") } icon: { Image(betterAiko: .rocket, size: 24) }
+
+let imageView = UIImageView(image: BetterAikoIcon.rocket.uiImage(size: 24)) // template image
+let button = NSButton(image: BetterAikoIcon.rocket.nsImage(size: 24), target: nil, action: nil)
+```
+
+Each icon is a static member of `BetterAikoIcon` in lowerCamelCase with no suffix (`file-code` → `.fileCode`). The icons
+are outlines expanded to filled shapes, so nothing takes a `strokeWidth`. Browse names at
+https://gitguy268.github.io/better-aiko/; only the 101 icons listed in its README as new are included.
+
+Pixelarticons, withicons Sticker, Vadivam and Better Aiko are MIT: keep their notices (in `LICENSE-ICONS.md`) with the
+icons, for example in your app's acknowledgements.
 
 ## How it works
 
 `scripts/targets/swift.mjs` converts each SVG into compact absolute path data (circles, rects, transforms, masks, arcs
 and dash patterns are baked in) and writes `Sources/SolarIcons/Generated/SolarIcon+<Letter>.swift`,
 `Sources/Pixelarticons/Generated/Pixelarticon+<Letter>.swift`,
-`Sources/StickerIcons/Generated/StickerIcon+<Letter>.swift` (Sticker shapes keep their own fixed colors) and
-`Sources/VadivamIcons/Generated/VadivamIcon+<Letter>.swift`. The icon members are `@_alwaysEmitIntoClient`, so an app's
+`Sources/StickerIcons/Generated/StickerIcon+<Letter>.swift` (Sticker shapes keep their own fixed colors),
+`Sources/VadivamIcons/Generated/VadivamIcon+<Letter>.swift` and
+`Sources/BetterAikoIcons/Generated/BetterAikoIcon+<Letter>.swift`. The icon members are `@_alwaysEmitIntoClient`, so an app's
 binary contains only the icons it references (about 1 KB each), not all 19 MB. Data is parsed when an icon is first
 drawn and cached. (An unstripped executable also lists each member's name, about 30 bytes per icon of the sets it links,
 in its exported-symbol table; `-Xlinker -no_exported_symbols` plus stripping drops that.)
@@ -229,6 +259,7 @@ pattern starts at 3 o'clock, as in browsers).
 - Pixelarticons: **Gerrit Halfmann, MIT**; keep its notice (`LICENSE-ICONS.md`).
 - withicons Sticker: **Evergrow (with icons contributors), MIT**; keep its notice (`LICENSE-ICONS.md`).
 - Vadivam: **Praveen Juge, MIT**; keep its notice (`LICENSE-ICONS.md`).
+- Better Aiko: **Lucas Van De Weerd, MIT**; keep its notice (`LICENSE-ICONS.md`).
 - Solar icons: **Solar by 480 Design, CC BY 4.0** (`LICENSE-ICONS.md`). Credit the authors when you ship the icons, for
   example in your app's acknowledgements: "Icons: Solar by 480 Design
   (https://www.figma.com/community/file/1166831539721848736), licensed under CC BY 4.0

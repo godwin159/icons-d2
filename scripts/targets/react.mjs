@@ -28,7 +28,7 @@ export function generate({ sets, root }) {
     const indexTypes = [head, `import type { IconComponent } from '${up || './'}create-icon.js'`, `export * from '${up || './'}create-icon.js'`]
     for (const icon of set.icons) {
       const js = `${head}import { createIcon } from '../${up}create-icon.js'\n\nconst ${icon.component} = /*#__PURE__*/ createIcon('${icon.component}', '${icon.name}', ${JSON.stringify(icon.nodes)}${strokeArg})\n\nexport { ${icon.component} }\nexport default ${icon.component}\n`
-      const dts = `import type { IconComponent } from '../${up}create-icon.js'\n\n/** ${set.label} \`${icon.name}\` (${icon.category}).${set.multicolor ? ' Multicolor: keeps its own colors, so `color` has no effect.' : ''} Preview: https://icon-sets.iconify.design/${set.id}/${icon.name}/ */\ndeclare const ${icon.component}: IconComponent\nexport { ${icon.component} }\nexport default ${icon.component}\n`
+      const dts = `import type { IconComponent } from '../${up}create-icon.js'\n\n/** ${set.label} \`${icon.name}\` (${icon.category}).${set.multicolor ? ' Multicolor: keeps its own colors, so `color` has no effect.' : ''} Preview: ${set.preview(icon.name)} */\ndeclare const ${icon.component}: IconComponent\nexport { ${icon.component} }\nexport default ${icon.component}\n`
       writeFileSync(join(out, 'icons', `${icon.name}.js`), js)
       writeFileSync(join(out, 'icons', `${icon.name}.d.ts`), dts)
       index.push(`export { ${icon.component} } from './icons/${icon.name}.js'`)

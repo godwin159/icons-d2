@@ -8,6 +8,7 @@ One license for the code, and one for each icon set.
 | Pixelarticons icons | [MIT](https://github.com/halfmage/pixelarticons/blob/master/LICENSE) | [Gerrit Halfmann](https://github.com/halfmage/pixelarticons) | Not required |
 | withicons Sticker icons | [MIT](https://github.com/withevergrow/withicons/blob/main/LICENSE) | [Evergrow](https://github.com/withevergrow/withicons) | Not required |
 | Vadivam icons | [MIT](https://github.com/praveenjuge/vadivam/blob/main/LICENSE) | [Praveen Juge](https://github.com/praveenjuge/vadivam) | Not required |
+| Better Aiko icons | [MIT](https://github.com/Gitguy268/better-aiko/blob/main/LICENSE) | [Tw93](https://github.com/tw93/aiko) and [Lucas Van De Weerd](https://github.com/Gitguy268/better-aiko) | Not required |
 | Icon data (Iconify JSON) | Same as each set | Packaged by Iconify | As the set |
 | Code: package runtimes and generator | MIT | icons-d2 contributors | Keep the notice |
 
@@ -42,6 +43,15 @@ By [Praveen Juge](https://github.com/praveenjuge/vadivam), under
 any purpose, commercially too. Copies of the icons must keep the copyright and permission notice; credit on screen is
 welcome but not required.
 
+## Better Aiko icons
+
+By [Lucas Van De Weerd](https://github.com/Gitguy268/better-aiko), under
+[MIT License](https://github.com/Gitguy268/better-aiko/blob/main/LICENSE). Better Aiko is a fork of
+[Aiko](https://github.com/tw93/aiko) by Tw93; this project includes only the 101 icons the fork added. 32 of them reuse
+an outline from Aiko, listed in `LICENSE-ICONS.md` with a note on where Aiko's shapes come from. MIT lets you use, copy,
+modify and redistribute the icons for any purpose, commercially too. Copies of the icons must keep the copyright and
+permission notice; credit on screen is welcome but not required.
+
 ## Attribution in your project
 
 Solar needs credit when you share the icons, including in a public app, site or package. Add a line like this to your
@@ -57,14 +67,16 @@ modified by icons-d2 (rescaled line styles, round joins, a derived dual-colour s
 
 Icons drawn by [480 Design](https://www.figma.com/community/file/1166831539721848736) (Solar),
 [Gerrit Halfmann](https://github.com/halfmage/pixelarticons) (Pixelarticons),
-[Evergrow](https://github.com/withevergrow/withicons) (withicons Sticker) and
-[Praveen Juge](https://github.com/praveenjuge/vadivam) (Vadivam). Packaged by
+[Evergrow](https://github.com/withevergrow/withicons) (withicons Sticker),
+[Praveen Juge](https://github.com/praveenjuge/vadivam) (Vadivam) and
+[Lucas Van De Weerd](https://github.com/Gitguy268/better-aiko) (Better Aiko). All but Better Aiko packaged by
 [Iconify](https://github.com/iconify/icon-sets).
 
 ## What this project changed
 
 Solar line styles are scaled to a 20px live area with round joins. A new Line Dual style marks secondary parts with
 `data-color="color-2"`. Details are in `LICENSE-ICONS.md`. Pixelarticons, Sticker and Vadivam shapes are unchanged.
+Better Aiko is scaled from its 20×20 canvas to 24×24.
 All icons are converted to each platform's format.
 
 ## Where the notices live

@@ -5,8 +5,9 @@
 //   Pixelarticons  package:icons_d2/pixelarticons.dart   Pixelarticon(Pixelarticons.home)        (lib/src/pixelarticons/)
 //   withicons Sticker  package:icons_d2/sticker.dart     StickerIcon(StickerIcons.home)          (lib/src/sticker/, multicolor)
 //   Vadivam        package:icons_d2/vadivam.dart     VadivamIcon(VadivamIcons.bell)          (lib/src/vadivam/)
-// The widgets (lib/src/solar_icon.dart, pixelarticon.dart, sticker_icon.dart, vadivam_icon.dart) and the library entries
-// are hand-written.
+//   Better Aiko    package:icons_d2/better_aiko.dart BetterAikoIcon(BetterAikoIcons.rocket)  (lib/src/better_aiko/)
+// The widgets (lib/src/solar_icon.dart, pixelarticon.dart, sticker_icon.dart, vadivam_icon.dart,
+// better_aiko_icon.dart) and the library entries are hand-written.
 // The SVG is normalized (see normalizeIcon in android.mjs) to the subset flutter_svg renders reliably: <path>, <g opacity>,
 // <clipPath>. Masks become clip paths, <use> is inlined, circles/rects and transforms are baked, dashes are expanded.
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -69,6 +70,7 @@ const LIBRARIES = {
   pixelarticons: { data: 'PixelarticonData', cls: 'Pixelarticons', widget: 'Pixelarticon', runtime: 'pixelarticon', classFile: 'pixelarticons', dir: 'pixelarticons', example: 'home' },
   'withicons-sticker': { data: 'StickerIconData', cls: 'StickerIcons', widget: 'StickerIcon', runtime: 'sticker_icon', classFile: 'sticker_icons', dir: 'sticker', example: 'home' },
   vadivam: { data: 'VadivamIconData', cls: 'VadivamIcons', widget: 'VadivamIcon', runtime: 'vadivam_icon', classFile: 'vadivam_icons', dir: 'vadivam', example: 'bell' },
+  'better-aiko': { data: 'BetterAikoIconData', cls: 'BetterAikoIcons', widget: 'BetterAikoIcon', runtime: 'better_aiko_icon', classFile: 'better_aiko_icons', dir: 'better_aiko', example: 'rocket' },
 }
 
 /**

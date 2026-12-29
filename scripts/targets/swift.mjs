@@ -48,6 +48,7 @@ const MODULES = {
   pixelarticons: { module: 'Pixelarticons', type: 'Pixelarticon' },
   'withicons-sticker': { module: 'StickerIcons', type: 'StickerIcon' },
   vadivam: { module: 'VadivamIcons', type: 'VadivamIcon' },
+  'better-aiko': { module: 'BetterAikoIcons', type: 'BetterAikoIcon' },
 }
 const TYPE_MEMBERS = new Set(['name', 'data', 'nodes', 'isStroked', 'isMulticolor', 'defaultSize', 'defaultStrokeWidth', 'cache', 'strokeScale', 'draw', 'cgImage', 'uiImage', 'nsImage'])
 

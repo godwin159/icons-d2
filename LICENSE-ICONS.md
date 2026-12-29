@@ -1,7 +1,7 @@
-# Icon licenses: Solar (CC BY 4.0), Pixelarticons, withicons Sticker and Vadivam (MIT)
+# Icon licenses: Solar (CC BY 4.0), Pixelarticons, withicons Sticker, Vadivam and Better Aiko (MIT)
 
 The icon artwork in this project (every shape shipped by the React, React Native, Vue, Svelte, Angular, SVG, Swift,
-Flutter and Android packages, and shown on the site) comes from four icon sets, each under its own license:
+Flutter and Android packages, and shown on the site) comes from five icon sets, each under its own license:
 
 | Set | Where it ships | Author | License |
 | --- | --- | --- | --- |
@@ -9,6 +9,7 @@ Flutter and Android packages, and shown on the site) comes from four icon sets, 
 | Pixelarticons | `pixelarticons` subpath, e.g. `@icons-d2/react/pixelarticons` | Gerrit Halfmann | MIT (keep the notice below) |
 | withicons Sticker | `sticker` subpath, e.g. `@icons-d2/react/sticker` | Evergrow (with icons contributors) | MIT (keep the notice below) |
 | Vadivam | `vadivam` subpath, e.g. `@icons-d2/react/vadivam` | Praveen Juge | MIT (keep the notice below) |
+| Better Aiko | `better-aiko` subpath, e.g. `@icons-d2/react/better-aiko` | Lucas Van De Weerd | MIT (keep the notice below) |
 
 The project's own code is MIT (see `LICENSE`).
 
@@ -135,6 +136,56 @@ The MIT license requires this notice in all copies or substantial portions of th
 MIT License
 
 Copyright (c) Praveen Juge
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Better Aiko
+
+- **Author:** Lucas Van De Weerd — https://github.com/Gitguy268/better-aiko
+- **License:** MIT — https://github.com/Gitguy268/better-aiko/blob/main/LICENSE
+- **Source data:** `scripts/data/better-aiko` in this repository, made from `icons-src/` in Better Aiko (not on Iconify)
+
+Better Aiko is a fork of Aiko by Tw93 (https://github.com/tw93/aiko). Only the 101 icons the fork added are included, not
+Aiko's own icons or the brand marks among them. The artwork is scaled from its 20 × 20 canvas to 24 × 24 and converted
+to the same platform formats as Solar. The icons are outlines expanded to filled shapes, so there is no stroke width to
+change.
+
+32 of the 101 icons reuse an outline from Aiko (file, folder, cloud, message, shield, wrench, globe, bell or search):
+
+`ai-chat`, `bell-ring`, `cloud-check`, `cloud-download`, `cloud-off`, `cloud-upload`, `file-audio`, `file-chart`,
+`file-check`, `file-code`, `file-download`, `file-image`, `file-lock`, `file-search`, `file-sparkle`,
+`file-spreadsheet`, `file-text`, `file-upload`, `file-video`, `file-x`, `file-zip`, `folder-check`, `folder-download`,
+`folder-lock`, `folder-search`, `folder-x`, `guardrail`, `tool-call`, `voice-message`, `web-search`, `zoom-in`,
+`zoom-out`.
+
+Aiko has no license file; its README states "MIT License". It also says the icons were inspired by OpenAI's original icon
+assets, and many of Aiko's shapes appear to derive from icons in ChatGPT's interface. Any rights OpenAI holds in those
+designs are not granted by this license. The other 69 icons are original drawings.
+
+The MIT license requires this notice in all copies or substantial portions of the icons:
+
+```text
+MIT License
+
+Copyright (c) 2026 Tw93
+Copyright (c) 2026 Lucas Van De Weerd
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

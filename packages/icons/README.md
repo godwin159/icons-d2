@@ -2,7 +2,7 @@
 
 > Package name is a placeholder until the project picks its final one.
 
-Tree-shakeable, typed React components for four open-source icon sets:
+Tree-shakeable, typed React components for five open-source icon sets:
 
 - [Solar](https://icon-sets.iconify.design/solar/) at the package root: 10,157 icons in seven styles (Linear, Line Duotone, Line Dual,
   Broken, Outline, Bold, Bold Duotone).
@@ -11,6 +11,8 @@ Tree-shakeable, typed React components for four open-source icon sets:
 - [withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/) at `@icons-d2/react/sticker`: 1,000
   multicolor sticker icons.
 - [Vadivam](https://icon-sets.iconify.design/vadivam/) at `@icons-d2/react/vadivam`: 2,070 outline icons.
+- [Better Aiko](https://gitguy268.github.io/better-aiko/) at `@icons-d2/react/better-aiko`: 101 icons for AI, developer,
+  file and interface actions.
 
 ```bash
 npm i @icons-d2/react
@@ -76,6 +78,19 @@ import Bell from '@icons-d2/react/vadivam/icons/bell' // deep import
 One style, Outline, with no name suffix (`bell` → `Bell`). The icons are single-color strokes with round caps in
 `currentColor`, so `color` works as for Solar. `strokeWidth` defaults to `2`, the set's native width.
 
+## Better Aiko
+
+```tsx
+import { FileCode, Rocket } from '@icons-d2/react/better-aiko'
+import Rocket from '@icons-d2/react/better-aiko/icons/rocket' // deep import
+
+<Rocket size={48} color="#ffb575" title="Launch" />
+```
+
+One style, Regular, with no name suffix (`file-code` → `FileCode`). The icons are outlines expanded to filled shapes in
+`currentColor`: `color` works as for Solar and `strokeWidth` does nothing. The lines are about 1.6 units wide on the
+24-unit canvas, close to Solar Linear's 1.5.
+
 ## License
 
 - Code: MIT (`LICENSE`).
@@ -84,3 +99,4 @@ One style, Outline, with no name suffix (`bell` → `Bell`). The icons are singl
 - withicons Sticker: **withicons Sticker by Evergrow, MIT** (`LICENSE-ICONS.md`). Keep its notice in copies of the
   icons.
 - Vadivam: **Vadivam by Praveen Juge, MIT** (`LICENSE-ICONS.md`). Keep its notice in copies of the icons.
+- Better Aiko: **Better Aiko by Lucas Van De Weerd, MIT** (`LICENSE-ICONS.md`). Keep its notice in copies of the icons.

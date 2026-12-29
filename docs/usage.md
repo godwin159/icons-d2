@@ -3,10 +3,10 @@
 Libraries, names, styles and accessibility. Examples use the React package, `@icons-d2/react`. For other platforms,
 see [Platforms](platforms.md).
 
-## Four libraries, one package
+## Five libraries, one package
 
-Solar is at the package root. Pixelarticons, Sticker and Vadivam have their own subpaths (`pixelarticons`, `sticker`,
-`vadivam`), so names never clash.
+Solar is at the package root. Pixelarticons, Sticker, Vadivam and Better Aiko have their own subpaths
+(`pixelarticons`, `sticker`, `vadivam`, `better-aiko`), so names never clash.
 
 | Library | Import from | Styles | Stroke width | License |
 | --- | --- | --- | --- | --- |
@@ -14,6 +14,7 @@ Solar is at the package root. Pixelarticons, Sticker and Vadivam have their own 
 | Pixelarticons | `@icons-d2/react/pixelarticons` | 3: Regular, Sharp, Solid | — (filled pixels) | MIT |
 | withicons Sticker | `@icons-d2/react/sticker` | 1: Sticker (multicolor) | 2 | MIT |
 | Vadivam | `@icons-d2/react/vadivam` | 1: Outline | 2 | MIT |
+| Better Aiko | `@icons-d2/react/better-aiko` | 1: Regular | — (filled shapes) | MIT |
 
 ```tsx
 // libraries.ts
@@ -21,11 +22,12 @@ import { BellLinear } from '@icons-d2/react'            // Solar
 import { Home, HomeSharp } from '@icons-d2/react/pixelarticons' // Pixelarticons
 import { Search } from '@icons-d2/react/sticker'               // withicons Sticker
 import { Bell } from '@icons-d2/react/vadivam'                 // Vadivam
+import { Rocket } from '@icons-d2/react/better-aiko'           // Better Aiko
 ```
 
 Pixelarticons' Regular style has no suffix (`home` → `Home`). The other styles add theirs (`home-sharp` →
-`HomeSharp`). `strokeWidth` defaults to each set's own width. Pixelarticons are filled, so `strokeWidth` does nothing.
-Use multiples of 24px to keep them crisp. Sticker icons keep their own colors, so `color` does nothing.
+`HomeSharp`). `strokeWidth` defaults to each set's own width. Pixelarticons and Better Aiko are filled, so `strokeWidth`
+does nothing. Use multiples of 24px to keep Pixelarticons crisp. Sticker icons keep their own colors, so `color` does nothing.
 
 ## Names and styles
 

@@ -1,10 +1,11 @@
-// Loads the icon sets this project ships (Iconify JSON packages) into one shape every platform target reads.
+// Loads the icon sets this project ships (Iconify JSON packages, or the same format in scripts/data/ for a set that is
+// not on Iconify) into one shape every platform target reads.
 //
-//   loadSets()   → [solar, pixelarticons, sticker, vadivam]   one context per set (see the IconSet doc below)
+//   loadSets()   → [solar, pixelarticons, sticker, vadivam, better-aiko]   one context per set (see the IconSet doc below)
 //   loadSet(id)  → a single set
 //
 // Licenses travel with every output: Solar is © 480 Design, CC BY 4.0 (attribution required); Pixelarticons,
-// withicons Sticker and Vadivam are MIT (keep the copyright and permission notice). See LICENSE-ICONS.md.
+// withicons Sticker, Vadivam and Better Aiko are MIT (keep the copyright and permission notice). See LICENSE-ICONS.md.
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
@@ -168,6 +169,27 @@ const DEFINITIONS = {
     // One style. Names like `square-dashed-top-solid` are shape names, not style suffixes.
     styles: [{ id: 'outline', label: 'Outline', suffix: '' }],
   },
+  'better-aiko': {
+    id: 'better-aiko',
+    label: 'Better Aiko',
+    // Not on Iconify: the icons its author added to Aiko, scaled from 20×20 to 24×24, in Iconify's JSON format.
+    data: 'scripts/data/better-aiko',
+    preview: 'https://gitguy268.github.io/better-aiko/',
+    subpath: 'better-aiko',
+    prefix: 'aiko',
+    // Outlines expanded to fills; no style draws with strokes, so strokeWidth never applies.
+    defaultStrokeWidth: 1.5,
+    license: {
+      spdx: 'MIT',
+      title: 'MIT',
+      url: 'https://github.com/Gitguy268/better-aiko/blob/main/LICENSE',
+      author: 'Lucas Van De Weerd',
+      authorUrl: 'https://github.com/Gitguy268/better-aiko',
+      attributionRequired: false,
+    },
+    // One style. Names like `align-center` or `file-x` are shape names, not style suffixes.
+    styles: [{ id: 'regular', label: 'Regular', suffix: '' }],
+  },
 }
 export const SET_IDS = Object.keys(DEFINITIONS)
 
@@ -188,18 +210,20 @@ export const SET_IDS = Object.keys(DEFINITIONS)
  *     elements   [[tag, attrs, children]]       parsed body, SVG attribute names (kebab-case)
  *     nodes      compacted, camelCased elements (the React package format)
  *   source     { set, version, author, license }   as Iconify reports it
+ *   origin     'Iconify solar@1.2.14'   where the data comes from, for people
+ *   preview(name)   web page that shows the icon
  *   banner(pkgName)   one-line provenance + license comment for generated files
  *   set, info, setVersion   the raw Iconify data
  */
 export function loadSet(id) {
   const def = DEFINITIONS[id]
   if (!def) throw new Error(`Unknown icon set "${id}". Known: ${SET_IDS.join(', ')}`)
-  const dir = dirname(require.resolve(`${def.iconify}/icons.json`))
+  const dir = def.data ? join(root, def.data) : dirname(require.resolve(`${def.iconify}/icons.json`))
   const read = file => JSON.parse(readFileSync(join(dir, file), 'utf8'))
   const set = read('icons.json')
   const info = read('info.json')
   const metadata = read('metadata.json')
-  const setVersion = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).version
+  const setVersion = def.data ? info.version : read('package.json').version
 
   const categoryOf = new Map()
   for (const [category, names] of Object.entries(metadata.categories ?? {})) for (const n of names) categoryOf.set(n, category)
@@ -256,11 +280,13 @@ export function loadSet(id) {
   for (const icon of icons) icon.stroked = strokedIds.has(icon.style)
 
   const source = { set: def.id, version: setVersion, author: info.author, license: info.license }
+  const origin = def.data ? `${def.license.authorUrl}@${setVersion}` : `Iconify ${def.id}@${setVersion}`
+  const preview = name => def.preview ?? `https://icon-sets.iconify.design/${def.id}/${name}/`
   const banner = pkg =>
-    `${pkg} — ${def.label} icons by ${def.license.author} (${def.license.title}), via Iconify ${def.iconify}@${setVersion}.` +
+    `${pkg} — ${def.label} icons by ${def.license.author} (${def.license.title}), ${def.data ? `from ${origin}` : `via Iconify ${def.iconify}@${setVersion}`}.` +
     (def.refine ? ' Modified by icons-d2; see LICENSE-ICONS.md.' : '')
   const { refine, derived, ...meta } = def
-  return { ...meta, multicolor: def.multicolor ?? false, styles, icons, set, info, setVersion, source, banner }
+  return { ...meta, multicolor: def.multicolor ?? false, styles, icons, set, info, setVersion, source, origin, preview, banner }
 }
 
 export const loadSets = () => SET_IDS.map(loadSet)

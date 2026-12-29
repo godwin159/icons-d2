@@ -1,7 +1,7 @@
 {
   "name": "@icons-d2/svelte",
   "version": "0.1.0",
-  "description": "Solar, Pixelarticons, withicons Sticker and Vadivam icons as typed Svelte 5 components with real SVG markup. 14,200+ icons: Solar (7 styles) at the root, Pixelarticons (3 styles) at /pixelarticons, multicolor withicons Sticker at /sticker, Vadivam outlines at /vadivam.",
+  "description": "Solar, Pixelarticons, withicons Sticker, Vadivam and Better Aiko icons as typed Svelte 5 components with real SVG markup. 14,300+ icons: Solar (7 styles) at the root, Pixelarticons (3 styles) at /pixelarticons, multicolor withicons Sticker at /sticker, Vadivam outlines at /vadivam, Better Aiko at /better-aiko.",
   "license": "MIT AND CC-BY-4.0",
   "repository": {
     "type": "git",
@@ -60,6 +60,17 @@
       "default": "./dist/vadivam/icons/*.svelte"
     },
     "./vadivam/manifest.json": "./dist/vadivam/manifest.json",
+    "./better-aiko": {
+      "types": "./dist/better-aiko/index.d.ts",
+      "svelte": "./dist/better-aiko/index.js",
+      "default": "./dist/better-aiko/index.js"
+    },
+    "./better-aiko/icons/*": {
+      "types": "./dist/better-aiko/icons/*.svelte.d.ts",
+      "svelte": "./dist/better-aiko/icons/*.svelte",
+      "default": "./dist/better-aiko/icons/*.svelte"
+    },
+    "./better-aiko/manifest.json": "./dist/better-aiko/manifest.json",
     "./icon-base": {
       "types": "./dist/IconBase.svelte.d.ts",
       "svelte": "./dist/IconBase.svelte",
@@ -80,6 +91,7 @@
     "pixelarticons",
     "pixel-art",
     "vadivam",
+    "better-aiko",
     "withicons",
     "multicolor",
     "svelte",
