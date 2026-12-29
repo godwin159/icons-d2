@@ -94,6 +94,20 @@ test('search_icons ranks the exact shape first', async () => {
   assert.equal(home.data.results[0].icons[0], 'home-linear')
 })
 
+test('search_icons accepts a style by id or label, in any case', async () => {
+  const names = async (style, set) => (await call('search_icons', { query: 'bell', style, set })).data.results.flatMap(r => r.icons)
+  const linear = await names('linear')
+  assert.ok(linear.length > 0 && linear.every(n => n.endsWith('-linear')))
+  assert.deepEqual(await names('Linear'), linear)
+  assert.deepEqual(await names(' Bold Duotone '), await names('bold-duotone'))
+  const unknown = await call('search_icons', { query: 'bell', style: 'nope' })
+  assert.equal(unknown.isError, true)
+  assert.match(unknown.text, /Unknown style "nope".*bold-duotone.*regular/)
+  const wrongSet = await call('search_icons', { query: 'bell', style: 'linear', set: 'vadivam' })
+  assert.equal(wrongSet.isError, true)
+  assert.match(wrongSet.text, /Unknown style "linear" in vadivam\. Known: outline\./)
+})
+
 test('get_icon returns SVG with size, color and scaled stroke', async () => {
   const { data } = await call('get_icon', { name: 'bell-linear', size: 32, color: '#9875ff', strokeWidth: 3 })
   assert.match(data.code, /^<svg [^>]*width="32" height="32"[^>]*color="#9875ff"/)
@@ -118,6 +132,28 @@ test('get_icon writes each platform snippet', async () => {
   }
   for (const [platform, needle] of Object.entries(expect)) {
     const { data } = await call('get_icon', { name: 'bell-linear', platform, color: '#9875ff' })
+    assert.ok(data.code.includes(needle), `${platform}: ${data.code}`)
+  }
+})
+
+test('get_icon escapes labels for each platform', async () => {
+  const cases = [
+    ['react', 'Bell', 'title="Bell"'],
+    ['react', 'Say "hi"', 'title={"Say \\"hi\\""}'],
+    ['react-native', 'Say "hi"', 'title={"Say \\"hi\\""}'],
+    ['svelte', 'Say "hi"', 'title={"Say \\"hi\\""}'],
+    ['svelte', 'Use {name}', 'title={"Use {name}"}'],
+    ['astro', 'Say "hi"', 'aria-label={"Say \\"hi\\""}'],
+    ['vue', 'Say "hi"', 'title="Say &quot;hi&quot;"'],
+    ['angular', "it's `x`", 'title="it\'s &#96;x&#96;"'],
+    ['angular', 'Pay ${x}', 'title="Pay &#36;{x}"'],
+    ['angular', 'Use {{ x }}', '[title]="\'Use &#92;u007b&#92;u007b x }}\'"'],
+    ['swift', 'Say "hi"', 'label: "Say \\"hi\\""'],
+    ['flutter', "it's $amount", "semanticLabel: 'it\\'s \\$amount'"],
+    ['android', 'Pay $amount', 'contentDescription = "Pay \\$amount"'],
+  ]
+  for (const [platform, label, needle] of cases) {
+    const { data } = await call('get_icon', { name: 'bell-linear', platform, label })
     assert.ok(data.code.includes(needle), `${platform}: ${data.code}`)
   }
 })

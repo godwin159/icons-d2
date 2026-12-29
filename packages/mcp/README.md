@@ -1,7 +1,7 @@
 # @icons-d2/mcp
 
-An [MCP](https://modelcontextprotocol.io) server for icons-d2. It lets an AI agent (Claude Code, Claude Desktop,
-Cursor, or any MCP client) search 14,364 icons and get them as SVG or as ready-to-paste code for your platform.
+An [MCP](https://modelcontextprotocol.io) server for icons-d2. It lets an AI agent (Claude Code, Codex, Cursor,
+GitHub Copilot, Gemini, Grok, Windsurf, Claude Desktop, or any MCP client) search 14,364 icons and get them as SVG or as ready-to-paste code for your platform.
 
 It runs on your machine over stdio. The icon data ships inside the package, so it needs no network and no account.
 
@@ -9,13 +9,33 @@ It runs on your machine over stdio. The icon data ships inside the package, so i
 
 ## Set up
 
-Claude Code:
+Requires Node 20 or later.
+
+### From the terminal
+
+Claude Code, Codex and Grok take the same command:
 
 ```bash
 claude mcp add icons-d2 -- npx -y @icons-d2/mcp
+codex mcp add icons-d2 -- npx -y @icons-d2/mcp
+grok mcp add icons-d2 -- npx -y @icons-d2/mcp
 ```
 
-Claude Desktop (`claude_desktop_config.json`), Cursor (`.cursor/mcp.json`) and most other clients:
+Claude Code adds it to the current project; put `--scope user` before the name for every project. Codex saves it
+in `~/.codex/config.toml` and Grok in `~/.grok/config.toml`, so both work in every project.
+
+Gemini CLI takes the command without `--` (with it, Gemini fails with "Not enough non-option arguments"):
+
+```bash
+gemini mcp add icons-d2 npx -y @icons-d2/mcp
+```
+
+It adds the server to the current project once you trust the folder. Put `--scope user` before the name for every
+project.
+
+### In a config file
+
+Cursor, Windsurf, Claude Desktop and most other clients read this entry:
 
 ```json
 {
@@ -28,7 +48,33 @@ Claude Desktop (`claude_desktop_config.json`), Cursor (`.cursor/mcp.json`) and m
 }
 ```
 
-Requires Node 20 or later.
+| Client         | File                                                                         |
+| -------------- | ---------------------------------------------------------------------------- |
+| Cursor         | `.cursor/mcp.json` in the project, or `~/.cursor/mcp.json` for every project |
+| Windsurf       | `~/.codeium/windsurf/mcp_config.json` (Manage MCPs, View raw config)         |
+| Claude Desktop | `claude_desktop_config.json` (Settings, Developer, Edit Config)              |
+
+If the file already lists servers, add the `icons-d2` entry next to them. Restart Claude Desktop, or press refresh in
+Windsurf, after saving.
+
+GitHub Copilot reads `.mcp.json` at the workspace root (or `~/.copilot/mcp-config.json` for every workspace) and
+also needs a type and a tool list:
+
+```json
+{
+  "mcpServers": {
+    "icons-d2": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@icons-d2/mcp"],
+      "tools": ["*"]
+    }
+  }
+}
+```
+
+Browser-based builders such as v0, Lovable and Bolt only connect to remote MCP servers by URL, so they can't run
+this one yet.
 
 ## Tools
 
