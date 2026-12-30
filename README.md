@@ -1,4 +1,20 @@
-# icons-d2
+<div align="center">
+
+<br/>
+
+<a href="https://icons.d2studio.dev"><img src="https://icons.d2studio.dev/readme-assets/logo.png" alt="D2 icons" width="240" /></a>
+
+<br/>
+
+### D2 icons – open-source static and animated icons for every platform
+
+[![npm](https://img.shields.io/npm/v/@icons-d2/react?style=flat-square&label=%40icons-d2%2Freact&color=785CFF)](https://www.npmjs.com/package/@icons-d2/react)
+[![Docs](https://img.shields.io/badge/Docs-icons.d2studio.dev-785CFF?style=flat-square)](https://icons.d2studio.dev/docs/installation)
+[![License](https://img.shields.io/badge/License-MIT%20%2B%20CC%20BY%204.0-785CFF?style=flat-square)](https://github.com/godwin159/icons-d2/blob/main/LICENSE-ICONS.md)
+
+</div>
+
+<br/>
 
 An open-source, multi-platform icon library: 14,263 icons in 12 styles from four open-source sets, plus animated icons.
 
@@ -12,7 +28,7 @@ An open-source, multi-platform icon library: 14,263 icons in 12 styles from four
 Every package is generated from Iconify's `@iconify-json/{solar,pixelarticons,withicons-sticker,vadivam}` data by
 `scripts/generate-icons.mjs` (one target per platform in `scripts/targets/`). The npm packages expose each set at its
 subpath; Swift and Flutter ship one library per set, and Android uses a drawable prefix per set (`solar_`, `px_`,
-`wis_`, `vad_`). Names are placeholders.
+`wis_`, `vad_`).
 
 | Package | Platform | Install from |
 | --- | --- | --- |
@@ -25,7 +41,7 @@ subpath; Swift and Flutter ship one library per set, and Android uses a drawable
 | `packages/swift` — `SolarIcons`, `Pixelarticons`, `StickerIcons`, `VadivamIcons` | SwiftUI, UIKit, AppKit | SwiftPM (root `Package.swift`) |
 | `packages/flutter` — `icons_d2` | Flutter 3.27+ (flutter_svg) | pub / git |
 | `packages/android` — `com.github.godwin159:icons-d2` | Android Vector Drawables, Compose and Views | Gradle (JitPack) |
-| `packages/animated` — `@icons-d2/animated` | Micro-animations for Solar Linear icons (Web Animations API, or baked CSS keyframes) | npm |
+| `packages/animated` — `@icons-d2/animated` | Animated icons in Solar's Linear style (Web Animations API, or baked CSS keyframes) | npm |
 | `packages/mcp` — `@icons-d2/mcp` | MCP server: AI agents search the icons and get SVG or platform code | npm |
 
 The docs are in [`docs/`](./docs/README.md): installation, per-platform usage, props, sizing and color, tree-shaking,
@@ -80,8 +96,12 @@ pnpm check      # build + typecheck + lint
 | `pnpm build:icons`  | `generate` + build every npm package                                         |
 | `pnpm test:packages`| Angular server-render checks and MCP server tool checks                      |
 | `pnpm build`        | Same as `build:icons`                                                        |
+| `pnpm check:packages` | Counts, exports, tarball contents and README header of every built npm package |
 | `pnpm typecheck`    | `tsc` in every workspace                                                     |
 | `pnpm run lint`     | oxlint                                                                       |
+
+To add your own static or animated icon, drop a file in `icons/` or `packages/animated/src/icons/`: see
+[Add an icon](./docs/contributing.md#add-an-icon).
 
 npm package output is git-ignored. The Swift, Flutter and Android sources are generated too but committed, because
 SwiftPM, pub and Gradle install them straight from git. Run `swift build` at the root to compile the Swift package.
@@ -93,7 +113,7 @@ The npm packages are `@icons-d2/react`, `react-native`, `vue`, `svelte`, `angula
 
 ```bash
 pnpm build                                              # generate and build every package
-pnpm -r --filter "./packages/*" exec npm pack --dry-run # check each package's file list
+pnpm check:packages                                     # counts, exports, tarball contents, README headers
 pnpm -r --filter "./packages/*" publish --access public # needs `npm login` and the @icons-d2 npm org
 ```
 

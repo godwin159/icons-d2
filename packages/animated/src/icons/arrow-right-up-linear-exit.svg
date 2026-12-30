@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" style="overflow:hidden">
+  <path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" d="M6.45 17.55L17.55 6.45M17.55 14.775V6.45H9.225"/>
+  <g transform="translate(-18.5 18.5)">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" style="width:24px;height:24px">
+      <path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" d="M6.45 17.55L17.55 6.45M17.55 14.775V6.45H9.225"/>
+    </svg>
+  </g>
+</svg>

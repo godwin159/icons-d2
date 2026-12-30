@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" style="overflow:hidden">
+  <path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" d="M20.332 13.362L5.06 20.172C3.677 20.789 2.241 19.419 2.927 18.136L5.842 12.675C6.069 12.25 6.069 11.75 5.842 11.325L2.927 5.864C2.241 4.581 3.677 3.211 5.06 3.828L20.332 10.638C21.556 11.184 21.556 12.816 20.332 13.362Z"/>
+  <g opacity="0">
+    <clipPath id="send">
+      <path d="M20.332 13.362L5.06 20.172C3.677 20.789 2.241 19.419 2.927 18.136L5.842 12.675C6.069 12.25 6.069 11.75 5.842 11.325L2.927 5.864C2.241 4.581 3.677 3.211 5.06 3.828L20.332 10.638C21.556 11.184 21.556 12.816 20.332 13.362Z"/>
+    </clipPath>
+    <radialGradient id="send-fill" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(11 12) scale(17.4 10.15)">
+      <stop offset="0.14" style="stop-color:var(--send-fill-1, oklch(86.5% 0.127 207.078))"/>
+      <stop offset="0.52" style="stop-color:var(--send-fill-2, oklch(77.7% 0.152 181.912))"/>
+      <stop offset="1" style="stop-color:var(--send-fill-2, oklch(77.7% 0.152 181.912));stop-opacity:0"/>
+    </radialGradient>
+    <g clip-path="url(#send)">
+      <rect x="-6" width="36" height="24" fill="url(#send-fill)" style="transform:translateX(-23px)"/>
+    </g>
+    <path d="M20.332 13.362L5.06 20.172C3.677 20.789 2.241 19.419 2.927 18.136L5.842 12.675C6.069 12.25 6.069 11.75 5.842 11.325L2.927 5.864C2.241 4.581 3.677 3.211 5.06 3.828L20.332 10.638C21.556 11.184 21.556 12.816 20.332 13.362Z" fill="none" stroke="oklch(20.5% 0 0)" stroke-width="1.5" stroke-linejoin="round" opacity="0"/>
+    <path d="M20.332 13.362L5.06 20.172C3.677 20.789 2.241 19.419 2.927 18.136L5.842 12.675C6.069 12.25 6.069 11.75 5.842 11.325L2.927 5.864C2.241 4.581 3.677 3.211 5.06 3.828L20.332 10.638C21.556 11.184 21.556 12.816 20.332 13.362Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  </g>
+</svg>

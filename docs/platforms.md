@@ -16,8 +16,8 @@ The same icons and names on every platform.
 | HTML / SVG | `@icons-d2/svg` | HTML | Fixed (1.5) |
 | WordPress | Custom HTML block | Block | Fixed in the markup |
 
-> **Names are placeholders.** Package names under `@icons-d2`, the Swift product, the pub package and the Gradle
-> coordinates may change.
+> **Some names are placeholders.** The Swift product, the pub package and the Gradle coordinates may change. The npm
+> names under `@icons-d2` won't.
 
 Each example below renders the Solar `bell-linear` icon in `#9875ff`.
 

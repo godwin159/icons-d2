@@ -1,6 +1,20 @@
-# @icons-d2/angular
+<div align="center">
 
-> Package name is a placeholder until the project picks its final one.
+<br/>
+
+<a href="https://icons.d2studio.dev"><img src="https://icons.d2studio.dev/readme-assets/logo.png" alt="D2 icons" width="240" /></a>
+
+<br/>
+
+### D2 icons – 14,200+ open-source icons for Angular
+
+[![npm](https://img.shields.io/npm/v/@icons-d2/angular?style=flat-square&label=%40icons-d2%2Fangular&color=785CFF)](https://www.npmjs.com/package/@icons-d2/angular)
+[![Docs](https://img.shields.io/badge/Docs-icons.d2studio.dev-785CFF?style=flat-square)](https://icons.d2studio.dev/docs/installation)
+[![License](https://img.shields.io/badge/License-MIT%20%2B%20CC%20BY%204.0-785CFF?style=flat-square)](https://github.com/godwin159/icons-d2/blob/main/LICENSE-ICONS.md)
+
+</div>
+
+<br/>
 
 [Solar](https://icon-sets.iconify.design/solar/), [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/),
 [withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/) and [Vadivam](https://icon-sets.iconify.design/vadivam/)

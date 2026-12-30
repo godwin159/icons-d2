@@ -176,4 +176,7 @@ test('list_animations lists the motions', async () => {
   const { data } = await call('list_animations')
   assert.ok(data.motions.some(m => m.icon === 'bell-linear' && m.trigger === 'hover'))
   assert.ok(data.motions.some(m => m.icon === 'hamburger-menu-linear' && m.trigger === 'toggle'))
+  assert.ok(data.motions.some(m => m.icon === 'sidebar-open-linear' && m.trigger === 'hold'))
+  assert.ok(data.motions.some(m => m.icon === 'sidebar-close-linear' && m.trigger === 'hold'))
+  assert.ok(data.motions.some(m => m.id === 'arrow-right-linear-relay' && m.icon === 'arrow-right-linear' && m.trigger === 'press' && m.ownSvg))
 })

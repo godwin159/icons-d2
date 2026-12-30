@@ -6,7 +6,7 @@ import { loadSets, type Icon, type IconSet } from './data.js'
 import { filterSets, findIcon, resolveSetId, resolveStyleId, search } from './search.js'
 import { credit, PLATFORMS, snippet, svgMarkup } from './snippets.js'
 
-export const VERSION = '0.1.1'
+export const VERSION = '0.1.2'
 
 const text = (value: string) => ({ content: [{ type: 'text' as const, text: value }] })
 const json = (value: unknown) => text(JSON.stringify(value, null, 2))
@@ -135,7 +135,7 @@ export function createServer(sets: IconSet[] = loadSets()): McpServer {
       const options = { size, color, strokeWidth, label }
       const code = snippet(icon, platform, options)
       const styles = icon.set.icons.filter(i => i.base === icon.base).map(i => i.name)
-      const motion = icon.set.id === 'solar' ? MOTIONS.find(m => m.name === icon.name) : undefined
+      const motions = icon.set.id === 'solar' ? MOTIONS.filter(m => m.name === icon.name) : []
       return json({
         icon: summary(icon),
         platform,
@@ -145,7 +145,9 @@ export function createServer(sets: IconSet[] = loadSets()): McpServer {
         svg: platform === 'svg' ? undefined : svgMarkup(icon, options),
         notes: code.notes.length ? code.notes : undefined,
         otherStyles: styles.length > 1 ? styles.filter(n => n !== icon.name) : undefined,
-        animated: motion ? `@icons-d2/animated has a "${motion.label}" motion (${motion.trigger}) for this icon. See list_animations.` : undefined,
+        animated: motions.length
+          ? `@icons-d2/animated has ${motions.map(m => `"${m.label}" (id ${m.id}, ${m.trigger})`).join(', ')} for this icon. See list_animations.`
+          : undefined,
         license: { spdx: icon.set.license.spdx, attributionRequired: icon.set.license.attributionRequired, credit: credit(icon.set) },
       })
     },
@@ -155,17 +157,17 @@ export function createServer(sets: IconSet[] = loadSets()): McpServer {
     'list_animations',
     {
       title: 'List animated icons',
-      description: 'Lists the micro-animations in @icons-d2/animated (Solar Linear icons) and how to play one on any icons-d2 icon.',
+      description: 'Lists the micro-animations in @icons-d2/animated (Solar Linear icons) and how to play one.',
       inputSchema: z.object({}),
       annotations: READ_ONLY,
     },
     async () =>
       json({
         install: 'npm i @icons-d2/animated',
-        motions: MOTIONS.map(({ name, label, trigger }) => ({ icon: name, motion: label, trigger })),
-        play: "import { playMotion } from '@icons-d2/animated'\n// svg: the <svg> element of the matching icon, from any icons-d2 web package\nplayMotion(svg, 'bell-linear') // hover motions: call on pointerenter\nplayMotion(svg, 'hamburger-menu-linear', { on: open }) // toggle motions",
-        bake: "import { bakeMotion } from '@icons-d2/animated'\nbakeMotion('bell-linear', svgMarkup)?.svg // standalone SVG that loops with CSS keyframes (runs in a browser)",
-        notes: ['hover motions play once per trigger; toggle motions animate between two states.', 'Reduced motion is respected: hover motions become a short opacity dip, toggles switch instantly.'],
+        motions: MOTIONS.map(({ id, name, label, trigger, press, ownSvg }) => ({ id, icon: name, motion: label, trigger, press: Boolean(press), ownSvg })),
+        play: "import { playMotion } from '@icons-d2/animated'\n// svg: the rendered <svg> of getMotion(id).svg, or of the matching icon from any icons-d2 web package when ownSvg is false\nplayMotion(svg, 'bell-linear') // hover motions: call on pointerenter\nplayMotion(svg, 'hamburger-menu-linear', { on: open }) // toggle motions\nplayMotion(svg, 'sidebar-open-linear', { on: hovered }) // hold motions: true on pointerenter, false on pointerleave\nplayMotion(svg, 'copy-linear-check', { press: true }) // hold motions with press: true, on click",
+        bake: "import { bakeMotion } from '@icons-d2/animated'\nbakeMotion('bell-linear')?.svg // standalone SVG that loops with CSS keyframes (runs in a browser)",
+        notes: ['hover motions play once per trigger; press motions play once per click; toggle motions animate between two states; hold motions keep a pose until you send them home.', 'Reduced motion is respected: hover and hold motions become a short opacity dip, toggles switch instantly.'],
       }),
   )
 

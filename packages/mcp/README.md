@@ -1,11 +1,25 @@
-# @icons-d2/mcp
+<div align="center">
+
+<br/>
+
+<a href="https://icons.d2studio.dev"><img src="https://icons.d2studio.dev/readme-assets/logo.png" alt="D2 icons" width="240" /></a>
+
+<br/>
+
+### D2 icons – 14,200+ open-source icons for your AI agent
+
+[![npm](https://img.shields.io/npm/v/@icons-d2/mcp?style=flat-square&label=%40icons-d2%2Fmcp&color=785CFF)](https://www.npmjs.com/package/@icons-d2/mcp)
+[![Docs](https://img.shields.io/badge/Docs-icons.d2studio.dev-785CFF?style=flat-square)](https://icons.d2studio.dev/docs/installation)
+[![License](https://img.shields.io/badge/License-MIT%20%2B%20CC%20BY%204.0-785CFF?style=flat-square)](https://github.com/godwin159/icons-d2/blob/main/LICENSE-ICONS.md)
+
+</div>
+
+<br/>
 
 An [MCP](https://modelcontextprotocol.io) server for icons-d2. It lets an AI agent (Claude Code, Codex, Cursor,
 GitHub Copilot, Gemini, Grok, Windsurf, Claude Desktop, or any MCP client) search 14,263 icons and get them as SVG or as ready-to-paste code for your platform.
 
 It runs on your machine over stdio. The icon data ships inside the package, so it needs no network and no account.
-
-> **The package name is a placeholder** until the project picks its final one.
 
 ## Set up
 

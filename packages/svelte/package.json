@@ -1,7 +1,7 @@
 {
   "name": "@icons-d2/svelte",
-  "version": "0.1.0",
-  "description": "Solar, Pixelarticons, withicons Sticker and Vadivam icons as typed Svelte 5 components with real SVG markup. 14,200+ icons: Solar (7 styles) at the root, Pixelarticons (3 styles) at /pixelarticons, multicolor withicons Sticker at /sticker, Vadivam outlines at /vadivam.",
+  "version": "0.1.1",
+  "description": "D2 icons for Svelte 5: 14,200+ open-source icons as typed components with real SVG markup. Solar, Pixelarticons, withicons Sticker and Vadivam.",
   "license": "MIT AND CC-BY-4.0",
   "repository": {
     "type": "git",
@@ -75,6 +75,7 @@
     "README.md"
   ],
   "keywords": [
+    "d2-icons",
     "icons",
     "solar",
     "pixelarticons",
