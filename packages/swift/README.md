@@ -1,7 +1,5 @@
 # SolarIcons, Pixelarticons, StickerIcons and VadivamIcons (Swift)
 
-> Package and product names are placeholders until the project picks its final name.
-
 Icons for SwiftUI, UIKit and AppKit, one library per icon set:
 
 | Library      | Icons                                                                                              | License |
