@@ -1,8 +1,6 @@
 <div align="center">
 
-<br/>
-
-<a href="https://icons.d2studio.dev"><img src="https://icons.d2studio.dev/readme-assets/logo.png" alt="D2 icons" width="240" /></a>
+<a href="https://icons.d2studio.dev"><img src="https://icons.d2studio.dev/readme-assets/logo.png" alt="D2 icons" width="100%" /></a>
 
 <br/>
 
@@ -12,6 +10,19 @@
 [![Docs](https://img.shields.io/badge/Docs-icons.d2studio.dev-785CFF?style=flat-square)](https://icons.d2studio.dev/docs/installation)
 [![License](https://img.shields.io/badge/License-MIT%20%2B%20CC%20BY%204.0-785CFF?style=flat-square)](https://github.com/godwin159/icons-d2/blob/main/LICENSE-ICONS.md)
 
+<br/>
+
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/home.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/search.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/heart.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/star.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/bell.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/camera.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/calendar.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/gift.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/rocket.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/cloud.svg" alt="" width="36" height="36" />&nbsp;
+
 </div>
 
 <br/>
@@ -19,11 +30,59 @@
 Animated icons in [Solar](https://icon-sets.iconify.design/solar/)'s Linear style. Each motion moves, scales, rotates or
 draws the icon's shapes with the Web Animations API. No dependencies; works in React, Vue, Svelte, Angular and plain HTML.
 
+## Installation
+
 ```bash
-npm i @icons-d2/animated
+npm install @icons-d2/animated
+# or
+pnpm add @icons-d2/animated
+# or
+yarn add @icons-d2/animated
 ```
 
-## Motions
+## Quick Start
+
+Each export carries its artwork (`svg`) and its motion (`play`), so one import is all you need:
+
+```js
+import { CopyLinearCheckAnimated, playMotion } from '@icons-d2/animated'
+
+const button = document.querySelector('#copy-button')
+button.innerHTML = CopyLinearCheckAnimated.svg
+const svg = button.querySelector('svg')
+const { id } = CopyLinearCheckAnimated
+button.addEventListener('pointerenter', () => playMotion(svg, id, { on: true }))
+button.addEventListener('pointerleave', () => playMotion(svg, id, { on: false }))
+button.addEventListener('click', () => playMotion(svg, id, { press: true }))
+```
+
+`playMotion` looks icons up by id, so it brings every motion with it. To bundle only the icon you use, import it on its
+own and call its `play` (or `press`):
+
+```js
+import RefreshLinearAnimated from '@icons-d2/animated/icons/refresh-linear'
+
+RefreshLinearAnimated.play(svg, { reduced: false, on: false })
+```
+
+### CDN / HTML Script Tag
+
+No install or build step:
+
+```html
+<button id="bell" aria-label="Notifications"></button>
+
+<script type="module">
+  import bell from 'https://cdn.jsdelivr.net/npm/@icons-d2/animated@0.2.0/dist/generated/icons/bell-linear.js'
+
+  const button = document.querySelector('#bell')
+  button.innerHTML = bell.svg
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  button.addEventListener('pointerenter', () => bell.play(button.firstChild, { reduced, on: false }))
+</script>
+```
+
+## Icons
 
 <!-- motions -->
 
@@ -65,32 +124,7 @@ become a short opacity dip and toggles switch instantly.
 Icons with their own artwork move shapes the plain Solar icon doesn't have, so render their `svg`. The others play on
 the matching icon from any icons-d2 package too.
 
-## Use an animated icon
-
-Each export carries its artwork (`svg`) and its motion (`play`), so one import is all you need:
-
-```js
-import { CopyLinearCheckAnimated, playMotion } from '@icons-d2/animated'
-
-const button = document.querySelector('#copy-button')
-button.innerHTML = CopyLinearCheckAnimated.svg
-const svg = button.querySelector('svg')
-const { id } = CopyLinearCheckAnimated
-button.addEventListener('pointerenter', () => playMotion(svg, id, { on: true }))
-button.addEventListener('pointerleave', () => playMotion(svg, id, { on: false }))
-button.addEventListener('click', () => playMotion(svg, id, { press: true }))
-```
-
-`playMotion` looks icons up by id, so it brings every motion with it. To bundle only the icon you use, import it on its
-own and call its `play` (or `press`):
-
-```js
-import RefreshLinearAnimated from '@icons-d2/animated/icons/refresh-linear'
-
-RefreshLinearAnimated.play(svg, { reduced: false, on: false })
-```
-
-## Play a motion
+## With a Framework
 
 ```tsx
 import { useRef } from 'react'
@@ -107,7 +141,7 @@ export function BellButton() {
 }
 ```
 
-`playMotion(svg, name, { on, reduced })` returns the running `Animation`s, or `[]` when the icon has no motion.
+`playMotion(svg, id, { on, press, reduced })` returns the running `Animation`s, or `[]` when the icon has no motion.
 `reduced` defaults to the user's `prefers-reduced-motion` setting. Let a hover or press motion finish before you start it again:
 check `animations.some(a => a.playState === 'running')`.
 
@@ -124,7 +158,7 @@ document.querySelector('#menu-button').addEventListener('click', () => {
 })
 ```
 
-## Bake a motion into an SVG file
+## Bake a Motion into an SVG File
 
 `bakeMotion(id, svgMarkup?)` returns the icon as a standalone SVG that animates on a loop with CSS keyframes and no
 script, for an `<img>`, a design tool or a platform without the Web Animations API. It runs in a browser.
@@ -148,6 +182,21 @@ baked.css    // the keyframes on their own
 - `playMotion(svg, id, { on, press, reduced })`: plays a motion on a rendered icon.
 - `bakeMotion(id, svgMarkup?)`: bakes a motion into CSS keyframes.
 - `partsOf(svg)`, `EASE_OUT`, `EASE_IN_OUT`: helpers for writing your own motions.
+
+## Other Platforms
+
+| Platform | Package | Install from |
+| --- | --- | --- |
+| React | [`@icons-d2/react`](https://www.npmjs.com/package/@icons-d2/react) | npm |
+| React Native | [`@icons-d2/react-native`](https://www.npmjs.com/package/@icons-d2/react-native) | npm |
+| Vue | [`@icons-d2/vue`](https://www.npmjs.com/package/@icons-d2/vue) | npm |
+| Svelte | [`@icons-d2/svelte`](https://www.npmjs.com/package/@icons-d2/svelte) | npm |
+| Angular | [`@icons-d2/angular`](https://www.npmjs.com/package/@icons-d2/angular) | npm |
+| SVG files | [`@icons-d2/svg`](https://www.npmjs.com/package/@icons-d2/svg) | npm |
+| AI agents (MCP) | [`@icons-d2/mcp`](https://www.npmjs.com/package/@icons-d2/mcp) | npm |
+| SwiftUI, UIKit, AppKit | [Setup guide](https://github.com/godwin159/icons-d2/tree/main/packages/swift#readme) | Swift Package Manager |
+| Flutter | [Setup guide](https://github.com/godwin159/icons-d2/tree/main/packages/flutter#readme) | git |
+| Android | [Setup guide](https://github.com/godwin159/icons-d2/tree/main/packages/android#readme) | JitPack |
 
 ## License
 
