@@ -12,20 +12,36 @@
 [![Docs](https://img.shields.io/badge/Docs-icons.d2studio.dev-785CFF?style=flat-square)](https://icons.d2studio.dev/docs/installation)
 [![License](https://img.shields.io/badge/License-MIT%20%2B%20CC%20BY%204.0-785CFF?style=flat-square)](https://github.com/godwin159/icons-d2/blob/main/LICENSE-ICONS.md)
 
+<br/>
+
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/home.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/search.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/heart.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/star.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/bell.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/camera.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/calendar.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/gift.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/rocket.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/cloud.svg" alt="" width="36" height="36" />&nbsp;
+
 </div>
 
 <br/>
 
-[Solar](https://icon-sets.iconify.design/solar/), [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/),
-[withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/) and [Vadivam](https://icon-sets.iconify.design/vadivam/)
-icons as tree-shakeable, typed Vue 3 components. Solar (10,157 icons in seven styles: Linear, Line Duotone, Line Dual, Broken,
-Outline, Bold, Bold Duotone) is at the package root, Pixelarticons (1,036 icons in three styles) at
-[`/pixelarticons`](#pixelarticons), withicons Sticker (1,000 multicolor icons) at [`/sticker`](#withicons-sticker) and
-Vadivam (2,070 outline icons) at [`/vadivam`](#vadivam).
+14,263 icons from four open-source sets as typed Vue 3 components. Import one icon and only that icon lands in your bundle.
+
+## Installation
 
 ```bash
-npm i @icons-d2/vue
+npm install @icons-d2/vue
+# or
+pnpm add @icons-d2/vue
+# or
+yarn add @icons-d2/vue
 ```
+
+## Quick Start
 
 ```vue
 <script setup lang="ts">
@@ -38,6 +54,8 @@ import { HomeLinear, StarBold } from '@icons-d2/vue'
 </template>
 ```
 
+## Options & Props
+
 | Prop          | Type               | Default          | Notes                                                 |
 | ------------- | ------------------ | ---------------- | ----------------------------------------------------- |
 | `size`        | `number \| string` | `24`             | Width and height                                      |
@@ -49,7 +67,18 @@ Other attributes (`class`, `style`, `aria-*`, listeners) fall through to the `<s
 extra SVG content inside it. Deep imports work too: `import HomeLinear from '@icons-d2/vue/icons/home-linear'`.
 Requires Vue 3.5 or later (icons with masks use `useId()` for SSR-safe unique ids).
 
-## Pixelarticons
+## Icon Sets
+
+| Set | Import from | Icons | Styles | License |
+| --- | --- | --- | --- | --- |
+| [Solar](https://icon-sets.iconify.design/solar/) | `@icons-d2/vue` | 10,157 | Linear, Line Duotone, Line Dual, Broken, Outline, Bold, Bold Duotone | CC BY 4.0 |
+| [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/) | `@icons-d2/vue/pixelarticons` | 1,036 | Regular, Sharp, Solid | MIT |
+| [withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/) | `@icons-d2/vue/sticker` | 1,000 | Sticker (multicolor) | MIT |
+| [Vadivam](https://icon-sets.iconify.design/vadivam/) | `@icons-d2/vue/vadivam` | 2,070 | Outline | MIT |
+
+Names can repeat across sets, so each set has its own entry point.
+
+### Pixelarticons
 
 [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/) by Gerrit Halfmann (1,036 icons: 652 shapes in three
 styles) live at the `/pixelarticons` subpath, with the same props as Solar. Names can repeat across sets, so each set
@@ -72,7 +101,7 @@ Regular has no name suffix (`home` → `Home`); Sharp adds `-sharp` (332 icons, 
 icons, `MugSolid`). The icons are filled shapes on a 24-unit pixel grid, so `strokeWidth` does nothing; sizes that are
 multiples of 24 keep every pixel crisp. They paint in `currentColor`, so `color` works as for Solar.
 
-## withicons Sticker
+### withicons Sticker
 
 [withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/) by Evergrow (1,000 icons in one style) lives at
 the `/sticker` subpath.
@@ -93,7 +122,7 @@ Names have no suffix (`home` → `Home`). The icons are multicolor: each keeps i
 line, white fill, shine, soft shadow, sparkles), so `color` has no effect. `strokeWidth` defaults to `2`, the colored
 line; the outline (3.1) and shine (0.64) scale with it, so `:stroke-width="3"` thickens every stroke by the same ratio.
 
-## Vadivam
+### Vadivam
 
 [Vadivam](https://icon-sets.iconify.design/vadivam/) by Praveen Juge (2,070 icons in one style, Outline) lives at the
 `/vadivam` subpath.
@@ -112,6 +141,21 @@ Deep imports: `import Bell from '@icons-d2/vue/vadivam/icons/bell'`.
 
 Names have no suffix (`bell` → `Bell`). The icons are single-color strokes with round caps, painted in `currentColor`,
 so `color` works as for Solar. `strokeWidth` defaults to `2`, the set's native width.
+
+## Other Platforms
+
+| Platform | Package | Install from |
+| --- | --- | --- |
+| React | [`@icons-d2/react`](https://www.npmjs.com/package/@icons-d2/react) | npm |
+| React Native | [`@icons-d2/react-native`](https://www.npmjs.com/package/@icons-d2/react-native) | npm |
+| Svelte | [`@icons-d2/svelte`](https://www.npmjs.com/package/@icons-d2/svelte) | npm |
+| Angular | [`@icons-d2/angular`](https://www.npmjs.com/package/@icons-d2/angular) | npm |
+| SVG files | [`@icons-d2/svg`](https://www.npmjs.com/package/@icons-d2/svg) | npm |
+| Animated icons | [`@icons-d2/animated`](https://www.npmjs.com/package/@icons-d2/animated) | npm |
+| AI agents (MCP) | [`@icons-d2/mcp`](https://www.npmjs.com/package/@icons-d2/mcp) | npm |
+| SwiftUI, UIKit, AppKit | [Setup guide](https://github.com/godwin159/icons-d2/tree/main/packages/swift#readme) | Swift Package Manager |
+| Flutter | [Setup guide](https://github.com/godwin159/icons-d2/tree/main/packages/flutter#readme) | git |
+| Android | [Setup guide](https://github.com/godwin159/icons-d2/tree/main/packages/android#readme) | JitPack |
 
 ## License
 

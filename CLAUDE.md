@@ -18,7 +18,7 @@ This repo is public, or will be. It holds only what icons-d2 offers for free.
 - Style guides, design tokens, colour and motion tokens, site CSS (`index.css`, `styles/`).
 - Font files (`.woff`, `.woff2`, `.ttf`, `.otf`) and the `@font-face` styling for them.
 - The logo and its animation, and the favicon. One exception: the README headers show the logo image by its hosted URL
-  (`https://icons.d2studio.dev/readme-assets/logo.png`). The file itself stays out of this repo.
+  (`https://icons.d2studio.dev/readme-assets/logo.png`, or `logo-dark.png` for GitHub's dark theme). The files stay out of this repo.
 - Site scripts: `sync-d2-tokens.mjs`, `check-search-terms.mjs`, `scripts/targets/site.mjs`.
 - Anything else premium, now or planned. When unsure which side something is on, ask before adding it.
 

@@ -12,22 +12,39 @@
 [![Docs](https://img.shields.io/badge/Docs-icons.d2studio.dev-785CFF?style=flat-square)](https://icons.d2studio.dev/docs/installation)
 [![License](https://img.shields.io/badge/License-MIT%20%2B%20CC%20BY%204.0-785CFF?style=flat-square)](https://github.com/godwin159/icons-d2/blob/main/LICENSE-ICONS.md)
 
+<br/>
+
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/home.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/search.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/heart.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/star.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/bell.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/camera.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/calendar.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/gift.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/rocket.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/cloud.svg" alt="" width="36" height="36" />&nbsp;
+
 </div>
 
 <br/>
 
-[Solar](https://icon-sets.iconify.design/solar/), [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/),
-[withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/) and [Vadivam](https://icon-sets.iconify.design/vadivam/)
-icons as typed React Native components built on [react-native-svg](https://github.com/software-mansion/react-native-svg).
-Solar (10,157 icons in seven styles: Linear, Line Duotone, Line Dual, Broken, Outline, Bold, Bold Duotone) is at the package root,
-Pixelarticons (1,036 icons in three styles) at [`/pixelarticons`](#pixelarticons), withicons Sticker (1,000 multicolor
-icons) at [`/sticker`](#withicons-sticker) and Vadivam (2,070 outline icons) at [`/vadivam`](#vadivam).
-Works with Expo and react-native-web.
+14,263 icons from four open-source sets as typed components built on
+[react-native-svg](https://github.com/software-mansion/react-native-svg). Works with Expo and react-native-web.
+
+## Installation
 
 ```bash
-npm i @icons-d2/react-native react-native-svg
-# Expo: npx expo install react-native-svg
+npm install @icons-d2/react-native react-native-svg
+# or
+pnpm add @icons-d2/react-native react-native-svg
+# or
+yarn add @icons-d2/react-native react-native-svg
 ```
+
+With Expo, add the peer dependency with `npx expo install react-native-svg`.
+
+## Quick Start
 
 ```tsx
 import HomeLinear from '@icons-d2/react-native/icons/home-linear'
@@ -47,6 +64,8 @@ Named imports work too (`import { HomeLinear, StarBold } from '@icons-d2/react-n
 tree-shake, so the barrel pulls every icon into your bundle. Prefer the deep imports above:
 `import HomeLinear from '@icons-d2/react-native/icons/home-linear'`.
 
+## Options & Props
+
 | Prop          | Type               | Default          | Notes                                                                   |
 | ------------- | ------------------ | ---------------- | ----------------------------------------------------------------------- |
 | `size`        | `number \| string` | `24`             | Width and height                                                        |
@@ -58,7 +77,18 @@ Other props (`style`, `onPress`, `testID`, accessibility props, …) go to react
 the `Svg` instance. With a `title` or `accessibilityLabel` the icon is `accessible` with role `image`; otherwise it is
 excluded from the accessibility tree. Each component also has a static `iconName` (`HomeLinear.iconName === 'home-linear'`).
 
-## Pixelarticons
+## Icon Sets
+
+| Set | Import from | Icons | Styles | License |
+| --- | --- | --- | --- | --- |
+| [Solar](https://icon-sets.iconify.design/solar/) | `@icons-d2/react-native` | 10,157 | Linear, Line Duotone, Line Dual, Broken, Outline, Bold, Bold Duotone | CC BY 4.0 |
+| [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/) | `@icons-d2/react-native/pixelarticons` | 1,036 | Regular, Sharp, Solid | MIT |
+| [withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/) | `@icons-d2/react-native/sticker` | 1,000 | Sticker (multicolor) | MIT |
+| [Vadivam](https://icon-sets.iconify.design/vadivam/) | `@icons-d2/react-native/vadivam` | 2,070 | Outline | MIT |
+
+Names can repeat across sets, so each set has its own entry point.
+
+### Pixelarticons
 
 [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/) by Gerrit Halfmann (1,036 icons: 652 shapes in three
 styles) live at the `/pixelarticons` subpath, with the same props as Solar. Names can repeat across sets, so each set
@@ -85,7 +115,7 @@ Regular has no name suffix (`home` → `Home`); Sharp adds `-sharp` (332 icons, 
 icons, `MugSolid`). The icons are filled shapes on a 24-unit pixel grid, so `strokeWidth` does nothing; sizes that are
 multiples of 24 keep every pixel crisp. They paint in `currentColor`, so `color` works as for Solar.
 
-## withicons Sticker
+### withicons Sticker
 
 [withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/) by Evergrow (1,000 icons in one style) lives at
 the `/sticker` subpath.
@@ -104,7 +134,7 @@ Names have no suffix (`home` → `Home`). The icons are multicolor: each keeps i
 line, white fill, shine, soft shadow, sparkles), so `color` has no effect. `strokeWidth` defaults to `2`, the colored
 line; the outline (3.1) and shine (0.64) scale with it, so `strokeWidth={3}` thickens every stroke by the same ratio.
 
-## Vadivam
+### Vadivam
 
 [Vadivam](https://icon-sets.iconify.design/vadivam/) by Praveen Juge (2,070 icons in one style, Outline) lives at the
 `/vadivam` subpath.
@@ -121,6 +151,21 @@ The barrel is `@icons-d2/react-native/vadivam`; prefer deep imports.
 
 Names have no suffix (`bell` → `Bell`). The icons are single-color strokes with round caps, painted in `currentColor`,
 so `color` works as for Solar. `strokeWidth` defaults to `2`, the set's native width.
+
+## Other Platforms
+
+| Platform | Package | Install from |
+| --- | --- | --- |
+| React | [`@icons-d2/react`](https://www.npmjs.com/package/@icons-d2/react) | npm |
+| Vue | [`@icons-d2/vue`](https://www.npmjs.com/package/@icons-d2/vue) | npm |
+| Svelte | [`@icons-d2/svelte`](https://www.npmjs.com/package/@icons-d2/svelte) | npm |
+| Angular | [`@icons-d2/angular`](https://www.npmjs.com/package/@icons-d2/angular) | npm |
+| SVG files | [`@icons-d2/svg`](https://www.npmjs.com/package/@icons-d2/svg) | npm |
+| Animated icons | [`@icons-d2/animated`](https://www.npmjs.com/package/@icons-d2/animated) | npm |
+| AI agents (MCP) | [`@icons-d2/mcp`](https://www.npmjs.com/package/@icons-d2/mcp) | npm |
+| SwiftUI, UIKit, AppKit | [Setup guide](https://github.com/godwin159/icons-d2/tree/main/packages/swift#readme) | Swift Package Manager |
+| Flutter | [Setup guide](https://github.com/godwin159/icons-d2/tree/main/packages/flutter#readme) | git |
+| Android | [Setup guide](https://github.com/godwin159/icons-d2/tree/main/packages/android#readme) | JitPack |
 
 ## License
 

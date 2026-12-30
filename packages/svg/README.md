@@ -12,17 +12,56 @@
 [![Docs](https://img.shields.io/badge/Docs-icons.d2studio.dev-785CFF?style=flat-square)](https://icons.d2studio.dev/docs/installation)
 [![License](https://img.shields.io/badge/License-MIT%20%2B%20CC%20BY%204.0-785CFF?style=flat-square)](https://github.com/godwin159/icons-d2/blob/main/LICENSE-ICONS.md)
 
+<br/>
+
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/home.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/search.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/heart.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/star.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/bell.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/camera.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/calendar.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/gift.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/rocket.svg" alt="" width="36" height="36" />&nbsp;
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.0/sticker/svg/cloud.svg" alt="" width="36" height="36" />&nbsp;
+
 </div>
 
 <br/>
 
-[Solar](https://icon-sets.iconify.design/solar/), [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/),
-[withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/) and [Vadivam](https://icon-sets.iconify.design/vadivam/)
-icons as plain SVG files and per-style sprites, for stacks without a component package: plain HTML, server templates,
-CSS, Rails, Django, Laravel, Astro, design tools.
+14,263 icons from four open-source sets as SVG files and per-style sprites, for stacks without a component package: plain
+HTML, CSS, server templates, Rails, Django, Laravel, Astro, design tools.
+
+## Installation
 
 ```bash
-npm i @icons-d2/svg
+npm install @icons-d2/svg
+# or
+pnpm add @icons-d2/svg
+# or
+yarn add @icons-d2/svg
+```
+
+## Quick Start
+
+Copy the files you need into your static assets, then use an icon as an image, inline its markup, or reference a sprite
+symbol:
+
+```html
+<img src="/icons/bell-linear.svg" width="24" height="24" alt="" />
+
+<svg width="24" height="24" aria-hidden="true"><use href="/icons/linear.svg#bell" /></svg>
+```
+
+Icons use `currentColor` (except withicons Sticker), so set `color` on an inlined or sprite icon, or on its parent.
+Browsers only resolve `<use href>` for same-origin files.
+
+### CDN / HTML
+
+No install or build step:
+
+```html
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.1/svg/bell-linear.svg" width="24" height="24" alt="" />
 ```
 
 ## Files
@@ -32,43 +71,49 @@ npm i @icons-d2/svg
   with a `<symbol id="<shape>">` per icon.
 - `manifest.json` — every icon's name, shape, style and category.
 
-Solar is at the package root. The other sets have the same layout (`svg/`, `sprite/`, `manifest.json`) in their own
-folder, because names can repeat across sets:
+## Icon Sets
 
-| Set | Folder | Sprites |
-| --- | ------ | ------- |
-| [Pixelarticons](#pixelarticons) (1,036 icons) | `pixelarticons/` | `regular`, `sharp`, `solid` |
-| [withicons Sticker](#withicons-sticker) (1,000 icons) | `sticker/` | `sticker` |
-| [Vadivam](#vadivam) (2,070 icons) | `vadivam/` | `outline` |
+| Set | Folder | Icons | Styles | License |
+| --- | --- | --- | --- | --- |
+| [Solar](https://icon-sets.iconify.design/solar/) | package root | 10,157 | Linear, Line Duotone, Line Dual, Broken, Outline, Bold, Bold Duotone | CC BY 4.0 |
+| [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/) | `pixelarticons/` | 1,036 | Regular, Sharp, Solid | MIT |
+| [withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/) | `sticker/` | 1,000 | Sticker (multicolor) | MIT |
+| [Vadivam](https://icon-sets.iconify.design/vadivam/) | `vadivam/` | 2,070 | Outline | MIT |
 
-## Usage
+Names can repeat across sets, so each set has its own folder.
 
-Inline the file, or reference a sprite symbol:
-
-```html
-<svg width="24" height="24" aria-hidden="true"><use href="/icons/linear.svg#bell" /></svg>
-```
-
-Icons use `currentColor` (except withicons Sticker), so set `color` on the icon or its parent. Copy the sprite you
-need into your static assets; browsers only resolve `<use href>` for same-origin files.
-
-## Pixelarticons
+### Pixelarticons
 
 `pixelarticons/svg/<name>.svg` (`home.svg`, `home-sharp.svg`, `mug-solid.svg`) and `pixelarticons/sprite/<style>.svg`.
 Regular has no name suffix; Sharp (332 icons) adds `-sharp` and Solid (53 icons) `-solid`. The icons are filled pixel
 shapes in `currentColor`, with no strokes; sizes that are multiples of 24 keep every pixel crisp.
 
-## withicons Sticker
+### withicons Sticker
 
 `sticker/svg/<name>.svg` (`home.svg`, `search.svg`, no suffix) and one sprite, `sticker/sprite/sticker.svg`. These icons
 are multicolor: each file keeps its own palette (dark outline, colored line, white fill, shine, soft shadow, sparkles)
 instead of `currentColor`, so CSS `color` does not change them. The colored line is drawn at stroke width 2, the outline
 at 3.1 and the shine at 0.64.
 
-## Vadivam
+### Vadivam
 
 `vadivam/svg/<name>.svg` (`bell.svg`, `mail-check.svg`, no suffix) and one sprite, `vadivam/sprite/outline.svg`. The
 icons are single-color strokes with round caps in `currentColor`, drawn at stroke width 2.
+
+## Other Platforms
+
+| Platform | Package | Install from |
+| --- | --- | --- |
+| React | [`@icons-d2/react`](https://www.npmjs.com/package/@icons-d2/react) | npm |
+| React Native | [`@icons-d2/react-native`](https://www.npmjs.com/package/@icons-d2/react-native) | npm |
+| Vue | [`@icons-d2/vue`](https://www.npmjs.com/package/@icons-d2/vue) | npm |
+| Svelte | [`@icons-d2/svelte`](https://www.npmjs.com/package/@icons-d2/svelte) | npm |
+| Angular | [`@icons-d2/angular`](https://www.npmjs.com/package/@icons-d2/angular) | npm |
+| Animated icons | [`@icons-d2/animated`](https://www.npmjs.com/package/@icons-d2/animated) | npm |
+| AI agents (MCP) | [`@icons-d2/mcp`](https://www.npmjs.com/package/@icons-d2/mcp) | npm |
+| SwiftUI, UIKit, AppKit | [Setup guide](https://github.com/godwin159/icons-d2/tree/main/packages/swift#readme) | Swift Package Manager |
+| Flutter | [Setup guide](https://github.com/godwin159/icons-d2/tree/main/packages/flutter#readme) | git |
+| Android | [Setup guide](https://github.com/godwin159/icons-d2/tree/main/packages/android#readme) | JitPack |
 
 ## License
 
