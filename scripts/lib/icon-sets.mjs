@@ -5,7 +5,7 @@
 //
 // Licenses travel with every output: Solar is © 480 Design, CC BY 4.0 (attribution required); Pixelarticons,
 // withicons Sticker and Vadivam are MIT (keep the copyright and permission notice). See LICENSE-ICONS.md.
-import { readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -44,7 +44,7 @@ export const camel = attr => (/^(data|aria)-/.test(attr) ? attr : attr.replace(/
 export function parseBody(body, { camelCase = false } = {}) {
   const rootNode = ['root', {}, []]
   const stack = [rootNode]
-  const tagRe = /<(\/?)([a-zA-Z]+)((?:\s+[a-zA-Z:-]+="[^"]*")*)\s*(\/?)>/g
+  const tagRe = /<(\/?)([a-zA-Z]+)((?:\s+[a-zA-Z][\w:-]*="[^"]*")*)\s*(\/?)>/g
   let last = 0
   for (const m of body.matchAll(tagRe)) {
     if (body.slice(last, m.index).trim()) throw new Error(`Unexpected text in body: ${body}`)
@@ -56,7 +56,7 @@ export function parseBody(body, { camelCase = false } = {}) {
       continue
     }
     const attrs = {}
-    for (const a of rawAttrs.matchAll(/([a-zA-Z:-]+)="([^"]*)"/g)) attrs[camelCase ? camel(a[1]) : a[1]] = a[2]
+    for (const a of rawAttrs.matchAll(/([a-zA-Z][\w:-]*)="([^"]*)"/g)) attrs[camelCase ? camel(a[1]) : a[1]] = a[2]
     const node = [tag, attrs, []]
     stack.at(-1)[2].push(node)
     if (!selfClosing) stack.push(node)
@@ -171,6 +171,33 @@ const DEFINITIONS = {
 }
 export const SET_IDS = Object.keys(DEFINITIONS)
 
+/** Presentation attributes a design tool may leave on the root <svg>. They move to a <g>, since only the body is kept. */
+const INHERITED = ['fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'fill-rule', 'clip-rule']
+
+/**
+ * Icons added to a set by hand: every icons/<set id>/<name>.svg, as { name, category, body }. The name follows the
+ * set's own naming (Solar needs a style suffix: `rocket-linear.svg`). `data-category` on the <svg> sets the category.
+ */
+function localIcons(def) {
+  const dir = join(root, 'icons', def.id)
+  if (!existsSync(dir)) return []
+  return readdirSync(dir)
+    .filter(f => f.endsWith('.svg'))
+    .map(file => {
+      const at = `icons/${def.id}/${file}`
+      const name = file.slice(0, -4)
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) throw new Error(`${at}: name must be kebab-case`)
+      const markup = readFileSync(join(dir, file), 'utf8').replace(/<\?xml[^>]*>|<!--[\s\S]*?-->/g, '').replace(/\s+/g, ' ').replace(/> </g, '><').trim()
+      const [svg] = parseBody(markup)
+      if (svg?.[0] !== 'svg' || svg[1].viewBox !== '0 0 24 24') throw new Error(`${at}: needs one <svg> with viewBox="0 0 24 24"`)
+      const inner = markup.slice(markup.indexOf('>') + 1, markup.lastIndexOf('</svg>'))
+      const color = !def.multicolor && inner.concat(markup.slice(0, markup.indexOf('>'))).match(/(?:fill|stroke)="(?!none"|currentColor"|url\()([^"]+)"/)
+      if (color) throw new Error(`${at}: ${def.label} icons are drawn in currentColor, found ${color[0]}`)
+      const inherited = INHERITED.filter(a => svg[1][a]).map(a => ` ${a}="${svg[1][a]}"`).join('')
+      return { name, category: svg[1]['data-category'], body: inherited ? `<g${inherited}>${inner}</g>` : inner }
+    })
+}
+
 /**
  * One icon set, ready for the targets:
  *   id, label, subpath, prefix, defaultStrokeWidth, license   from the definition above
@@ -231,6 +258,13 @@ export function loadSet(id) {
       add(derivedName, base, target, derived.body(def.refine ? def.refine(raw, derived.style, base) : raw, derivedName), categoryOf.get(name), [])
     }
   }
+  const local = localIcons(def)
+  for (const { name, category, body } of local) {
+    const style = bySuffix.find(s => name.endsWith(`-${s.suffix}`)) ?? plain
+    if (!style) throw new Error(`icons/${def.id}/${name}.svg: name must end in a style: ${bySuffix.map(s => `-${s.suffix}`).join(', ')}`)
+    // Drawn for this library, so the set's refinement doesn't apply.
+    add(name, style.suffix ? name.slice(0, -(style.suffix.length + 1)) : name, style, body, category, [])
+  }
   function add(name, base, style, body, category, aliases) {
     const component = pascal(name)
     if (seen.has(component)) throw new Error(`${def.label}: component name clash: ${name} and ${seen.get(component)}`)
@@ -258,7 +292,8 @@ export function loadSet(id) {
   const source = { set: def.id, version: setVersion, author: info.author, license: info.license }
   const banner = pkg =>
     `${pkg} — ${def.label} icons by ${def.license.author} (${def.license.title}), via Iconify ${def.iconify}@${setVersion}.` +
-    (def.refine ? ' Modified by icons-d2; see LICENSE-ICONS.md.' : '')
+    (def.refine ? ' Modified by icons-d2; see LICENSE-ICONS.md.' : '') +
+    (local.length ? ` Includes ${local.length} icon${local.length > 1 ? 's' : ''} added by icons-d2 (MIT).` : '')
   const { refine, derived, ...meta } = def
   return { ...meta, multicolor: def.multicolor ?? false, styles, icons, set, info, setVersion, source, banner }
 }

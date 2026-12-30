@@ -62,6 +62,8 @@ The project's own code is MIT (see `LICENSE`).
 - Line styles draw every corner with round joins, except 12 icons whose sharp tips Solar's own Outline style keeps.
 - A new Line Dual style is derived from Line Duotone: the parts Solar draws at 50% opacity are drawn at full opacity and
   marked `data-color="color-2"`, so a second colour can be applied with CSS.
+- The sidebar icons in `@icons-d2/animated` use the frame of Solar's `add-square-linear`, with a divider and chevrons
+  added by icons-d2.
 
 This project also converts each icon into platform formats: React, React Native, Vue,
 Svelte and Angular components (SVG attributes renamed for each framework), plain SVG files and sprites (mask ids

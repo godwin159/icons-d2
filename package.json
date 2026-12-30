@@ -12,7 +12,8 @@
     "build": "pnpm build:icons",
     "typecheck": "pnpm -r typecheck",
     "lint": "oxlint",
-    "check": "pnpm build && pnpm typecheck && pnpm run lint",
+    "check:packages": "node scripts/check-packages.mjs",
+    "check": "pnpm build && pnpm typecheck && pnpm run lint && pnpm check:packages",
     "test:packages": "pnpm --filter @icons-d2/angular test && pnpm --filter @icons-d2/mcp test"
   },
   "devDependencies": {

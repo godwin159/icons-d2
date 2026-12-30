@@ -20,6 +20,7 @@ packages/svg/pixelarticons
 packages/svg/sticker
 packages/svg/vadivam
 packages/mcp/data
+packages/animated/src/generated
 
 # SwiftPM (root Package.swift points at packages/swift)
 .build

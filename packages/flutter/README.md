@@ -1,7 +1,5 @@
 # icons_d2 (Flutter)
 
-> Package name is a placeholder until the project picks its final name.
-
 Icons for Flutter with size, color, stroke width and semantic labels, built on
 [`flutter_svg`](https://pub.dev/packages/flutter_svg). One package, one library per icon set:
 

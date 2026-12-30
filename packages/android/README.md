@@ -1,8 +1,5 @@
 # Solar, Pixelarticons, withicons Sticker and Vadivam icons for Android
 
-> The resource namespace (`com.iconsd2.solar`) and the composite-build coordinates (`com.iconsd2:solar-icons`) are
-> placeholders until the project picks its final name.
-
 Icons as Android Vector Drawables, four sets in one module, each with its own resource prefix:
 
 | Set | Drawables | License |

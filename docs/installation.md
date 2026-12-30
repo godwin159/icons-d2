@@ -22,8 +22,6 @@ yarn add @icons-d2/react
 bun add @icons-d2/react
 ```
 
-> **The package name is a placeholder.** `@icons-d2/react` is a working name until the project picks its final one.
-
 ## Requirements
 
 - React 18 or newer. Works in Server Components.

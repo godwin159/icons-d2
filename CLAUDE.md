@@ -6,6 +6,7 @@ This repo is public, or will be. It holds only what icons-d2 offers for free.
 - The icon packages in `packages/`: react (`packages/icons`), react-native, vue, svelte, angular, svg, swift, flutter,
   android, the animated icons (`packages/animated`), and the MCP server (`packages/mcp`).
 - The scripts that generate them: `scripts/generate-icons.mjs`, `scripts/lib/`, `scripts/targets/`.
+- Icons drawn for this library: `icons/` (static) and `packages/animated/src/icons/` (animated).
 - The licences: `LICENSE`, `LICENSE-ICONS.md`, and the copies inside each package.
 - The docs: `README.md`, `docs/`, and each package's README.
 - Workspace and build files: `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `Package.swift`, `.oxlintrc.json`.
@@ -16,7 +17,8 @@ This repo is public, or will be. It holds only what icons-d2 offers for free.
   or `spinner-pro-4`).
 - Style guides, design tokens, colour and motion tokens, site CSS (`index.css`, `styles/`).
 - Font files (`.woff`, `.woff2`, `.ttf`, `.otf`) and the `@font-face` styling for them.
-- The logo and its animation, and the favicon.
+- The logo and its animation, and the favicon. One exception: the README headers show the logo image by its hosted URL
+  (`https://icons.d2studio.dev/readme-assets/logo.png`). The file itself stays out of this repo.
 - Site scripts: `sync-d2-tokens.mjs`, `check-search-terms.mjs`, `scripts/targets/site.mjs`.
 - Anything else premium, now or planned. When unsure which side something is on, ask before adding it.
 

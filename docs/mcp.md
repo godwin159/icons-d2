@@ -6,8 +6,6 @@ way as the examples in [Platforms](platforms.md).
 
 It runs locally over stdio with the icon data bundled. No network, no account.
 
-> **The package name is a placeholder** until the project picks its final one.
-
 ## Set up
 
 Claude Code:

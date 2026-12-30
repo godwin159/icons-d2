@@ -1,7 +1,7 @@
 {
   "name": "@icons-d2/animated",
-  "version": "0.1.0",
-  "description": "Micro-animations for Solar Linear icons (ring, beat, spin, draw check, menu to close…), played with the Web Animations API on any icons-d2 icon, or baked into standalone CSS-animated SVGs.",
+  "version": "0.2.0",
+  "description": "D2 icons, animated: open-source micro-animated SVG icons (ring, beat, spin, draw check, menu to close…), played with the Web Animations API or baked into standalone CSS-animated SVGs.",
   "license": "MIT AND CC-BY-4.0",
   "repository": {
     "type": "git",
@@ -22,6 +22,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./icons/*": {
+      "types": "./dist/generated/icons/*.d.ts",
+      "import": "./dist/generated/icons/*.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -31,6 +35,7 @@
     "README.md"
   ],
   "keywords": [
+    "d2-icons",
     "icons",
     "solar",
     "animated-icons",

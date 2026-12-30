@@ -11,8 +11,9 @@ icons-d2/
 │  │  └─ src/create-icon.ts   the shared component factory (hand-written)
 │  ├─ react-native/, vue/, svelte/, angular/, svg/
 │  ├─ swift/, flutter/, android/
-│  ├─ animated/               @icons-d2/animated
+│  ├─ animated/               @icons-d2/animated (one file per icon in src/icons/)
 │  └─ mcp/                    @icons-d2/mcp, the MCP server (data/ is generated)
+├─ icons/<set>/               static icons drawn for this library, merged into that set
 ├─ scripts/
 │  ├─ generate-icons.mjs      Iconify JSON (all four sets) → package modules
 │  ├─ lib/                    icon set definitions (icon-sets.mjs) and shared helpers
@@ -39,7 +40,8 @@ Root scripts:
 - `pnpm build`: same as `pnpm build:icons`.
 - `pnpm typecheck`: type-checks every package.
 - `pnpm lint`: runs oxlint.
-- `pnpm check`: build, typecheck and lint.
+- `pnpm check:packages`: checks every built npm package: icon counts, exports, tarball contents, README header.
+- `pnpm check`: build, typecheck, lint and `check:packages`.
 - `pnpm test:packages`: runs the Angular package's tests.
 
 To generate only some platforms, name their targets:
@@ -47,6 +49,52 @@ To generate only some platforms, name their targets:
 ```bash
 node scripts/generate-icons.mjs react vue
 ```
+
+## Add an icon
+
+Both kinds are one file drop. The generator finds the file, and the exports, types, manifests, MCP data and package
+builds follow from it. There is no list to update.
+
+### Static
+
+1. Save the drawing as `icons/<set>/<name>.svg`, where `<set>` is `solar`, `pixelarticons`, `withicons-sticker` or
+   `vadivam`. For example `icons/solar/rocket-launch-linear.svg`.
+   - One `<svg>` with `viewBox="0 0 24 24"`, drawn in `currentColor` (Sticker icons keep their own colors).
+   - The name is kebab-case and unused in that set. Solar names end in their style: `-linear`, `-line-duotone`,
+     `-line-dual`, `-broken`, `-outline`, `-bold` or `-bold-duotone`.
+   - Optional: `data-category="Astronomy"` on the `<svg>` sets its category. Without it the category is `Other`.
+2. Run `pnpm check`. The icon is now in every package: `RocketLaunchLinear` in `@icons-d2/react`,
+   `svg/rocket-launch-linear.svg` in `@icons-d2/svg`, and so on.
+
+### Animated
+
+1. Add `packages/animated/src/icons/<id>.ts`. `<id>` is the Solar icon's name, plus a variant when that icon already has
+   a motion: `bell-linear`, `arrow-right-linear-nudge`.
+
+   ```ts
+   import { blink, EASE_IN_OUT, move, partsOf } from '../lib/motion.js'
+   import { defineMotion } from '../types.js'
+
+   export default defineMotion({
+     label: 'Tip',
+     trigger: 'hover', // or 'press', 'toggle', 'hold'
+     play(svg, { reduced }) {
+       if (reduced) return blink(svg)
+       const [body] = partsOf(svg)
+       return [move(body, [0, 12, 0].map(d => ({ transform: `rotate(${d}deg)` })), { duration: 500, easing: EASE_IN_OUT })]
+     },
+   })
+   ```
+
+2. Only when the motion needs shapes the Solar icon doesn't have, or there is no such Solar icon, add the artwork next to
+   it as `<id>.svg`.
+3. Run `pnpm check`. The icon is exported as `<Id>Animated`, importable from `@icons-d2/animated/icons/<id>`, and listed
+   in `MOTIONS`, the README table and the MCP server.
+
+### Release
+
+Bump `version` in the `package.json` of each package that changed, then follow
+[Publish to npm](../README.md#publish-to-npm). `@icons-d2/mcp` also states its version in `src/server.ts`.
 
 ## Where the icons come from
 
