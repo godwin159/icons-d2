@@ -1,8 +1,6 @@
 <div align="center">
 
-<br/>
-
-<a href="https://icons.d2studio.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://icons.d2studio.dev/readme-assets/logo-dark.png" /><img src="https://icons.d2studio.dev/readme-assets/logo.png" alt="D2 icons" width="240" /></picture></a>
+<a href="https://icons.d2studio.dev"><img src="https://icons.d2studio.dev/readme-assets/logo.png" alt="D2 icons" width="100%" /></a>
 
 <br/>
 
