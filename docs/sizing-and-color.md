@@ -26,5 +26,7 @@ Linear, Line Duotone, Line Dual and Broken draw at 1.5 units: 1px at 16px, 3px a
 ## Color
 
 - Icons use `currentColor`, so they match the text. Set `color` on a parent, use `text-*`, or pass `color`.
-- Duotone styles draw the second layer at 50% opacity of the same color.
-- For a second color, target `[opacity]` in CSS, or `[&_[opacity]]:text-*` in Tailwind.
+- Duotone styles draw the second layer in the same color, fainter: 50% opacity in Solar, 15% or 30% in Vadivam.
+- For a second color, pass `secondaryColor` to a two-tone icon in React, Vue, Svelte or Angular. Without it the icon
+  stays one color. On other platforms, use a two-color SVG: copy one from https://icons.d2studio.dev/icons, or ask
+  `get_icon` in the [MCP server](mcp.md) for one.

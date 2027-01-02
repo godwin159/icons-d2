@@ -7,7 +7,7 @@ Icons as Android Vector Drawables, four sets in one module, each with its own re
 | [Solar](https://icon-sets.iconify.design/solar/): 10,157 icons in seven styles (Linear, Line Duotone, Line Dual, Broken, Outline, Bold, Bold Duotone) | `res/drawable/solar_<name>.xml` | CC BY 4.0 |
 | [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/): 1,036 icons (652 shapes in three styles), see [Pixelarticons](#pixelarticons) | `res/drawable/px_<name>.xml` | MIT |
 | [withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/): 1,000 multicolor icons, see [withicons Sticker](#withicons-sticker) | `res/drawable/wis_<name>.xml` | MIT |
-| [Vadivam](https://icon-sets.iconify.design/vadivam/): 2,070 outline icons, see [Vadivam](#vadivam) | `res/drawable/vad_<name>.xml` | MIT |
+| [Vadivam](https://vadivam.praveenjuge.com): 6,645 icons (2,215 shapes in three styles), see [Vadivam](#vadivam) | `res/drawable/vad_<name>.xml` | MIT |
 
 Works with Jetpack Compose (`painterResource`) and with Views (`ImageView`, `app:srcCompat`, `MaterialButton` icons,
 menus). No code, no dependencies; minSdk 21.
@@ -28,7 +28,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.godwin159:icons-d2:0.1.0")
+    implementation("com.github.godwin159:icons-d2:0.2.0")
 }
 ```
 
@@ -151,9 +151,9 @@ https://icon-sets.iconify.design/withicons-sticker/.
 
 ## Vadivam
 
-[Vadivam](https://icon-sets.iconify.design/vadivam/) by Praveen Juge (MIT) are in the same module and R class, prefixed
-`vad_` (`bell` → `R.drawable.vad_bell`; one style, no suffix). They are single-color strokes with round caps, so `tint`
-and `app:tint` work as for Solar:
+[Vadivam](https://vadivam.praveenjuge.com) by Praveen Juge (MIT) are in the same module and R class, prefixed `vad_`
+(`bell` → `R.drawable.vad_bell`). They are single-color, so `tint` and `app:tint` work as for Solar; Duotone keeps its
+fainter tone:
 
 ```kotlin
 Icon(
@@ -164,15 +164,16 @@ Icon(
 )
 ```
 
-Names: `vad_` plus the Iconify name in snake_case (`mail-check` → `vad_mail_check`). The stroke width is fixed at 2.
-Browse names at https://icon-sets.iconify.design/vadivam/.
+Names: `vad_` plus the icon name in snake_case (`mail-check` → `vad_mail_check`). Outline has no suffix; Solid adds
+`_solid` (`vad_bell_solid`) and Duotone `_duotone` (`vad_bell_duotone`). The stroke width is fixed at 1.5. Browse names at
+https://icons.d2studio.dev/icons?set=vadivam.
 
 Pixelarticons, withicons Sticker and Vadivam are MIT: keep their notices (in `LICENSE-ICONS.md`) with the icons, for
 example in your app's open-source notices.
 
 ## Notes
 
-- **Stroke width is fixed**: Solar's 1.5, Sticker's 2 and Vadivam's 2 (as drawn in a 24-unit viewport). Vector
+- **Stroke width is fixed**: Solar's 1.5, Sticker's 2 and Vadivam's 1.5 (as drawn in a 24-unit viewport). Vector
   Drawables have no runtime stroke width; to get another one, edit `android:strokeWidth` in a copied drawable.
 - Unused drawables are removed from release builds by resource shrinking (`isShrinkResources = true` with
   `isMinifyEnabled = true`).
@@ -182,7 +183,7 @@ example in your app's open-source notices.
   PathParser version reads the same; transforms are baked into the paths; `<use>` is inlined; the 24×24 clip paths are
   dropped (the viewport clips); the masks of `qr-code-{linear,broken,line-duotone}` become `<clip-path>`; the dotted
   ring of `history-2-{linear,line-duotone}` becomes separate dash segments. Even-odd fills are rewritten as nonzero
-  fills where that is exact, so they render the same on API 21–23. The 40 drawables listed in `even-odd-icons.txt` keep
+  fills where that is exact, so they render the same on API 21–23. The 44 drawables listed in `even-odd-icons.txt` keep
   `android:fillType="evenOdd"`. Framework views render that only on API 24+, while Compose renders it on every API
   level.
 - Vector Drawables have no group opacity, so the 50% opacity of a duotone group is applied to each path in it. That

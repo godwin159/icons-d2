@@ -1,3 +1,8 @@
+## 0.2.0
+
+- Vadivam has three styles: Outline, Solid and Duotone, 6,645 icons in all.
+- Vadivam's lines default to a stroke width of 1.5 instead of 2.
+
 ## 0.1.0
 
 - First release: 10,157 Solar icons (`@iconify-json/solar` 1.2.14) as `SolarIcons.*` constants and the `SolarIcon` widget.

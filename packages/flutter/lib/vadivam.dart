@@ -1,4 +1,4 @@
-/// Vadivam (2,070 outline icons) for Flutter.
+/// Vadivam (6,645 icons in three styles: Outline, Solid, Duotone) for Flutter.
 ///
 /// ```dart
 /// import 'package:icons_d2/vadivam.dart';

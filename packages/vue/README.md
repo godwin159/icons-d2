@@ -4,7 +4,7 @@
 
 <br/>
 
-### D2 icons – 14,200+ open-source icons for Vue
+### D2 icons – 18,800+ open-source icons for Vue
 
 [![npm](https://img.shields.io/npm/v/@icons-d2/vue?style=flat-square&label=%40icons-d2%2Fvue&color=785CFF)](https://www.npmjs.com/package/@icons-d2/vue)
 [![Docs](https://img.shields.io/badge/Docs-icons.d2studio.dev-785CFF?style=flat-square)](https://icons.d2studio.dev/docs/installation)
@@ -27,7 +27,7 @@
 
 <br/>
 
-14,263 icons from four open-source sets as typed Vue 3 components. Import one icon and only that icon lands in your bundle.
+18,838 icons from four open-source sets as typed Vue 3 components. Import one icon and only that icon lands in your bundle.
 
 ## Installation
 
@@ -48,7 +48,7 @@ import { HomeLinear, StarBold } from '@icons-d2/vue'
 
 <template>
   <HomeLinear />
-  <StarBold :size="20" color="#ffb575" :stroke-width="2" title="Favorite" />
+  <StarBold :size="20" :stroke-width="2" title="Favorite" />
 </template>
 ```
 
@@ -58,7 +58,8 @@ import { HomeLinear, StarBold } from '@icons-d2/vue'
 | ------------- | ------------------ | ---------------- | ----------------------------------------------------- |
 | `size`        | `number \| string` | `24`             | Width and height                                      |
 | `color`       | `string`           | `'currentColor'` | Any CSS color                                         |
-| `strokeWidth` | `number \| string` | set's native     | Stroked styles only. Solar `1.5`, Sticker `2`, Vadivam `2` |
+| `secondaryColor` | `string` | — | Second part of two-tone icons: Solar Line Dual, Line Duotone, Bold Duotone; Vadivam Duotone |
+| `strokeWidth` | `number \| string` | set's native     | Stroked styles only. Solar `1.5`, Sticker `2`, Vadivam `1.5` |
 | `title`       | `string`           | —                | Accessible name; without it the icon is `aria-hidden` |
 
 Other attributes (`class`, `style`, `aria-*`, listeners) fall through to the `<svg>`, and the default slot renders
@@ -72,7 +73,7 @@ Requires Vue 3.5 or later (icons with masks use `useId()` for SSR-safe unique id
 | [Solar](https://icon-sets.iconify.design/solar/) | `@icons-d2/vue` | 10,157 | Linear, Line Duotone, Line Dual, Broken, Outline, Bold, Bold Duotone | CC BY 4.0 |
 | [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/) | `@icons-d2/vue/pixelarticons` | 1,036 | Regular, Sharp, Solid | MIT |
 | [withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/) | `@icons-d2/vue/sticker` | 1,000 | Sticker (multicolor) | MIT |
-| [Vadivam](https://icon-sets.iconify.design/vadivam/) | `@icons-d2/vue/vadivam` | 2,070 | Outline | MIT |
+| [Vadivam](https://vadivam.praveenjuge.com) | `@icons-d2/vue/vadivam` | 6,645 | Outline, Solid, Duotone | MIT |
 
 Names can repeat across sets, so each set has its own entry point.
 
@@ -122,7 +123,7 @@ line; the outline (3.1) and shine (0.64) scale with it, so `:stroke-width="3"` t
 
 ### Vadivam
 
-[Vadivam](https://icon-sets.iconify.design/vadivam/) by Praveen Juge (2,070 icons in one style, Outline) lives at the
+[Vadivam](https://vadivam.praveenjuge.com) by Praveen Juge (6,645 icons: 2,215 shapes in three styles) lives at the
 `/vadivam` subpath.
 
 ```vue
@@ -137,8 +138,10 @@ import { Bell, Search } from '@icons-d2/vue/vadivam'
 
 Deep imports: `import Bell from '@icons-d2/vue/vadivam/icons/bell'`.
 
-Names have no suffix (`bell` → `Bell`). The icons are single-color strokes with round caps, painted in `currentColor`,
-so `color` works as for Solar. `strokeWidth` defaults to `2`, the set's native width.
+Outline has no name suffix (`bell` → `Bell`); Solid adds `-solid` (`BellSolid`) and Duotone `-duotone` (`BellDuotone`).
+The icons are painted in `currentColor`, so `color` works as for Solar. Outline and Duotone are strokes with round caps,
+and `strokeWidth` defaults to `1.5`, as in Solar; Solid is filled shapes, so `strokeWidth` does nothing. For a
+second color in Duotone, pass `secondaryColor`.
 
 ## Other Platforms
 

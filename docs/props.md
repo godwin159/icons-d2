@@ -1,12 +1,13 @@
 # Props
 
-Four icon props. Everything else is forwarded to the `<svg>` element. This page covers the React package,
+Five icon props. Everything else is forwarded to the `<svg>` element. This page covers the React package,
 `@icons-d2/react`. Each platform's own props are in [Platforms](platforms.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `size` | `number \| string` | `24` | Width and height. Numbers are pixels; strings pass through, e.g. `"1em"`. |
 | `color` | `string` | `currentColor` | Any CSS color. The default follows the surrounding text color. |
+| `secondaryColor` | `string` | — | Optional second color for two-tone icons: Solar Line Dual, Line Duotone and Bold Duotone, and Vadivam Duotone. Other icons ignore it. |
 | `strokeWidth` | `number \| string` | `1.5` | Stroke width for Linear, Line Duotone, Line Dual and Broken. Filled styles ignore it. |
 | `title` | `string` | — | Accessible name. Adds `role="img"`; without it the icon is `aria-hidden`. |
 | `className` | `string` | — | Classes on the `<svg>`. |
@@ -21,6 +22,7 @@ import type { IconComponent, IconProps } from '@icons-d2/react'
 interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref' | 'color'> {
   size?: number | string        // default 24
   color?: string                // default 'currentColor'
+  secondaryColor?: string       // two-tone icons only
   strokeWidth?: number | string // default 1.5, stroked styles only
   title?: string                // accessible name
 }

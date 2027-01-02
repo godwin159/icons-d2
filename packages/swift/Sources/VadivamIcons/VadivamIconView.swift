@@ -6,7 +6,7 @@ import SwiftUI
 ///
 /// ```swift
 /// VadivamIconView(.bell)                                        // 24 pt, current foreground style
-/// VadivamIconView(.bell, size: 32, color: .orange, strokeWidth: 1.5, label: "Notifications")
+/// VadivamIconView(.bell, size: 32, color: .orange, strokeWidth: 2, label: "Notifications")
 /// ```
 ///
 /// Without `color` the icon uses the current foreground style (`.foregroundStyle(...)`, `.tint` in buttons, ...).
@@ -22,7 +22,7 @@ public struct VadivamIconView: View {
   ///   - icon: The icon, for example `.bell`.
   ///   - size: Width and height in points. Default 24.
   ///   - color: Icon color. Default `nil`: the current foreground style.
-  ///   - strokeWidth: Stroke width. Default 2; all strokes scale by `strokeWidth / 2`.
+  ///   - strokeWidth: Stroke width. Default 1.5; all strokes scale by `strokeWidth / 1.5`.
   ///   - label: Accessibility label. With one the icon is an accessibility image; without, it is hidden.
   public init(
     _ icon: VadivamIcon,
@@ -49,7 +49,7 @@ extension Image {
   ///
   /// - Parameters:
   ///   - size: Point size. Default 24.
-  ///   - strokeWidth: Stroke width. Default 2.
+  ///   - strokeWidth: Stroke width. Default 1.5.
   ///   - label: Accessibility label. Without one the image is decorative.
   public init(vadivam icon: VadivamIcon, size: CGFloat = VadivamIcon.defaultSize, strokeWidth: CGFloat = VadivamIcon.defaultStrokeWidth, label: String? = nil) {
     let scale: CGFloat = 3

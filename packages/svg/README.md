@@ -4,7 +4,7 @@
 
 <br/>
 
-### D2 icons – 14,200+ open-source icons as plain SVG files and sprites
+### D2 icons – 18,800+ open-source icons as plain SVG files and sprites
 
 [![npm](https://img.shields.io/npm/v/@icons-d2/svg?style=flat-square&label=%40icons-d2%2Fsvg&color=785CFF)](https://www.npmjs.com/package/@icons-d2/svg)
 [![Docs](https://img.shields.io/badge/Docs-icons.d2studio.dev-785CFF?style=flat-square)](https://icons.d2studio.dev/docs/installation)
@@ -27,7 +27,7 @@
 
 <br/>
 
-14,263 icons from four open-source sets as SVG files and per-style sprites, for stacks without a component package: plain
+18,838 icons from four open-source sets as SVG files and per-style sprites, for stacks without a component package: plain
 HTML, CSS, server templates, Rails, Django, Laravel, Astro, design tools.
 
 ## Installation
@@ -59,7 +59,7 @@ Browsers only resolve `<use href>` for same-origin files.
 No install or build step:
 
 ```html
-<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.1.1/svg/bell-linear.svg" width="24" height="24" alt="" />
+<img src="https://cdn.jsdelivr.net/npm/@icons-d2/svg@0.2.0/svg/bell-linear.svg" width="24" height="24" alt="" />
 ```
 
 ## Files
@@ -76,7 +76,7 @@ No install or build step:
 | [Solar](https://icon-sets.iconify.design/solar/) | package root | 10,157 | Linear, Line Duotone, Line Dual, Broken, Outline, Bold, Bold Duotone | CC BY 4.0 |
 | [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/) | `pixelarticons/` | 1,036 | Regular, Sharp, Solid | MIT |
 | [withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/) | `sticker/` | 1,000 | Sticker (multicolor) | MIT |
-| [Vadivam](https://icon-sets.iconify.design/vadivam/) | `vadivam/` | 2,070 | Outline | MIT |
+| [Vadivam](https://vadivam.praveenjuge.com) | `vadivam/` | 6,645 | Outline, Solid, Duotone | MIT |
 
 Names can repeat across sets, so each set has its own folder.
 
@@ -95,8 +95,9 @@ at 3.1 and the shine at 0.64.
 
 ### Vadivam
 
-`vadivam/svg/<name>.svg` (`bell.svg`, `mail-check.svg`, no suffix) and one sprite, `vadivam/sprite/outline.svg`. The
-icons are single-color strokes with round caps in `currentColor`, drawn at stroke width 2.
+`vadivam/svg/<name>.svg` (`bell.svg`, `bell-solid.svg`, `bell-duotone.svg`) and `vadivam/sprite/<style>.svg`. Outline
+has no name suffix; Solid adds `-solid` and Duotone `-duotone`. The icons are drawn in `currentColor`: Outline and
+Duotone as strokes with round caps at stroke width 1.5, Solid as filled shapes.
 
 ## Other Platforms
 

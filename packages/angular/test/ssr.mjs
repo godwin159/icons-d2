@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core'
 import { bootstrapApplication } from '@angular/platform-browser'
 import { provideServerRendering, renderApplication } from '@angular/platform-server'
-import { BellLinear, HouseBold, QrCodeLinear, SolarIcon } from '@icons-d2/angular'
+import { BellBoldDuotone, BellLinear, HouseBold, QrCodeLinear, SolarIcon } from '@icons-d2/angular'
 import { Home as StickerHome } from '@icons-d2/angular/sticker'
 import { MailCheck } from '@icons-d2/angular/sticker/icons/mail-check'
 
@@ -143,6 +143,28 @@ assert.match(home3, /<title>Home<\/title>/)
 assert.match(home, /fill="#5bc6ff"/)
 assert.match(home, /fill-opacity="\.22"/)
 assert.equal(attr(check, 'data-icon'), 'mail-check')
+
+// A second color for a two-tone icon: full strength, behind the main part, and only when asked for.
+class TwoTone {
+  bell = BellBoldDuotone
+  linear = BellLinear
+}
+Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [SolarIcon],
+  template: `
+    <solar-icon [icon]="bell" />
+    <solar-icon [icon]="bell" color="#00ff00" secondaryColor="#ff0000" />
+    <solar-icon [icon]="linear" secondaryColor="#ff0000" />
+  `,
+})(TwoTone)
+const [plainBell, duoBell, linearBell] = svgs(await render(TwoTone))
+assert.match(plainBell, /opacity="\.5"/)
+assert.doesNotMatch(duoBell, /opacity=/)
+assert.deepEqual([...duoBell.matchAll(/<path[^>]*\sfill="([^"]*)"/g)].map(m => m[1]), ['#ff0000', 'currentColor'])
+assert.equal(attr(duoBell, 'color'), '#00ff00')
+assert.doesNotMatch(linearBell, /#ff0000/)
 
 console.log(`ok — ${svgs(html).length + live.length + sticker.length} icons server-rendered and checked`)
 console.log(home3)

@@ -7,15 +7,15 @@ import IconsD2Core
 
 /// One Vadivam icon. Use the generated static members: `VadivamIcon.bell`, `VadivamIcon.house`, ...
 ///
-/// Every Vadivam icon is an outline drawn with round-cap strokes on a 24×24 canvas. Nothing is parsed until the icon
-/// is first drawn; parsed icons are kept in a small cache.
+/// Outline and Duotone are drawn with round-cap strokes on a 24×24 canvas, Solid with filled shapes. Nothing is parsed
+/// until the icon is first drawn; parsed icons are kept in a small cache.
 public struct VadivamIcon: Hashable, Sendable {
-  /// Vadivam's native stroke width. Every stroke scales relative to it.
-  public static let defaultStrokeWidth: CGFloat = 2
+  /// The stroke width the icons are drawn at. Every stroke scales relative to it.
+  public static let defaultStrokeWidth: CGFloat = 1.5
   /// Vadivam's native canvas: 24×24 points.
   public static let defaultSize: CGFloat = 24
 
-  /// Iconify name, for example `"bell"`.
+  /// Icon name, for example `"bell"` or `"bell-solid"`.
   public let name: String
   let data: StaticString
 
@@ -26,8 +26,11 @@ public struct VadivamIcon: Hashable, Sendable {
     self.data = data
   }
 
-  /// Whether the icon is drawn with strokes, so `strokeWidth` changes it. Always true for Vadivam.
-  public var isStroked: Bool { true }
+  /// Whether the icon is drawn with strokes, so `strokeWidth` changes it (Outline and Duotone).
+  public var isStroked: Bool {
+    // `square-dashed-top-solid` is an outline: there, "solid" describes the line.
+    !name.hasSuffix("-solid") || name == "square-dashed-top-solid"
+  }
 
   public static func == (lhs: VadivamIcon, rhs: VadivamIcon) -> Bool { lhs.name == rhs.name }
   public func hash(into hasher: inout Hasher) { hasher.combine(name) }
@@ -48,7 +51,7 @@ extension VadivamIcon {
   ///
   /// - Parameters:
   ///   - color: Stroke color.
-  ///   - strokeWidth: Stroke width in canvas units (default 2); every stroke scales by `strokeWidth / 2`.
+  ///   - strokeWidth: Stroke width in canvas units (default 1.5); every stroke scales by `strokeWidth / 1.5`.
   public func draw(in context: CGContext, rect: CGRect, color: CGColor, strokeWidth: CGFloat = VadivamIcon.defaultStrokeWidth) {
     IconRenderer.draw(nodes, in: context, rect: rect, color: color, strokeScale: VadivamIcon.strokeScale(strokeWidth))
   }

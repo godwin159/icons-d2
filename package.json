@@ -14,13 +14,13 @@
     "lint": "oxlint",
     "check:packages": "node scripts/check-packages.mjs",
     "check": "pnpm build && pnpm typecheck && pnpm run lint && pnpm check:packages",
-    "test:packages": "pnpm --filter @icons-d2/angular test && pnpm --filter @icons-d2/mcp test"
+    "test:packages": "node --experimental-strip-types --no-warnings scripts/check-second-color.mjs && pnpm --filter @icons-d2/angular test && pnpm --filter @icons-d2/mcp test"
   },
   "devDependencies": {
     "@iconify-json/pixelarticons": "1.2.10",
     "@iconify-json/solar": "1.2.14",
-    "@iconify-json/vadivam": "1.2.10",
     "@iconify-json/withicons-sticker": "1.2.0",
-    "oxlint": "^1.90.0"
+    "oxlint": "^1.90.0",
+    "vadivam": "0.1.0"
   }
 }

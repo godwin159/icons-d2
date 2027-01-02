@@ -14,15 +14,15 @@ importers:
       '@iconify-json/solar':
         specifier: 1.2.14
         version: 1.2.14
-      '@iconify-json/vadivam':
-        specifier: 1.2.10
-        version: 1.2.10
       '@iconify-json/withicons-sticker':
         specifier: 1.2.0
         version: 1.2.0
       oxlint:
         specifier: ^1.90.0
         version: 1.93.0
+      vadivam:
+        specifier: 0.1.0
+        version: 0.1.0
 
   packages/angular:
     devDependencies:
@@ -71,6 +71,9 @@ importers:
       react:
         specifier: ^19.3.1
         version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
       typescript:
         specifier: ~7.0.2
         version: 7.0.2
@@ -492,9 +495,6 @@ packages:
 
   '@iconify-json/solar@1.2.14':
     resolution: {integrity: sha512-/qHbRF7i8NwZH+RIIc3cyzk8RiQT8TA4FcdpDLJVCWr0LCDxXSgpnnayb5aifAvoqNy9NKHENvgZipLELz4m0w==}
-
-  '@iconify-json/vadivam@1.2.10':
-    resolution: {integrity: sha512-emdyqgVI4d2SKqdmaluWaO6WCFUBB/hkPdismvY8LZp5ufOVJD1y9J/sQxU5TIVIeU3D/MJj1BLIR3Gjqpx7gw==}
 
   '@iconify-json/withicons-sticker@1.2.0':
     resolution: {integrity: sha512-lS66BghkUL7plh0/rlTCfxHapbmdPQ7TGMDkl3XLujhg/K07EGI0eUkm3ovoxl/+hKTXvgFKRWF0IkT05lQnaA==}
@@ -1981,6 +1981,11 @@ packages:
   react-devtools-core@6.1.5:
     resolution: {integrity: sha512-ePrwPfxAnB+7hgnEr8vpKxL9cmnp7F322t8oqcPshbIQQhDKgFDW4tjhF2wjVbdXF9O/nyuy3sQWd9JGpiLPvA==}
 
+  react-dom@19.3.1:
+    resolution: {integrity: sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==}
+    peerDependencies:
+      react: ^19.3.1
+
   react-is@18.3.1:
     resolution: {integrity: sha512-/LLMVyas0ljjAtoYiPqYiL8VWXzUUdThrmU5+n20DZv+a+ClRoevUzw5JxU+Ieh5/c87ytoTBV9G1FiKfNJdmg==}
 
@@ -2390,6 +2395,10 @@ packages:
   utils-merge@1.0.1:
     resolution: {integrity: sha512-pMZTvIkT1d+TFGvDOqodOclx0QWkkgi6Tdoa8gC8ffGAAqz9pzPTZWAybbsHHoED/ztMtkv/VoYTYyShUn81hA==}
     engines: {node: '>= 0.4.0'}
+
+  vadivam@0.1.0:
+    resolution: {integrity: sha512-qR0ytMuZ0VqbzRpJpybzrlwIEGaz/3gWITfkjGbL8Fnvz0fTlXcFE/MLQXnZJu5pEjFQLGsq1ptnEQcrEZ3P2g==}
+    hasBin: true
 
   varint@6.0.0:
     resolution: {integrity: sha512-cXEIW6cfr15lFv563k4GuVuW/fiwjknytD37jIOLSdSWuOI6WnO/oKwmP2FQTU2l01LP8/M5TSAJpzUaGe3uWg==}
@@ -2816,10 +2825,6 @@ snapshots:
       '@iconify/types': 2.0.0
 
   '@iconify-json/solar@1.2.14':
-    dependencies:
-      '@iconify/types': 2.0.0
-
-  '@iconify-json/vadivam@1.2.10':
     dependencies:
       '@iconify/types': 2.0.0
 
@@ -4185,6 +4190,11 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
+  react-dom@19.3.1(react@19.3.1):
+    dependencies:
+      react: 19.3.1
+      scheduler: 0.28.0
+
   react-is@18.3.1: {}
 
   react-native-svg@15.16.1(react-native@0.88.1(@babel/core@8.0.1)(@types/react@19.3.0)(react@19.3.1))(react@19.3.1):
@@ -4615,6 +4625,8 @@ snapshots:
       picocolors: 1.1.1
 
   utils-merge@1.0.1: {}
+
+  vadivam@0.1.0: {}
 
   varint@6.0.0: {}
 

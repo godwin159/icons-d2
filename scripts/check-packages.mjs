@@ -25,7 +25,7 @@ const some = list => `${list.slice(0, 5).join(', ')}${list.length > 5 ? ` and ${
 const LOGO = 'https://icons.d2studio.dev/readme-assets/logo.png'
 const COMMON = /^(package\.json|README\.md|LICENSE|LICENSE-ICONS\.md)$/
 const SUBPATH = `(${sets.map(s => s.subpath).filter(Boolean).join('|')})/`
-const barrel = ext => new RegExp(`^dist/((${SUBPATH})?(icons/[a-z0-9-]+\\.${ext}|index\\.(js|d\\.ts)|manifest\\.json)|create-icon\\.(js|d\\.ts))$`)
+const barrel = ext => new RegExp(`^dist/((${SUBPATH})?(icons/[a-z0-9-]+\\.${ext}|index\\.(js|d\\.ts)|manifest\\.json)|(create-icon|second-color)\\.(js|d\\.ts))$`)
 const PACKAGES = {
   icons: { files: barrel('(js|d\\.ts)'), load: true },
   vue: { files: barrel('(js|d\\.ts)'), load: true },

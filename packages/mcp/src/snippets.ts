@@ -1,6 +1,7 @@
 // Ready-to-paste install and usage code per platform. Names and imports follow docs/platforms.md and the generators in
 // scripts/targets/: keep them in step when a package's API changes.
 import type { Icon, IconSet } from './data.js'
+import { hasSecondPart, twoColorBody } from './two-tone.js'
 
 export const PLATFORMS = ['svg', 'react', 'react-native', 'vue', 'svelte', 'angular', 'astro', 'swift', 'flutter', 'android', 'html-sprite'] as const
 export type Platform = (typeof PLATFORMS)[number]
@@ -10,6 +11,8 @@ export type RenderOptions = {
   size?: number
   /** Any CSS color; `#rrggbb` converts for Swift, Flutter and Android. Default currentColor. */
   color?: string
+  /** Second part of a two-tone icon. Left out, the icon is one color. */
+  secondaryColor?: string
   /** Stroked styles only. Default: the set's own width. */
   strokeWidth?: number
   /** Accessible name. Without one the icon is decorative. */
@@ -59,6 +62,12 @@ const customSize = (o: RenderOptions) => (o.size !== undefined && o.size !== 24 
 /** The color unless the icon keeps its own palette. */
 const tint = (icon: Icon, o: RenderOptions) => (icon.set.multicolor ? undefined : o.color)
 
+/** The second color, for icons that have a second part. */
+const second = (icon: Icon, o: RenderOptions) => (hasSecondPart(icon) ? o.secondaryColor : undefined)
+
+/** Packages with a secondaryColor prop. Elsewhere a two-color icon is an SVG. */
+const SECOND_COLOR_PROP = new Set<Platform>(['react', 'vue', 'svelte', 'angular'])
+
 /** `#9875ff` / `#98f` → [r, g, b] in 0–255, or undefined for other color syntaxes. */
 export function hexRgb(color: string): [number, number, number] | undefined {
   const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(color.trim())
@@ -73,7 +82,8 @@ const humanLabel = (icon: Icon) => icon.base.replace(/-/g, ' ').replace(/^./, c 
 /** Standalone SVG document. Stroke widths scale by strokeWidth / default, as the component packages do. */
 export function svgMarkup(icon: Icon, o: RenderOptions = {}): string {
   const size = o.size ?? 24
-  let body = icon.body
+  const secondary = second(icon, o)
+  let body = secondary ? twoColorBody(icon, escapeAttr(secondary)) : icon.body
   const sw = customStroke(icon, o)
   if (sw !== undefined) {
     const ratio = sw / icon.set.defaultStrokeWidth
@@ -104,14 +114,23 @@ export function snippet(icon: Icon, platform: Platform, o: RenderOptions = {}): 
   const size = customSize(o)
   const color = tint(icon, o)
   const sw = customStroke(icon, o)
+  const secondary = SECOND_COLOR_PROP.has(platform) ? second(icon, o) : undefined
   const notes: string[] = []
   if (set.multicolor && o.color) notes.push(`${set.label} icons keep their own colors, so the color was left out.`)
   if (o.strokeWidth !== undefined && !isStroked(icon)) notes.push(`The ${icon.style} style is filled, so strokeWidth does nothing.`)
+
+  if (o.secondaryColor && !hasSecondPart(icon)) {
+    const others = set.icons.filter(i => i.base === icon.base && hasSecondPart(i)).map(i => i.name)
+    notes.push(`${icon.name} has no second part, so secondaryColor was left out.${others.length ? ` Two-tone versions: ${others.join(', ')}.` : ''}`)
+  } else if (o.secondaryColor && platform !== 'svg' && !secondary) {
+    notes.push(`This package draws icons in one color, so the code is one color. For two colors, use the markup in \`svg\`.`)
+  }
 
   // JSX-style props shared by React, React Native and Svelte.
   const jsxProps = [
     size !== undefined && `size={${size}}`,
     color && `color=${jsxValue(color)}`,
+    secondary && `secondaryColor=${jsxValue(secondary)}`,
     sw !== undefined && `strokeWidth={${sw}}`,
     o.label && `title=${jsxValue(o.label)}`,
   ].filter(Boolean)
@@ -143,6 +162,7 @@ export function snippet(icon: Icon, platform: Platform, o: RenderOptions = {}): 
       const attrs = [
         size !== undefined && `:size="${size}"`,
         color && `color="${escapeAttr(color)}"`,
+        secondary && `secondary-color="${escapeAttr(secondary)}"`,
         sw !== undefined && `:stroke-width="${sw}"`,
         o.label && `title="${escapeAttr(o.label)}"`,
       ].filter(Boolean)
@@ -169,6 +189,7 @@ export function snippet(icon: Icon, platform: Platform, o: RenderOptions = {}): 
         `[icon]="${Name}"`,
         size !== undefined && `[size]="${size}"`,
         color && angularAttr('color', color),
+        secondary && angularAttr('secondaryColor', secondary),
         sw !== undefined && `[strokeWidth]="${sw}"`,
         o.label && angularAttr('title', o.label),
       ].filter(Boolean)
@@ -214,7 +235,7 @@ export function snippet(icon: Icon, platform: Platform, o: RenderOptions = {}): 
       return {
         platform,
         language: 'swift',
-        install: `// Package.swift\n.package(url: "https://github.com/godwin159/icons-d2", from: "0.1.0")\n// target dependency\n.product(name: "${s.module}", package: "icons-d2")`,
+        install: `// Package.swift\n.package(url: "https://github.com/godwin159/icons-d2", from: "0.2.0")\n// target dependency\n.product(name: "${s.module}", package: "icons-d2")`,
         code: `import SwiftUI\nimport ${s.module}\n\nstruct ExampleView: View {\n    var body: some View {\n        ${s.view}(${args.join(', ')})\n    }\n}`,
         notes: [...notes, `Image: Image(${s.image}: .${camel(icon.name)}). Pass label: nil for a decorative icon.`],
       }
@@ -262,7 +283,7 @@ export function snippet(icon: Icon, platform: Platform, o: RenderOptions = {}): 
       return {
         platform,
         language: 'kotlin',
-        install: `// settings.gradle.kts: repositories { maven("https://jitpack.io") }\n// app/build.gradle.kts\nimplementation("com.github.godwin159:icons-d2:0.1.0")`,
+        install: `// settings.gradle.kts: repositories { maven("https://jitpack.io") }\n// app/build.gradle.kts\nimplementation("com.github.godwin159:icons-d2:0.2.0")`,
         code:
           `import androidx.compose.foundation.layout.size\nimport androidx.compose.material3.Icon\nimport androidx.compose.runtime.Composable\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.res.painterResource\nimport androidx.compose.ui.unit.dp\nimport com.iconsd2.solar.R as IconsR\n\n` +
           `@Composable\nfun Example() {\n    Icon(\n${lines.map(l => `        ${l}`).join('\n')}\n    )\n}`,

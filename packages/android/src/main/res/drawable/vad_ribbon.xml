@@ -5,5 +5,5 @@
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-  <path android:pathData="M12 9.034C9 5.034 3 3.034 3 7.534C3 12.034 9 11.034 12 9.034C15 5.034 21 3.034 21 7.534C21 12.034 15 11.034 12 9.034M10.831 9.729L7 19.035M13.169 9.731L17 19.034" android:strokeColor="#FF000000" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+  <path android:pathData="M12 9.034C9 5.034 3 3.034 3 7.534C3 12.034 9 11.034 12 9.034C15 5.034 21 3.034 21 7.534C21 12.034 15 11.034 12 9.034M10.831 9.729L7 19.035M13.169 9.731L17 19.034" android:strokeColor="#FF000000" android:strokeWidth="1.5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
 </vector>

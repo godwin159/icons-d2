@@ -1,5 +1,6 @@
 import { createElement, forwardRef, useId } from 'react'
 import type { ForwardRefExoticComponent, ReactElement, RefAttributes, SVGProps } from 'react'
+import { withSecondColor } from './second-color.js'
 
 /** One SVG element of an icon: tag, attributes (already camelCased for React) and optional children. */
 export type IconNode = readonly [tag: string, attrs: Readonly<Record<string, string>>, children?: readonly IconNode[]]
@@ -9,6 +10,11 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref' | 'color'
   size?: number | string
   /** Any CSS color. Default `"currentColor"`, so the icon follows the surrounding text color. */
   color?: string
+  /**
+   * Any CSS color for the second part of a two-tone icon (Solar Line Dual, Line Duotone and Bold Duotone, Vadivam
+   * Duotone), drawn at full strength. Without it the icon keeps its one-color look. Other styles ignore it.
+   */
+  secondaryColor?: string
   /**
    * Stroke width in viewBox units for stroked styles. The default is the set's native width (Solar `1.5`,
    * Sticker `2`); every stroke in the icon scales by the same ratio. Ignored by filled styles.
@@ -70,7 +76,7 @@ export function createIcon(
   const needsIds = hasIds(nodes)
 
   const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
-    { size = DEFAULT_SIZE, color = 'currentColor', strokeWidth, title, children, ...rest },
+    { size = DEFAULT_SIZE, color = 'currentColor', secondaryColor, strokeWidth, title, children, ...rest },
     ref,
   ) {
     // Masks and clip paths need document-unique ids, or two copies of one icon would share (and break) them.
@@ -98,7 +104,7 @@ export function createIcon(
         ...rest,
       },
       title ? createElement('title', null, title) : null,
-      ...renderNodes(nodes, ctx),
+      ...renderNodes(withSecondColor(nodes, iconName, secondaryColor), ctx),
       children,
     )
   }) as IconComponent

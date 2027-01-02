@@ -16,7 +16,7 @@ import { Heart } from '@icons-d2/angular/pixelarticons/icons/heart'
     <solar-icon [icon]="home" size="1.5rem" label="Home" />
     <solar-icon [icon]="QrCodeLinear" strokeWidth="1" />
     <solar-icon [icon]="Home" [size]="20" [strokeWidth]="3" title="Home" />
-    <solar-icon [icon]="Heart" color="#ffb575" />
+    <solar-icon [icon]="Heart" color="#ffb575" secondaryColor="#2b7fff" />
     <solar-icon [icon]="bulk" />
   `,
 })

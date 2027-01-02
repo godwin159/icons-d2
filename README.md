@@ -14,17 +14,17 @@
 
 <br/>
 
-An open-source, multi-platform icon library: 14,263 icons in 12 styles from four open-source sets, plus animated icons.
+An open-source, multi-platform icon library: 18,838 icons in 14 styles from four open-source sets, plus animated icons.
 
 | Set | Author | Icons | Styles | License | Subpath |
 | --- | ------ | ----- | ------ | ------- | ------- |
 | [Solar](https://icon-sets.iconify.design/solar/) | [480 Design](https://www.figma.com/community/file/1166831539721848736) | 10,157 | 7 | CC BY 4.0 | (package root) |
 | [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/) | [Gerrit Halfmann](https://github.com/halfmage/pixelarticons) | 1,036 | 3 | MIT | `/pixelarticons` |
 | [withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/) | [Evergrow](https://github.com/withevergrow/withicons) | 1,000 (multicolor) | 1 | MIT | `/sticker` |
-| [Vadivam](https://icon-sets.iconify.design/vadivam/) | [Praveen Juge](https://github.com/praveenjuge/vadivam) | 2,070 | 1 | MIT | `/vadivam` |
+| [Vadivam](https://vadivam.praveenjuge.com) | [Praveen Juge](https://github.com/praveenjuge/vadivam) | 6,645 | 3 | MIT | `/vadivam` |
 
-Every package is generated from Iconify's `@iconify-json/{solar,pixelarticons,withicons-sticker,vadivam}` data by
-`scripts/generate-icons.mjs` (one target per platform in `scripts/targets/`). The npm packages expose each set at its
+Every package is generated from Iconify's `@iconify-json/{solar,pixelarticons,withicons-sticker}` data and the `vadivam`
+npm package by `scripts/generate-icons.mjs` (one target per platform in `scripts/targets/`). The npm packages expose each set at its
 subpath; Swift and Flutter ship one library per set, and Android uses a drawable prefix per set (`solar_`, `px_`,
 `wis_`, `vad_`).
 
@@ -119,7 +119,7 @@ Swift, Flutter and Android are not on npm: they install from this repo with Swif
 
 ## License
 
-Code is MIT ([LICENSE](./LICENSE)). The icons are sourced from [Iconify](https://github.com/iconify/icon-sets), each
-under its own license: **Solar by 480 Design, CC BY 4.0**; **Pixelarticons by
+Code is MIT ([LICENSE](./LICENSE)). The icons are sourced from [Iconify](https://github.com/iconify/icon-sets) and, for
+Vadivam, the author's [npm package](https://www.npmjs.com/package/vadivam), each under its own license: **Solar by 480 Design, CC BY 4.0**; **Pixelarticons by
 Gerrit Halfmann, MIT**; **withicons Sticker by Evergrow, MIT**; **Vadivam by Praveen Juge, MIT**. Full notices are in
 [LICENSE-ICONS.md](./LICENSE-ICONS.md).

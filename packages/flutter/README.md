@@ -8,7 +8,7 @@ Icons for Flutter with size, color, stroke width and semantic labels, built on
 | `package:icons_d2/icons_d2.dart`      | [Solar](https://icon-sets.iconify.design/solar/): 10,157 icons in seven styles (Linear, Line Duotone, Line Dual, Broken, Outline, Bold, Bold Duotone) | CC BY 4.0 |
 | `package:icons_d2/pixelarticons.dart` | [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/): 1,036 icons (652 shapes in three styles), see [Pixelarticons](#pixelarticons) | MIT |
 | `package:icons_d2/sticker.dart`       | [withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/): 1,000 multicolor icons, see [withicons Sticker](#withicons-sticker) | MIT |
-| `package:icons_d2/vadivam.dart`       | [Vadivam](https://icon-sets.iconify.design/vadivam/): 2,070 outline icons, see [Vadivam](#vadivam) | MIT |
+| `package:icons_d2/vadivam.dart`       | [Vadivam](https://vadivam.praveenjuge.com): 6,645 icons (2,215 shapes in three styles), see [Vadivam](#vadivam) | MIT |
 
 `icons_d2.dart` (Solar), `pixelarticons.dart`, `sticker.dart` and `vadivam.dart` can be imported in the same file;
 their names don't overlap. Requires Flutter 3.27 or later (Dart 3.6).
@@ -19,7 +19,7 @@ From pub.dev, once published:
 
 ```yaml
 dependencies:
-  icons_d2: ^0.1.0
+  icons_d2: ^0.2.0
 ```
 
 From git, today:
@@ -131,7 +131,7 @@ https://icon-sets.iconify.design/withicons-sticker/.
 
 ## Vadivam
 
-[Vadivam](https://icon-sets.iconify.design/vadivam/) by Praveen Juge (MIT) is the fourth library:
+[Vadivam](https://vadivam.praveenjuge.com) by Praveen Juge (MIT) is the fourth library:
 
 ```dart
 import 'package:icons_d2/vadivam.dart';
@@ -140,12 +140,13 @@ const VadivamIcon(VadivamIcons.bell); // 24 px, IconTheme color
 VadivamIcon(VadivamIcons.search, size: 48, color: Colors.white, strokeWidth: 2.5, semanticLabel: 'Search');
 ```
 
-`VadivamIcon(icon, {size, color, strokeWidth, semanticLabel})` works like `SolarIcon`: the icons are single-color
-strokes with round caps, so `color` replaces `currentColor`, and `size` and `color` default to the ambient `IconTheme`.
-`strokeWidth` defaults to `2`, the set's native width; every stroke scales by `strokeWidth / 2`. The data class is
-`VadivamIconData`; `vadivamIconSvg(VadivamIcons.bell, color: Colors.red, strokeWidth: 2.5)` returns the SVG document
-as a string. Names have no suffix (`mail-check` → `VadivamIcons.mailCheck`); `factory`, `import` and `library` work as
-they are. Browse names at https://icon-sets.iconify.design/vadivam/.
+`VadivamIcon(icon, {size, color, strokeWidth, semanticLabel})` works like `SolarIcon`: the icons are single-color, so
+`color` replaces `currentColor`, and `size` and `color` default to the ambient `IconTheme`. `strokeWidth` defaults to
+`1.5`, as in Solar; every stroke scales by `strokeWidth / 1.5`. Solid icons are filled shapes, so it does nothing
+there. The data class is `VadivamIconData`; `vadivamIconSvg(VadivamIcons.bell, color: Colors.red, strokeWidth: 2.5)`
+returns the SVG document as a string. Outline names have no suffix (`mail-check` → `VadivamIcons.mailCheck`); Solid and
+Duotone add theirs (`VadivamIcons.bellSolid`, `VadivamIcons.bellDuotone`). `factory`, `import` and `library` work as
+they are. Browse names at https://icons.d2studio.dev/icons?set=vadivam.
 
 Pixelarticons, withicons Sticker and Vadivam are MIT: keep their notices with the icons; they are in `LICENSE` and
 `LICENSE-ICONS.md`.

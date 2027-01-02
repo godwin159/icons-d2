@@ -12,6 +12,11 @@ export interface IconProps extends Omit<SVGAttributes<SVGSVGElement>, 'color' | 
   /** Any CSS color. Default `"currentColor"`, so the icon follows the surrounding text color. */
   color?: string
   /**
+   * Any CSS color for the second part of a two-tone icon (Solar Line Dual, Line Duotone and Bold Duotone, Vadivam
+   * Duotone), drawn at full strength. Without it the icon keeps its one-color look. Other styles ignore it.
+   */
+  secondaryColor?: string
+  /**
    * Stroke width in viewBox units for stroked styles. The default is the set's native width (Solar `1.5`,
    * Sticker `2`); every stroke in the icon scales by the same ratio. Ignored by filled styles.
    */
@@ -26,6 +31,8 @@ export interface IconProps extends Omit<SVGAttributes<SVGSVGElement>, 'color' | 
 export interface IconBodyContext {
   /** Scales one of the icon's native stroke widths by `strokeWidth / baseStrokeWidth`. */
   sw: (width: number) => number
+  /** The `secondaryColor` prop, for the second part of two-tone icons. */
+  second: string | undefined
 }
 
 export interface IconBaseProps extends IconProps {

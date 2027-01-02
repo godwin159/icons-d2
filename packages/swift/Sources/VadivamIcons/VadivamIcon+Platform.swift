@@ -11,7 +11,7 @@ extension VadivamIcon {
   /// - Parameters:
   ///   - size: Point size. Default 24.
   ///   - color: Fixed color, or `nil` (default) for a template image.
-  ///   - strokeWidth: Stroke width. Default 2.
+  ///   - strokeWidth: Stroke width. Default 1.5.
   public func uiImage(size: CGFloat = VadivamIcon.defaultSize, color: UIColor? = nil, strokeWidth: CGFloat = VadivamIcon.defaultStrokeWidth) -> UIImage {
     IconRenderer.uiImage(nodes, size: size, color: color, strokeScale: VadivamIcon.strokeScale(strokeWidth))
   }
@@ -30,7 +30,7 @@ extension VadivamIcon {
   /// - Parameters:
   ///   - size: Point size. Default 24.
   ///   - color: Fixed color, or `nil` (default) for a template image.
-  ///   - strokeWidth: Stroke width. Default 2.
+  ///   - strokeWidth: Stroke width. Default 1.5.
   public func nsImage(size: CGFloat = VadivamIcon.defaultSize, color: NSColor? = nil, strokeWidth: CGFloat = VadivamIcon.defaultStrokeWidth) -> NSImage {
     IconRenderer.nsImage(nodes, size: size, color: color, strokeScale: VadivamIcon.strokeScale(strokeWidth))
   }
