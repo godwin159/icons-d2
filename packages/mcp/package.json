@@ -1,6 +1,6 @@
 {
   "name": "@icons-d2/mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "D2 icons MCP server: lets AI agents search 18,800+ open-source icons and get SVG or ready-to-paste code for React, Vue, Svelte, Angular, SwiftUI, Flutter, Android and more.",
   "license": "MIT AND CC-BY-4.0",
   "repository": {

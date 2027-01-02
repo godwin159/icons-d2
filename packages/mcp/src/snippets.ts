@@ -13,7 +13,7 @@ export type RenderOptions = {
   color?: string
   /** Second part of a two-tone icon. Left out, the icon is one color. */
   secondaryColor?: string
-  /** Stroked styles only. Default: the set's own width. */
+  /** Stroked styles only. Default: the set's own width, or 2 for Solar and Vadivam at 16px and below. */
   strokeWidth?: number
   /** Accessible name. Without one the icon is decorative. */
   label?: string
@@ -53,9 +53,22 @@ const npmPath = (pkg: string, set: IconSet, rest = '') => [`@icons-d2/${pkg}`, s
 
 const isStroked = (icon: Icon) => icon.set.styles.find(s => s.id === icon.style)?.stroked ?? false
 
+/** At this size and below, a 1.5 stroke is 1px or thinner, so thin-stroked sets (Solar, Vadivam) are drawn at 2. */
+const SMALL_SIZE = 16
+const SMALL_STROKE = 2
+
+/** The heavier stroke a small icon gets when no strokeWidth was asked for. */
+const smallStroke = (icon: Icon, o: RenderOptions) =>
+  o.strokeWidth === undefined && o.size !== undefined && o.size <= SMALL_SIZE && isStroked(icon) && icon.set.defaultStrokeWidth < SMALL_STROKE ? SMALL_STROKE : undefined
+
 /** A stroke width worth writing out: stroked style, and different from the set's default. */
-const customStroke = (icon: Icon, o: RenderOptions) =>
-  o.strokeWidth !== undefined && isStroked(icon) && o.strokeWidth !== icon.set.defaultStrokeWidth ? o.strokeWidth : undefined
+const customStroke = (icon: Icon, o: RenderOptions) => {
+  const width = o.strokeWidth ?? smallStroke(icon, o)
+  return width !== undefined && isStroked(icon) && width !== icon.set.defaultStrokeWidth ? width : undefined
+}
+
+/** Platforms that ship finished artwork, so the stroke can't change. */
+const FIXED_STROKE = new Set<Platform>(['astro', 'android', 'html-sprite'])
 
 const customSize = (o: RenderOptions) => (o.size !== undefined && o.size !== 24 ? o.size : undefined)
 
@@ -124,6 +137,14 @@ export function snippet(icon: Icon, platform: Platform, o: RenderOptions = {}): 
     notes.push(`${icon.name} has no second part, so secondaryColor was left out.${others.length ? ` Two-tone versions: ${others.join(', ')}.` : ''}`)
   } else if (o.secondaryColor && platform !== 'svg' && !secondary) {
     notes.push(`This package draws icons in one color, so the code is one color. For two colors, use the markup in \`svg\`.`)
+  }
+
+  if (smallStroke(icon, o)) {
+    notes.push(
+      FIXED_STROKE.has(platform)
+        ? `At ${o.size}px the ${set.defaultStrokeWidth} stroke looks thin, and this platform can't change it. The markup in \`svg\` is drawn at ${SMALL_STROKE}.`
+        : `Drawn at strokeWidth ${SMALL_STROKE} because ${set.defaultStrokeWidth} looks thin at ${SMALL_SIZE}px and below. Pass strokeWidth to choose another.`,
+    )
   }
 
   // JSX-style props shared by React, React Native and Svelte.

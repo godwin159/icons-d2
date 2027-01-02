@@ -122,6 +122,8 @@ Ask your agent things like:
 When a project mixes sets, the server tells the agent to give every stroked icon the same `strokeWidth` (Solar and Vadivam
 default to 1.5, Sticker to 2).
 
+At 16px and below, Solar and Vadivam icons come with `strokeWidth` 2, because 1.5 looks thin there. A width you ask for wins.
+
 ### Color
 
 Icons come in one color, `currentColor`, so they follow your text color. The server tells the agent to keep that default

@@ -6,7 +6,7 @@ import { loadSets, type Icon, type IconSet } from './data.js'
 import { filterSets, findIcon, resolveSetId, resolveStyleId, search } from './search.js'
 import { credit, PLATFORMS, snippet, svgMarkup } from './snippets.js'
 
-export const VERSION = '0.2.0'
+export const VERSION = '0.2.1'
 
 const text = (value: string) => ({ content: [{ type: 'text' as const, text: value }] })
 const json = (value: unknown) => text(JSON.stringify(value, null, 2))
@@ -21,7 +21,7 @@ const setIdsHelp = (sets: IconSet[]) => sets.map(s => `${s.id} (${s.label})`).jo
 /** Sets draw at different widths (Solar and Vadivam 1.5, Sticker 2), which shows when their icons sit side by side. */
 const MIXING_RULE =
   'When a project uses stroked icons from more than one set, pass the same strokeWidth to get_icon for all of them: the ' +
-  'width the project already uses, or 1.5 if it has none. astro, android and html-sprite keep each set\'s own width, so ' +
+  'width the project already uses, or 1.5 if it has none (2 for icons at 16px and below). astro, android and html-sprite keep each set\'s own width, so ' +
   'use one set there. Don\'t mix Pixelarticons or Sticker with other sets unless the user asks.'
 
 /** Most interfaces want plain icons that follow the text color, so anything else waits for the user to ask. */
@@ -131,7 +131,7 @@ export function createServer(sets: IconSet[] = loadSets()): McpServer {
         size: z.number().positive().max(1024).optional().describe('Size in px (pt / dp on native). Default 24.'),
         color: z.string().max(64).optional().describe('Only when the user names a color. Any CSS color; use #rrggbb for Swift, Flutter and Android. Default currentColor.'),
         secondaryColor: z.string().max(64).optional().describe('Only when the user asks for a two-color (duo) icon: the color of the second part. Works on the styles line-dual, line-duotone, bold-duotone and duotone. React, Vue, Svelte and Angular get it as a prop, other platforms as SVG.'),
-        strokeWidth: z.number().positive().max(8).optional().describe('Stroked styles only. Default: the set\'s own width (Solar and Vadivam 1.5, Sticker 2). Use one value for every icon when mixing sets.'),
+        strokeWidth: z.number().positive().max(8).optional().describe('Stroked styles only. Default: the set\'s own width (Solar and Vadivam 1.5, Sticker 2); at size 16 and below, Solar and Vadivam default to 2. Use one value for every icon when mixing sets.'),
         label: z.string().max(200).optional().describe('Accessible name. Leave out for a decorative icon.'),
       }),
       annotations: READ_ONLY,

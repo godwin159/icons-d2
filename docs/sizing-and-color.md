@@ -20,8 +20,8 @@ To match the font size, pass `size="1em"` (or `1.25em` for a bit larger).
 
 ## Stroke at small sizes
 
-Linear, Line Duotone, Line Dual and Broken draw at 1.5 units: 1px at 16px, 3px at 48px. Try `strokeWidth` `1.75`–`2` at 16px and
-`1.25` above 40px. All strokes in an icon scale together.
+Solar's line styles and Vadivam's Outline and Duotone draw at 1.5 units: 1px at 16px, 3px at 48px. At 16px and below, use
+`strokeWidth={2}`; the components don't change it for you. Above 40px, try `1.25`. All strokes in an icon scale together.
 
 ## Color
 

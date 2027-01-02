@@ -70,6 +70,34 @@ test('one strokeWidth gives Solar and Vadivam the same stroke', async () => {
   }
 })
 
+test('Solar and Vadivam get a stroke of 2 at 16px and below', async () => {
+  const get = async (args) => (await call('get_icon', args)).data
+  const widths = svg => [...svg.matchAll(/stroke-width="([\d.]+)"/g)].map(m => m[1])
+  for (const [name, set] of [['bell-linear', 'solar'], ['bell-line-dual', 'solar'], ['bell', 'vadivam'], ['bell-duotone', 'vadivam']]) {
+    for (const size of [12, 16]) {
+      assert.ok(widths((await get({ name, set, size })).code).every(w => w === '2'), `${name} ${size}`)
+      assert.match((await get({ name, set, size, platform: 'react' })).code, /strokeWidth=\{2\}/)
+    }
+    for (const size of [undefined, 17, 20, 24]) {
+      assert.ok(widths((await get({ name, set, size })).code).every(w => w === '1.5'), `${name} ${size}`)
+      assert.doesNotMatch((await get({ name, set, size, platform: 'react' })).code, /strokeWidth/)
+    }
+    // A width that was asked for wins.
+    assert.ok(widths((await get({ name, set, size: 16, strokeWidth: 1.5 })).code).every(w => w === '1.5'))
+  }
+  // Filled styles and sets already drawn at 2 stay as they are.
+  for (const [name, set] of [['bell-bold', 'solar'], ['bell-solid', 'vadivam'], ['home', 'pixelarticons'], ['home', 'sticker']]) {
+    const data = await get({ name, set, size: 16, platform: 'react' })
+    assert.doesNotMatch(data.code, /strokeWidth/, name)
+    assert.ok(!data.notes?.some(n => n.includes('thin')), name)
+  }
+  for (const platform of ['astro', 'android', 'html-sprite']) {
+    const data = await get({ name: 'bell-linear', size: 16, platform })
+    assert.ok(data.notes.some(n => n.includes("can't change it")), platform)
+    assert.ok(widths(data.svg).every(w => w === '2'), platform)
+  }
+})
+
 test('list_icon_sets reports every set', async () => {
   const { data } = await call('list_icon_sets')
   assert.deepEqual(data.map(s => s.id), ['solar', 'pixelarticons', 'withicons-sticker', 'vadivam'])
