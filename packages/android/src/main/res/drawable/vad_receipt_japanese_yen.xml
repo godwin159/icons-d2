@@ -5,5 +5,6 @@
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-  <path android:pathData="M4 2.5v19l2-1l2 1l2-1l2 1l2-1l2 1l2-1l2 1v-19l-2 1l-2-1l-2 1l-2-1l-2 1l-2-1l-2 1ZM8 7l4 4.5V17m0-5.5L16 7m-1 6H9" android:strokeColor="#FF000000" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+  <path android:pathData="M4 8.4C4 6.16 4 5.04 4.436 4.184C4.8195 3.4314 5.4314 2.8195 6.184 2.436C7.04 2 8.16 2 10.4 2L13.6 2C15.84 2 16.96 2 17.816 2.436C18.5686 2.8195 19.1805 3.4314 19.564 4.184C20 5.04 20 6.16 20 8.4L20 18.61C20 19.72 20 20.274 19.767 20.591C19.5643 20.8673 19.2532 21.0438 18.912 21.076C18.52 21.112 18.044 20.826 17.092 20.256L16.823 20.094C16.523 19.914 16.374 19.825 16.214 19.79C16.073 19.7591 15.927 19.7591 15.786 19.79C15.626 19.825 15.476 19.915 15.177 20.094L12.987 21.408C12.629 21.623 12.449 21.731 12.257 21.773C12.0877 21.8101 11.9123 21.8101 11.743 21.773C11.551 21.731 11.371 21.623 11.013 21.408L8.823 20.094C8.523 19.914 8.374 19.825 8.214 19.79C8.073 19.7591 7.927 19.7591 7.786 19.79C7.626 19.825 7.476 19.915 7.177 20.094L6.907 20.256C5.956 20.826 5.48 21.112 5.088 21.076C4.7468 21.0438 4.4357 20.8673 4.233 20.591C4 20.274 4 19.719 4 18.609Z" android:strokeColor="#FF000000" android:strokeWidth="1.5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+  <path android:pathData="m8 6 4 4.5V16m0-5.5L16 6m-1 6H9" android:strokeColor="#FF000000" android:strokeWidth="1.5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
 </vector>

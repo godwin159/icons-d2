@@ -7,14 +7,19 @@
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
 import { DEFAULT_STROKE_WIDTH } from '../lib/icon-sets.mjs'
+import { withSecondColor } from '../lib/second-color.mjs'
 
 export const id = 'svelte'
 
 const escape = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/\{/g, '&#123;').replace(/\}/g, '&#125;')
 
+// Stands for the secondaryColor prop in the painted copy of a two-tone icon's elements.
+const SECOND = Symbol('second')
+
 // One attribute as Svelte markup. Stroke widths go through sw() so the strokeWidth prop can scale them; ids and
 // references to them get the per-instance prefix from $props.id().
 function attribute(name, value) {
+  if (value === SECOND) return `${name}={second}`
   if (name === 'stroke-width') return `stroke-width={sw(${Number(value)})}`
   if (name === 'id') return `id="{uid}-${escape(value)}"`
   if (name === 'href' && value.startsWith('#')) return `href="#{uid}-${escape(value.slice(1))}"`
@@ -29,6 +34,18 @@ function markup(elements, indent) {
       return `${open}>\n${markup(children, `${indent}  `)}\n${indent}</${tag}>`
     })
     .join('\n')
+}
+
+/**
+ * The icon's shapes. A two-tone icon is written twice, as drawn and painted for `secondaryColor`, because the second
+ * part also moves behind the main one and markup can't be reordered at runtime.
+ */
+function body(icon) {
+  const plain = markup(icon.elements, '    ')
+  const painted = withSecondColor(icon.elements, icon.name, SECOND)
+  if (painted === icon.elements) return plain
+  const indent = text => text.replace(/^/gm, '  ')
+  return `    {#if second}\n${indent(markup(painted, '    '))}\n    {:else}\n${indent(plain)}\n    {/if}`
 }
 
 export function generate({ sets, root }) {
@@ -59,12 +76,14 @@ export function generate({ sets, root }) {
     for (const icon of set.icons) {
       const doc = `${set.label} \`${icon.name}\` (${icon.category}).${set.multicolor ? ' Multicolor: keeps its own colors, so `color` has no effect.' : ''}`
       const usesIds = /\sid="/.test(icon.body)
+      const shapes = body(icon)
       const usesStroke = /\sstroke-width="/.test(icon.body)
+      const context = [usesStroke && 'sw', shapes.includes('{second}') && 'second'].filter(Boolean)
       const script = [`  import IconBase from '../${up}IconBase.svelte'`, '', `  /** @type {import('../${up}icon.js').IconProps} */`, '  let props = $props()']
       if (usesIds) script.push('  // Mask and clip-path ids must be unique per instance.', '  const uid = $props.id()')
       const svelte = [
         `<!-- ${note} -->`,
-        `<!-- ${doc} Preview: https://icon-sets.iconify.design/${set.id}/${icon.name}/ -->`,
+        `<!-- ${doc} Preview: ${set.previewUrl(icon)} -->`,
         '<svelte:options namespace="svg" />',
         '',
         '<script>',
@@ -72,13 +91,13 @@ export function generate({ sets, root }) {
         '</script>',
         '',
         `<IconBase {...props} iconName="${icon.name}"${baseAttr}>`,
-        `  {#snippet body(${usesStroke ? '{ sw }' : ''})}`,
-        markup(icon.elements, '    '),
+        `  {#snippet body(${context.length ? `{ ${context.join(', ')} }` : ''})}`,
+        shapes,
         '  {/snippet}',
         '</IconBase>',
         '',
       ].join('\n')
-      const dts = `${head}import type { IconComponent } from '../${up}icon.js'\n\n/** ${doc} Preview: https://icon-sets.iconify.design/${set.id}/${icon.name}/ */\ndeclare const ${icon.component}: IconComponent\ntype ${icon.component} = ReturnType<typeof ${icon.component}>\nexport default ${icon.component}\n`
+      const dts = `${head}import type { IconComponent } from '../${up}icon.js'\n\n/** ${doc} Preview: ${set.previewUrl(icon)} */\ndeclare const ${icon.component}: IconComponent\ntype ${icon.component} = ReturnType<typeof ${icon.component}>\nexport default ${icon.component}\n`
       writeFileSync(join(out, 'icons', `${icon.name}.svelte`), svelte)
       writeFileSync(join(out, 'icons', `${icon.name}.svelte.d.ts`), dts)
       index.push(`export { default as ${icon.component} } from './icons/${icon.name}.svelte'`)

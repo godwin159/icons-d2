@@ -10,7 +10,7 @@ plugins {
 
 // JitPack sets GROUP and VERSION from the repository and tag; local and Maven builds use the defaults.
 group = System.getenv("GROUP") ?: "com.iconsd2"
-version = System.getenv("VERSION") ?: "0.1.0"
+version = System.getenv("VERSION") ?: "0.2.0"
 
 android {
     namespace = "com.iconsd2.solar"
@@ -37,7 +37,7 @@ publishing {
             afterEvaluate { from(components["release"]) }
             pom {
                 name.set("Solar, Pixelarticons and withicons Sticker icons for Android")
-                description.set("10,157 Solar icons (seven styles, R.drawable.solar_*), 1,036 Pixelarticons (R.drawable.px_*), 1,000 withicons Sticker icons (R.drawable.wis_*) and 2,070 Vadivam icons (R.drawable.vad_*) as Android Vector Drawables.")
+                description.set("10,157 Solar icons (seven styles, R.drawable.solar_*), 1,036 Pixelarticons (R.drawable.px_*), 1,000 withicons Sticker icons (R.drawable.wis_*) and 6,645 Vadivam icons (R.drawable.vad_*) as Android Vector Drawables.")
                 licenses {
                     license {
                         name.set("MIT (code)")

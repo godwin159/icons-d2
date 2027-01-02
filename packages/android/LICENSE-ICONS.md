@@ -29,7 +29,8 @@ The project's own code is MIT (see `LICENSE`).
   Solar's size, so a container icon has the same footprint in its line and bold styles.
 - Line styles draw every corner with round joins, except 12 icons whose sharp tips Solar's own Outline style keeps.
 - A new Line Dual style is derived from Line Duotone: the parts Solar draws at 50% opacity are drawn at full opacity and
-  marked `data-color="color-2"`, so a second colour can be applied with CSS.
+  marked `data-color="color-2"`, so a second colour can be applied with CSS or the
+  `secondaryColor` prop.
 - The sidebar icons in `@icons-d2/animated` use the frame of Solar's `add-square-linear`, with a divider and chevrons
   added by icons-d2.
 
@@ -126,10 +127,13 @@ SOFTWARE.
 
 - **Author:** Praveen Juge — https://github.com/praveenjuge/vadivam
 - **License:** MIT — https://github.com/praveenjuge/vadivam/blob/main/LICENSE
-- **Source data:** Iconify, `@iconify-json/vadivam` (https://icon-sets.iconify.design/vadivam/)
+- **Source data:** npm, `vadivam` (https://www.npmjs.com/package/vadivam)
 
-The artwork is converted to the same platform formats as Solar without changing its geometry. Every icon is a
-round-cap outline drawn at a 2px stroke; `strokeWidth` scales the strokes at render time.
+The artwork is converted to the same platform formats as Solar. Every icon comes in three styles: Outline and Duotone are
+round-cap lines, and Duotone adds a faint tone behind them. Solid is filled shapes.
+
+icons-d2 draws the lines at a stroke width of 1.5 instead of the original 2; `strokeWidth` scales them at render time.
+The paths are unchanged.
 
 The MIT license requires this notice in all copies or substantial portions of the icons:
 

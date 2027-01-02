@@ -1,4 +1,4 @@
-// Loads data/icons.json, written by scripts/targets/mcp.mjs from the same Iconify sets every icons-d2 package uses.
+// Loads data/icons.json, written by scripts/targets/mcp.mjs from the same icon sets every icons-d2 package uses.
 import { readFileSync } from 'node:fs'
 
 export type License = {
@@ -24,7 +24,7 @@ export type IconSet = {
   defaultStrokeWidth: number
   /** Icons keep their own palette; `color` does not recolor them. */
   multicolor: boolean
-  /** The artwork was refined by icons-d2 (Solar). */
+  /** The artwork was modified by icons-d2 (Solar, Vadivam). */
   modified: boolean
   license: License
   styles: Style[]

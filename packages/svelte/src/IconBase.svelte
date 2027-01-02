@@ -10,6 +10,7 @@
     baseStrokeWidth = DEFAULT_STROKE_WIDTH,
     size = DEFAULT_SIZE,
     color = 'currentColor',
+    secondaryColor,
     strokeWidth,
     title,
     children,
@@ -40,6 +41,6 @@
   {...rest}
 >
   {#if title}<title>{title}</title>{/if}
-  {@render body({ sw })}
+  {@render body({ sw, second: secondaryColor })}
   {@render children?.()}
 </svg>

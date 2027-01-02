@@ -7,7 +7,7 @@ Icons for SwiftUI, UIKit and AppKit, one library per icon set:
 | `SolarIcons` | [Solar](https://icon-sets.iconify.design/solar/): 10,157 icons in seven styles                         | CC BY 4.0 |
 | `Pixelarticons` | [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/): 1,036 icons (652 shapes in three styles), see [Pixelarticons](#pixelarticons) | MIT |
 | `StickerIcons` | [withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/): 1,000 multicolor icons, see [withicons Sticker](#withicons-sticker) | MIT |
-| `VadivamIcons` | [Vadivam](https://icon-sets.iconify.design/vadivam/): 2,070 outline icons, see [Vadivam](#vadivam) | MIT |
+| `VadivamIcons` | [Vadivam](https://vadivam.praveenjuge.com): 6,645 icons (2,215 shapes in three styles), see [Vadivam](#vadivam) | MIT |
 
 Icons are drawn as vectors with Core Graphics / SwiftUI `Canvas`, so size, color **and stroke width** all change at
 runtime (Pixelarticons have no strokes; Sticker icons keep their own colors). No asset catalog, no resources. Solar's
@@ -21,7 +21,7 @@ Swift Package Manager, in `Package.swift`:
 
 ```swift
 dependencies: [
-  .package(url: "https://github.com/godwin159/icons-d2", from: "0.1.0"),
+  .package(url: "https://github.com/godwin159/icons-d2", from: "0.2.0"),
 ],
 targets: [
   .target(name: "App", dependencies: [.product(name: "SolarIcons", package: "icons-d2")]),
@@ -168,7 +168,7 @@ names at https://icon-sets.iconify.design/withicons-sticker/.
 
 ## Vadivam
 
-[Vadivam](https://icon-sets.iconify.design/vadivam/) by Praveen Juge (MIT) is the `VadivamIcons` library: add
+[Vadivam](https://vadivam.praveenjuge.com) by Praveen Juge (MIT) is the `VadivamIcons` library: add
 `.product(name: "VadivamIcons", package: "icons-d2")`.
 
 ```swift
@@ -190,14 +190,15 @@ let imageView = UIImageView(image: VadivamIcon.bell.uiImage(size: 24)) // templa
 let button = NSButton(image: VadivamIcon.bell.nsImage(size: 24), target: nil, action: nil)
 ```
 
-The API mirrors SolarIcons: the icons are single-color strokes with round caps, so `color`, the foreground style and
-the template images work as for Solar. `strokeWidth` (default `2`, the set's native width) scales every stroke by `w/2`.
-The methods are `VadivamIconView(_:size:color:strokeWidth:label:)`, `Image(vadivam:size:strokeWidth:label:)`,
-`uiImage(size:color:strokeWidth:)`, `nsImage(size:color:strokeWidth:)`, `cgImage(size:scale:color:strokeWidth:)` and
-`draw(in:rect:color:strokeWidth:)`.
+The API mirrors SolarIcons: the icons are single-color, so `color`, the foreground style and the template images work as
+for Solar. `strokeWidth` (default `1.5`, as in Solar) scales every stroke by `w/1.5`; Solid icons are filled
+shapes, so it does nothing there. The methods are `VadivamIconView(_:size:color:strokeWidth:label:)`,
+`Image(vadivam:size:strokeWidth:label:)`, `uiImage(size:color:strokeWidth:)`, `nsImage(size:color:strokeWidth:)`,
+`cgImage(size:scale:color:strokeWidth:)` and `draw(in:rect:color:strokeWidth:)`.
 
-Names have no suffix (`mail-check` → `.mailCheck`); `import`, `repeat` and `subscript` are Swift keywords and work like
-any member. Browse names at https://icon-sets.iconify.design/vadivam/.
+Outline names have no suffix (`mail-check` → `.mailCheck`); Solid and Duotone add theirs (`.bellSolid`, `.bellDuotone`).
+`import`, `repeat` and `subscript` are Swift keywords and work like any member. Browse names at
+https://icons.d2studio.dev/icons?set=vadivam.
 
 Pixelarticons, withicons Sticker and Vadivam are MIT: keep their notices (in `LICENSE-ICONS.md`) with the icons, for
 example in your app's acknowledgements.
@@ -209,7 +210,7 @@ and dash patterns are baked in) and writes `Sources/SolarIcons/Generated/SolarIc
 `Sources/Pixelarticons/Generated/Pixelarticon+<Letter>.swift`,
 `Sources/StickerIcons/Generated/StickerIcon+<Letter>.swift` (Sticker shapes keep their own fixed colors) and
 `Sources/VadivamIcons/Generated/VadivamIcon+<Letter>.swift`. The icon members are `@_alwaysEmitIntoClient`, so an app's
-binary contains only the icons it references (about 1 KB each), not all 19 MB. Data is parsed when an icon is first
+binary contains only the icons it references (about 1 KB each), not all 27 MB. Data is parsed when an icon is first
 drawn and cached. (An unstripped executable also lists each member's name, about 30 bytes per icon of the sets it links,
 in its exported-symbol table; `-Xlinker -no_exported_symbols` plus stripping drops that.)
 

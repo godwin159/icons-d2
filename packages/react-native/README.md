@@ -4,7 +4,7 @@
 
 <br/>
 
-### D2 icons – 14,200+ open-source icons for React Native
+### D2 icons – 18,800+ open-source icons for React Native
 
 [![npm](https://img.shields.io/npm/v/@icons-d2/react-native?style=flat-square&label=%40icons-d2%2Freact-native&color=785CFF)](https://www.npmjs.com/package/@icons-d2/react-native)
 [![Docs](https://img.shields.io/badge/Docs-icons.d2studio.dev-785CFF?style=flat-square)](https://icons.d2studio.dev/docs/installation)
@@ -27,7 +27,7 @@
 
 <br/>
 
-14,263 icons from four open-source sets as typed components built on
+18,838 icons from four open-source sets as typed components built on
 [react-native-svg](https://github.com/software-mansion/react-native-svg). Works with Expo and react-native-web.
 
 ## Installation
@@ -52,7 +52,7 @@ export function Example() {
   return (
     <>
       <HomeLinear />
-      <StarBold size={20} color="#ffb575" strokeWidth={2} title="Favorite" />
+      <StarBold size={20} strokeWidth={2} title="Favorite" />
     </>
   )
 }
@@ -68,7 +68,7 @@ tree-shake, so the barrel pulls every icon into your bundle. Prefer the deep imp
 | ------------- | ------------------ | ---------------- | ----------------------------------------------------------------------- |
 | `size`        | `number \| string` | `24`             | Width and height                                                        |
 | `color`       | `ColorValue`       | `'currentColor'` | Any React Native color                                                  |
-| `strokeWidth` | `number \| string` | set's native     | Stroked styles only. Solar `1.5`, Sticker `2`, Vadivam `2`              |
+| `strokeWidth` | `number \| string` | set's native     | Stroked styles only. Solar `1.5`, Sticker `2`, Vadivam `1.5`              |
 | `title`       | `string`           | —                | Accessibility label; without it the icon is hidden from screen readers |
 
 Other props (`style`, `onPress`, `testID`, accessibility props, …) go to react-native-svg's `<Svg>`, and `ref` gives you
@@ -82,7 +82,7 @@ excluded from the accessibility tree. Each component also has a static `iconName
 | [Solar](https://icon-sets.iconify.design/solar/) | `@icons-d2/react-native` | 10,157 | Linear, Line Duotone, Line Dual, Broken, Outline, Bold, Bold Duotone | CC BY 4.0 |
 | [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/) | `@icons-d2/react-native/pixelarticons` | 1,036 | Regular, Sharp, Solid | MIT |
 | [withicons Sticker](https://icon-sets.iconify.design/withicons-sticker/) | `@icons-d2/react-native/sticker` | 1,000 | Sticker (multicolor) | MIT |
-| [Vadivam](https://icon-sets.iconify.design/vadivam/) | `@icons-d2/react-native/vadivam` | 2,070 | Outline | MIT |
+| [Vadivam](https://vadivam.praveenjuge.com) | `@icons-d2/react-native/vadivam` | 6,645 | Outline, Solid, Duotone | MIT |
 
 Names can repeat across sets, so each set has its own entry point.
 
@@ -134,7 +134,7 @@ line; the outline (3.1) and shine (0.64) scale with it, so `strokeWidth={3}` thi
 
 ### Vadivam
 
-[Vadivam](https://icon-sets.iconify.design/vadivam/) by Praveen Juge (2,070 icons in one style, Outline) lives at the
+[Vadivam](https://vadivam.praveenjuge.com) by Praveen Juge (6,645 icons: 2,215 shapes in three styles) lives at the
 `/vadivam` subpath.
 
 ```tsx
@@ -147,8 +147,9 @@ export function Notifications() {
 
 The barrel is `@icons-d2/react-native/vadivam`; prefer deep imports.
 
-Names have no suffix (`bell` → `Bell`). The icons are single-color strokes with round caps, painted in `currentColor`,
-so `color` works as for Solar. `strokeWidth` defaults to `2`, the set's native width.
+Outline has no name suffix (`bell` → `Bell`); Solid adds `-solid` (`BellSolid`) and Duotone `-duotone` (`BellDuotone`).
+The icons are painted in `currentColor`, so `color` works as for Solar. Outline and Duotone are strokes with round caps,
+and `strokeWidth` defaults to `1.5`, as in Solar; Solid is filled shapes, so `strokeWidth` does nothing.
 
 ## Other Platforms
 

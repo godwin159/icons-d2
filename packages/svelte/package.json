@@ -1,7 +1,7 @@
 {
   "name": "@icons-d2/svelte",
-  "version": "0.1.1",
-  "description": "D2 icons for Svelte 5: 14,200+ open-source icons as typed components with real SVG markup. Solar, Pixelarticons, withicons Sticker and Vadivam.",
+  "version": "0.2.0",
+  "description": "D2 icons for Svelte 5: 18,800+ open-source icons as typed components with real SVG markup. Solar, Pixelarticons, withicons Sticker and Vadivam.",
   "license": "MIT AND CC-BY-4.0",
   "repository": {
     "type": "git",

@@ -8,13 +8,13 @@ class VadivamIconData {
   /// Creates icon data from an SVG document that paints with `currentColor`.
   const VadivamIconData(this.name, this.svg, {this.stroked = false});
 
-  /// Iconify name, for example `bell`.
+  /// Icon name, for example `bell` or `bell-solid`.
   final String name;
 
   /// SVG document (24×24 viewBox) that paints with `currentColor`.
   final String svg;
 
-  /// Whether the icon is drawn with strokes, so `strokeWidth` changes it. True for every Vadivam icon.
+  /// Whether the icon is drawn with strokes, so `strokeWidth` changes it. False for the Solid style.
   final bool stroked;
 
   @override
@@ -30,7 +30,7 @@ class VadivamIconData {
 final RegExp _strokeWidthPattern = RegExp(r'stroke-width="([0-9.]+)"');
 
 /// The icon's SVG document with `currentColor` set to [color] (alpha ignored) and every stroke scaled by
-/// `strokeWidth / 2`. Useful with other SVG APIs; [VadivamIcon] uses it internally.
+/// `strokeWidth / 1.5`. Useful with other SVG APIs; [VadivamIcon] uses it internally.
 String vadivamIconSvg(VadivamIconData icon, {Color color = const Color(0xFF000000), double? strokeWidth}) {
   final int rgb = color.toARGB32() & 0xFFFFFF;
   String svg = icon.svg.replaceAll('currentColor', '#${rgb.toRadixString(16).padLeft(6, '0')}');
@@ -48,7 +48,7 @@ String vadivamIconSvg(VadivamIconData icon, {Color color = const Color(0xFF00000
 ///
 /// ```dart
 /// const VadivamIcon(VadivamIcons.bell)
-/// VadivamIcon(VadivamIcons.bell, size: 32, color: Colors.white, strokeWidth: 1.5, semanticLabel: 'Notifications')
+/// VadivamIcon(VadivamIcons.bell, size: 32, color: Colors.white, strokeWidth: 2, semanticLabel: 'Notifications')
 /// ```
 ///
 /// Like Flutter's `Icon`, size and color default to the ambient `IconTheme` (24 and the theme's icon color).
@@ -67,8 +67,8 @@ class VadivamIcon extends StatelessWidget {
   /// Vadivam's native canvas size.
   static const double defaultSize = 24;
 
-  /// Vadivam's native stroke width.
-  static const double defaultStrokeWidth = 2;
+  /// The stroke width the icons are drawn at.
+  static const double defaultStrokeWidth = 1.5;
 
   /// The icon to draw, for example `VadivamIcons.bell`.
   final VadivamIconData icon;
@@ -79,7 +79,7 @@ class VadivamIcon extends StatelessWidget {
   /// Icon color. Defaults to `IconTheme.of(context).color`, then black.
   final Color? color;
 
-  /// Stroke width. Default 2; every stroke in the icon scales by `strokeWidth / 2`.
+  /// Stroke width. Default 2; every stroke in the icon scales by `strokeWidth / 1.5`.
   final double? strokeWidth;
 
   /// Accessible label. With one the icon is announced as an image; without one it is excluded from semantics.

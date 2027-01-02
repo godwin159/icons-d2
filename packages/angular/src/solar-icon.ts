@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, Renderer2, ViewEncapsulation, inject, input } from '@angular/core'
 import type { OnChanges } from '@angular/core'
+import { withSecondColor } from './second-color'
 
 /** One SVG element of an icon: tag, attributes (SVG names, kebab-case) and optional children. */
 export type SolarIconNode = readonly [tag: string, attrs: Readonly<Record<string, string>>, children?: readonly SolarIconNode[]]
@@ -50,6 +51,11 @@ export class SolarIcon implements OnChanges {
   readonly size = input<number | string>(DEFAULT_SIZE)
   /** Any CSS color. Default `'currentColor'`, so the icon follows the surrounding text color. */
   readonly color = input<string>('currentColor')
+  /**
+   * Any CSS color for the second part of a two-tone icon (Solar Line Dual, Line Duotone and Bold Duotone, Vadivam
+   * Duotone), drawn at full strength. Without it the icon keeps its one-color look. Other styles ignore it.
+   */
+  readonly secondaryColor = input<string>()
   /**
    * Stroke width in viewBox units for stroked styles. The default is the set's native width (Solar `1.5`,
    * Sticker `2`); every stroke in the icon scales by the same ratio. Ignored by filled styles.
@@ -112,7 +118,7 @@ export class SolarIcon implements OnChanges {
       r.appendChild(el, r.createText(title))
       r.appendChild(svg, el)
     }
-    this.append(svg, nodes, stroke)
+    this.append(svg, withSecondColor(nodes, name, this.secondaryColor()), stroke)
   }
 
   private append(parent: Element, nodes: readonly SolarIconNode[], stroke: { width: number; base: number } | null): void {

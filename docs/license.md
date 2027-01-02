@@ -38,7 +38,7 @@ screen is welcome but not required.
 
 By [Praveen Juge](https://github.com/praveenjuge/vadivam), under
 [MIT License](https://github.com/praveenjuge/vadivam/blob/main/LICENSE), via
-[Iconify](https://icon-sets.iconify.design/vadivam/). MIT lets you use, copy, modify and redistribute the icons for
+the `vadivam` [npm package](https://www.npmjs.com/package/vadivam). MIT lets you use, copy, modify and redistribute the icons for
 any purpose, commercially too. Copies of the icons must keep the copyright and permission notice; credit on screen is
 welcome but not required.
 
@@ -64,7 +64,8 @@ Icons drawn by [480 Design](https://www.figma.com/community/file/116683153972184
 ## What this project changed
 
 Solar line styles are scaled to a 20px live area with round joins. A new Line Dual style marks secondary parts with
-`data-color="color-2"`. Details are in `LICENSE-ICONS.md`. Pixelarticons, Sticker and Vadivam shapes are unchanged.
+`data-color="color-2"`. Details are in `LICENSE-ICONS.md`. Vadivam's lines are drawn
+at a stroke width of 1.5 instead of 2. Pixelarticons and Sticker are unchanged.
 All icons are converted to each platform's format.
 
 ## Where the notices live

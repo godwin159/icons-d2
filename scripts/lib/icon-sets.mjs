@@ -1,4 +1,5 @@
-// Loads the icon sets this project ships (Iconify JSON packages) into one shape every platform target reads.
+// Loads the icon sets this project ships (Iconify JSON packages, plus Vadivam's own package) into one shape every platform
+// target reads.
 //
 //   loadSets()   → [solar, pixelarticons, sticker, vadivam]   one context per set (see the IconSet doc below)
 //   loadSet(id)  → a single set
@@ -10,6 +11,7 @@ import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { dualBody, refineSolar } from './refine.mjs'
+import { readVadivam, VADIVAM_STROKE_WIDTH } from './vadivam.mjs'
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), '../..')
 const require = createRequire(import.meta.url)
@@ -77,6 +79,8 @@ export const svgDocument = (body, size = DEFAULT_SIZE) =>
  * Set definitions. `subpath` is where the set lives inside each package (`''` = package root, so Solar keeps
  * `@icons-d2/react`; Pixelarticons is `@icons-d2/react/pixelarticons`). `prefix` namespaces flat outputs (Android drawables,
  * sprite files). Styles list every variant in display order; `suffix` is the Iconify name suffix (`''` = none).
+ * Optional: `read` loads a data package (named in `iconify`) that isn't Iconify JSON, `previewUrl` replaces the Iconify
+ * preview link, and `modified` marks artwork changed without `refine`, for the credit line in generated files.
  */
 const DEFINITIONS = {
   solar: {
@@ -152,11 +156,14 @@ const DEFINITIONS = {
   vadivam: {
     id: 'vadivam',
     label: 'Vadivam',
-    iconify: '@iconify-json/vadivam',
+    iconify: 'vadivam',
+    read: readVadivam,
+    previewUrl: icon => `https://vadivam.praveenjuge.com/icons/${icon.base}`,
     subpath: 'vadivam',
     prefix: 'vad',
-    // Round-cap, round-join outline strokes on a 24 px grid.
-    defaultStrokeWidth: 2,
+    // Outline and Duotone: round-cap, round-join strokes on a 24 px grid. Solid: filled shapes.
+    defaultStrokeWidth: VADIVAM_STROKE_WIDTH,
+    modified: true,
     license: {
       spdx: 'MIT',
       title: 'MIT',
@@ -165,8 +172,11 @@ const DEFINITIONS = {
       authorUrl: 'https://github.com/praveenjuge/vadivam',
       attributionRequired: false,
     },
-    // One style. Names like `square-dashed-top-solid` are shape names, not style suffixes.
-    styles: [{ id: 'outline', label: 'Outline', suffix: '' }],
+    styles: [
+      { id: 'outline', label: 'Outline', suffix: '' },
+      { id: 'solid', label: 'Solid', suffix: 'solid' },
+      { id: 'duotone', label: 'Duotone', suffix: 'duotone' },
+    ],
   },
 }
 export const SET_IDS = Object.keys(DEFINITIONS)
@@ -215,18 +225,17 @@ function localIcons(def) {
  *     elements   [[tag, attrs, children]]       parsed body, SVG attribute names (kebab-case)
  *     nodes      compacted, camelCased elements (the React package format)
  *   source     { set, version, author, license }   as Iconify reports it
+ *   previewUrl(icon)  page showing the icon at its source
  *   banner(pkgName)   one-line provenance + license comment for generated files
  *   set, info, setVersion   the raw Iconify data
  */
 export function loadSet(id) {
   const def = DEFINITIONS[id]
   if (!def) throw new Error(`Unknown icon set "${id}". Known: ${SET_IDS.join(', ')}`)
-  const dir = dirname(require.resolve(`${def.iconify}/icons.json`))
-  const read = file => JSON.parse(readFileSync(join(dir, file), 'utf8'))
-  const set = read('icons.json')
-  const info = read('info.json')
-  const metadata = read('metadata.json')
-  const setVersion = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).version
+  const dir = dirname(require.resolve(`${def.iconify}/package.json`))
+  const readJson = file => JSON.parse(readFileSync(join(dir, file), 'utf8'))
+  const { set, info, metadata } = def.read ? def.read() : { set: readJson('icons.json'), info: readJson('info.json'), metadata: readJson('metadata.json') }
+  const setVersion = readJson('package.json').version
 
   const categoryOf = new Map()
   for (const [category, names] of Object.entries(metadata.categories ?? {})) for (const n of names) categoryOf.set(n, category)
@@ -244,7 +253,8 @@ export function loadSet(id) {
   const seen = new Map()
   for (const [name, icon] of Object.entries(set.icons)) {
     if (icon.hidden) continue
-    const style = bySuffix.find(s => name.endsWith(`-${s.suffix}`)) ?? plain
+    // A reader that knows the style says so; otherwise it comes from the name.
+    const style = (icon.style ? def.styles.find(s => s.id === icon.style) : bySuffix.find(s => name.endsWith(`-${s.suffix}`))) ?? plain
     if (!style) throw new Error(`${def.label}: icon without a style suffix: ${name}`)
     const base = style.suffix ? name.slice(0, -(style.suffix.length + 1)) : name
     // `class` hooks (withicons' wm-shadow, wm-shine…) only matter to the author's own CSS; no output uses them.
@@ -291,11 +301,12 @@ export function loadSet(id) {
 
   const source = { set: def.id, version: setVersion, author: info.author, license: info.license }
   const banner = pkg =>
-    `${pkg} — ${def.label} icons by ${def.license.author} (${def.license.title}), via Iconify ${def.iconify}@${setVersion}.` +
-    (def.refine ? ' Modified by icons-d2; see LICENSE-ICONS.md.' : '') +
+    `${pkg} — ${def.label} icons by ${def.license.author} (${def.license.title}), via ${def.read ? 'npm ' : 'Iconify '}${def.iconify}@${setVersion}.` +
+    (def.refine || def.modified ? ' Modified by icons-d2; see LICENSE-ICONS.md.' : '') +
     (local.length ? ` Includes ${local.length} icon${local.length > 1 ? 's' : ''} added by icons-d2 (MIT).` : '')
-  const { refine, derived, ...meta } = def
-  return { ...meta, multicolor: def.multicolor ?? false, styles, icons, set, info, setVersion, source, banner }
+  const previewUrl = def.previewUrl ?? (icon => `https://icon-sets.iconify.design/${def.id}/${icon.name}/`)
+  const { refine, derived, read, ...meta } = def
+  return { ...meta, previewUrl, multicolor: def.multicolor ?? false, styles, icons, set, info, setVersion, source, banner }
 }
 
 export const loadSets = () => SET_IDS.map(loadSet)

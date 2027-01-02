@@ -1,5 +1,6 @@
 import { defineComponent, h, useId } from 'vue'
 import type { ExtractPublicPropTypes, PropType, VNode } from 'vue'
+import { withSecondColor } from './second-color.js'
 
 /** One SVG element of an icon: tag, SVG attributes (kebab-case, as in the source SVG) and optional children. */
 export type IconNode = readonly [tag: string, attrs: Readonly<Record<string, string>>, children?: readonly IconNode[]]
@@ -14,6 +15,11 @@ export const iconProps = {
   size: { type: [Number, String] as PropType<number | string>, default: DEFAULT_SIZE },
   /** Any CSS color. Default `"currentColor"`, so the icon follows the surrounding text color. */
   color: { type: String, default: 'currentColor' },
+  /**
+   * Any CSS color for the second part of a two-tone icon (Solar Line Dual, Line Duotone and Bold Duotone, Vadivam
+   * Duotone), drawn at full strength. Without it the icon keeps its one-color look. Other styles ignore it.
+   */
+  secondaryColor: { type: String, default: undefined },
   /**
    * Stroke width in viewBox units for stroked styles. The default is the set's native width (Solar `1.5`,
    * Sticker `2`); every stroke in the icon scales by the same ratio. Ignored by filled styles.
@@ -83,7 +89,7 @@ function defineIcon(displayName: string, iconName: string, nodes: readonly IconN
             'data-icon': iconName,
             ...(labelled ? { role: 'img' } : { 'aria-hidden': 'true' }),
           },
-          [...(props.title ? [h('title', props.title)] : []), ...renderNodes(nodes, ctx), slots.default?.()],
+          [...(props.title ? [h('title', props.title)] : []), ...renderNodes(withSecondColor(nodes, iconName, props.secondaryColor), ctx), slots.default?.()],
         )
       }
     },

@@ -102,7 +102,7 @@ test('search_icons accepts a style by id or label, in any case', async () => {
   assert.match(unknown.text, /Unknown style "nope".*bold-duotone.*regular/)
   const wrongSet = await call('search_icons', { query: 'bell', style: 'linear', set: 'vadivam' })
   assert.equal(wrongSet.isError, true)
-  assert.match(wrongSet.text, /Unknown style "linear" in vadivam\. Known: outline\./)
+  assert.match(wrongSet.text, /Unknown style "linear" in vadivam\. Known: outline, solid, duotone\./)
 })
 
 test('get_icon returns SVG with size, color and scaled stroke', async () => {
@@ -112,6 +112,56 @@ test('get_icon returns SVG with size, color and scaled stroke', async () => {
   assert.match(data.license.credit, /480 Design/)
   assert.match(data.animated, /Ring/)
   assert.ok(data.otherStyles.includes('bell-bold'))
+})
+
+const PLATFORMS = ['svg', 'react', 'react-native', 'vue', 'svelte', 'angular', 'astro', 'swift', 'flutter', 'android', 'html-sprite']
+
+test('icons come in currentColor unless a color is asked for', async () => {
+  for (const [name, set] of [['bell-linear', 'solar'], ['bell-bold', 'solar'], ['bell-bold-duotone', 'solar'], ['bell-line-dual', 'solar'], ['home', 'pixelarticons'], ['bell', 'vadivam'], ['bell-solid', 'vadivam'], ['bell-duotone', 'vadivam']]) {
+    for (const platform of PLATFORMS) {
+      const { data } = await call('get_icon', { name, set, platform })
+      const svg = data.svg ?? data.code
+      const paint = [...svg.matchAll(/(?:fill|stroke)="([^"]*)"/g)].map(m => m[1])
+      assert.ok(paint.includes('currentColor') && paint.every(p => p === 'currentColor' || p === 'none'), `${name} ${platform}: ${paint}`)
+      assert.doesNotMatch(data.code, /#[0-9a-f]{6}|Color\(|secondary|[ (]color[=:]/i, `${name} ${platform}`)
+    }
+  }
+})
+
+test('Sticker icons keep their own colors', async () => {
+  const { data } = await call('get_icon', { name: 'home', set: 'sticker' })
+  assert.match(data.code, /(?:fill|stroke)="#[0-9a-f]{3,6}"/i)
+})
+
+test('the server tells the agent to leave colors out unless asked', async () => {
+  const { tools } = await request('tools/list')
+  for (const text of [init.instructions, tools.find(t => t.name === 'get_icon').description]) {
+    assert.match(text, /Leave color out unless the user names a color/)
+    assert.match(text, /secondaryColor only when the user asks/)
+  }
+  assert.match(init.instructions, /pick a plain style: Solar linear/)
+})
+
+test('secondaryColor draws two colors on request', async () => {
+  const ask = (name, platform, more) => call('get_icon', { name, platform, secondaryColor: '#ff8904', ...more }).then(r => r.data)
+  const svg = await ask('bell-bold-duotone', 'svg')
+  assert.match(svg.code, /fill="#ff8904"/)
+  assert.match(svg.code, /fill="currentColor"/)
+  assert.doesNotMatch(svg.code, /opacity/)
+  assert.match((await ask('bell-duotone', 'svg', { set: 'vadivam' })).code, /#ff8904/)
+  for (const [platform, needle] of [['react', 'secondaryColor="#ff8904"'], ['svelte', 'secondaryColor="#ff8904"'], ['vue', 'secondary-color="#ff8904"'], ['angular', 'secondaryColor="#ff8904"']]) {
+    assert.ok((await ask('bell-bold-duotone', platform)).code.includes(needle), platform)
+  }
+  for (const platform of ['react-native', 'astro', 'swift', 'flutter', 'android', 'html-sprite']) {
+    const data = await ask('bell-bold-duotone', platform)
+    assert.doesNotMatch(data.code, /ff8904/i, platform)
+    assert.match(data.svg, /#ff8904/, platform)
+    assert.ok(data.notes.some(n => n.includes('two colors')), platform)
+  }
+  const plain = await ask('bell-linear', 'react')
+  assert.doesNotMatch(plain.code + plain.svg, /ff8904/)
+  assert.ok(plain.notes.some(n => n.includes('bell-bold-duotone')))
+  assert.match((await ask('bell-bold-duotone', 'svg', { secondaryColor: '"><script>' })).code, /&quot;>&lt;script>/)
 })
 
 test('get_icon writes each platform snippet', async () => {

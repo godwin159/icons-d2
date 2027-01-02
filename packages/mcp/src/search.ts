@@ -1,4 +1,4 @@
-// Ranked icon search over shape names, Iconify aliases, categories and related words. No index needed: ~14k icons scan
+// Ranked icon search over shape names, Iconify aliases, categories and related words. No index needed: ~19k icons scan
 // in a few ms.
 import type { Icon, IconSet } from './data.js'
 import { CONCEPTS } from './related.js'

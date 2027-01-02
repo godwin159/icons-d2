@@ -15,7 +15,7 @@ icons-d2/
 │  └─ mcp/                    @icons-d2/mcp, the MCP server (data/ is generated)
 ├─ icons/<set>/               static icons drawn for this library, merged into that set
 ├─ scripts/
-│  ├─ generate-icons.mjs      Iconify JSON (all four sets) → package modules
+│  ├─ generate-icons.mjs      icon data (all four sets) → package modules
 │  ├─ lib/                    icon set definitions (icon-sets.mjs) and shared helpers
 │  └─ targets/                one generator per platform
 ├─ docs/
@@ -42,7 +42,8 @@ Root scripts:
 - `pnpm lint`: runs oxlint.
 - `pnpm check:packages`: checks every built npm package: icon counts, exports, tarball contents, README header.
 - `pnpm check`: build, typecheck, lint and `check:packages`.
-- `pnpm test:packages`: runs the Angular package's tests.
+- `pnpm test:packages`: checks `secondaryColor` in React, Vue, Svelte and the MCP server, then runs the Angular and MCP
+  tests.
 
 To generate only some platforms, name their targets:
 
@@ -61,7 +62,8 @@ builds follow from it. There is no list to update.
    `vadivam`. For example `icons/solar/rocket-launch-linear.svg`.
    - One `<svg>` with `viewBox="0 0 24 24"`, drawn in `currentColor` (Sticker icons keep their own colors).
    - The name is kebab-case and unused in that set. Solar names end in their style: `-linear`, `-line-duotone`,
-     `-line-dual`, `-broken`, `-outline`, `-bold` or `-bold-duotone`.
+     `-line-dual`, `-broken`, `-outline`, `-bold` or `-bold-duotone`. Vadivam's Solid and Duotone names end in `-solid`
+     and `-duotone`.
    - Optional: `data-category="Astronomy"` on the `<svg>` sets its category. Without it the category is `Other`.
 2. Run `pnpm check`. The icon is now in every package: `RocketLaunchLinear` in `@icons-d2/react`,
    `svg/rocket-launch-linear.svg` in `@icons-d2/svg`, and so on.
@@ -99,8 +101,8 @@ Bump `version` in the `package.json` of each package that changed, then follow
 ## Where the icons come from
 
 `scripts/generate-icons.mjs` reads each set from Iconify's [icon-sets](https://github.com/iconify/icon-sets) data
-(`@iconify-json/solar`, `@iconify-json/pixelarticons`, `@iconify-json/withicons-sticker` and
-`@iconify-json/vadivam`, pinned in the root `package.json`) and writes every platform's modules. Each file in
+(`@iconify-json/solar`, `@iconify-json/pixelarticons` and `@iconify-json/withicons-sticker`) or, for Vadivam, from the
+author's `vadivam` npm package, all pinned in the root `package.json`, and writes every platform's modules. Each file in
 `scripts/targets/` generates one platform. Sets are defined in `scripts/lib/icon-sets.mjs`.
 
 1. To update a set, bump its data package, run `pnpm build:icons`, and check the generator's output count. To add a

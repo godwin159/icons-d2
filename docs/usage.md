@@ -13,7 +13,7 @@ Solar is at the package root. Pixelarticons, Sticker and Vadivam have their own 
 | Solar | `@icons-d2/react` | 7: Linear, Line Duotone, Line Dual, Broken, Outline, Bold, Bold Duotone | 1.5 | CC BY 4.0 |
 | Pixelarticons | `@icons-d2/react/pixelarticons` | 3: Regular, Sharp, Solid | — (filled pixels) | MIT |
 | withicons Sticker | `@icons-d2/react/sticker` | 1: Sticker (multicolor) | 2 | MIT |
-| Vadivam | `@icons-d2/react/vadivam` | 1: Outline | 2 | MIT |
+| Vadivam | `@icons-d2/react/vadivam` | 3: Outline, Solid, Duotone | 1.5 | MIT |
 
 ```tsx
 // libraries.ts
@@ -24,7 +24,8 @@ import { Bell } from '@icons-d2/react/vadivam'                 // Vadivam
 ```
 
 Pixelarticons' Regular style has no suffix (`home` → `Home`). The other styles add theirs (`home-sharp` →
-`HomeSharp`). `strokeWidth` defaults to each set's own width. Pixelarticons are filled, so `strokeWidth` does nothing.
+`HomeSharp`). Vadivam's Outline has no suffix either (`Bell`); Solid and Duotone add theirs (`BellSolid`,
+`BellDuotone`). `strokeWidth` defaults to each set's own width. Pixelarticons are filled, so `strokeWidth` does nothing.
 Use multiples of 24px to keep them crisp. Sticker icons keep their own colors, so `color` does nothing.
 
 ## Names and styles
@@ -76,8 +77,8 @@ Other props go to the `<svg>`: `className`, `style`, events, `ref`. With Tailwin
 
 ```tsx
 <HomeLinear className="size-6 text-violet-400" />
-<StarBold size="2em" color="#ffb575" />
-<HeartBoldDuotone size={40} style={{ color: '#ff75e3' }} />
+<StarBold size="2em" />
+<HeartBoldDuotone size={40} />
 ```
 
 ## Picking icons at runtime
