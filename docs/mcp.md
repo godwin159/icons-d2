@@ -59,10 +59,16 @@ For a two-color icon, ask for one. The agent then passes `secondaryColor`, which
 Solar Line Dual, Line Duotone and Bold Duotone, and Vadivam Duotone. React, Vue, Svelte and Angular get it as a prop. On
 other platforms, `get_icon` returns the two-color icon as SVG.
 
+## Small sizes
+
+At 16px and below, a 1.5 stroke looks thin. `get_icon` then returns Solar and Vadivam icons with `strokeWidth` 2, unless you
+ask for another width. Astro, Android and sprites can't change the stroke, so `get_icon` says so and returns the heavier
+icon as SVG.
+
 ## Mixing sets
 
 Solar and Vadivam draw at a stroke width of 1.5, Sticker at 2. The server tells the agent to pass one `strokeWidth` for
-every stroked icon when a project mixes sets: the width the project already uses, or 1.5. It also asks the agent not to
+every stroked icon when a project mixes sets: the width the project already uses, or 1.5 (2 at 16px and below). It also asks the agent not to
 mix Pixelarticons or Sticker with other sets unless you ask. This is guidance, so check the result.
 
 ## Licence credit
